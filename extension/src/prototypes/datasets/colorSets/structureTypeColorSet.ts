@@ -35,3 +35,26 @@ export const structureTypeColorSet = (id: string, name: string) =>
     name,
     colors: STRUCTURE_TYPE_COLORS,
   });
+
+const STRUCTURE_TYPE_CODES: Record<string, number> = {
+  "木造・土蔵造": 601,
+  鉄骨鉄筋コンクリート造: 602,
+  鉄筋コンクリート造: 603,
+  鉄骨造: 604,
+  軽量鉄骨造: 605,
+  "レンガ造・コンクリートブロック造・石造": 606,
+  非木造: 610,
+  不明: 611,
+};
+
+export const STRUCTURE_TYPE_CODE_COLORS = STRUCTURE_TYPE_COLORS.map(color => ({
+  ...color,
+  value: STRUCTURE_TYPE_CODES[color.name],
+}));
+
+export const structureTypeCodeColorSet = (id: string, name: string) =>
+  atomsWithQualitativeColorSet({
+    id: `${id}-structure_type_code`,
+    name,
+    colors: STRUCTURE_TYPE_CODE_COLORS,
+  });
