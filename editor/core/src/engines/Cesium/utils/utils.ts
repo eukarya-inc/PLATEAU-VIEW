@@ -398,6 +398,44 @@ export const convertCesium3DTileFeatureProperties = (
   return Object.fromEntries(feature.getPropertyIds().map(id => [id, feature.getProperty(id)]));
 };
 
+type PropertyNames = Record<string, string>;
+
+const propertyNamesByMetadataClass = new WeakMap<object, PropertyNames | null>();
+
+/**
+ * Returns the display names that the metadata class of a 3D Tiles feature states for its
+ * properties, keyed by property ID. A property without a stated name is left out, and the result
+ * is undefined when no property has one. Features of the same class share one result.
+ */
+export const convertCesium3DTileFeaturePropertyNames = (
+  feature: Cesium3DTileFeature | Cesium3DTilePointFeature,
+): PropertyNames | undefined => {
+  // Cesium has no public accessor for the metadata class of a feature.
+  const metadataClass = (feature as any).content?.batchTable?._propertyTable?.class;
+  const classProperties = metadataClass?.properties;
+  if (!classProperties || typeof classProperties !== "object") return;
+
+  const cached = propertyNamesByMetadataClass.get(metadataClass);
+  if (cached !== undefined) return cached ?? undefined;
+
+  const names = Object.fromEntries(
+    Object.entries<{ name?: unknown }>(classProperties).flatMap(([id, property]) =>
+      typeof property?.name === "string" && property.name ? [[id, property.name]] : [],
+    ),
+  );
+  const result = Object.keys(names).length ? names : null;
+  propertyNamesByMetadataClass.set(metadataClass, result);
+  return result ?? undefined;
+};
+
+/** Returns the `metaData` of a 3D Tiles feature, or undefined when it has none to state. */
+export const convertCesium3DTileFeatureMetaData = (
+  feature: Cesium3DTileFeature | Cesium3DTilePointFeature,
+) => {
+  const propertyNames = convertCesium3DTileFeaturePropertyNames(feature);
+  return propertyNames ? { propertyNames } : undefined;
+};
+
 export const convertObjToComputedFeature = (
   currentTime: JulianDate,
   obj: object,
@@ -410,6 +448,7 @@ export const convertObjToComputedFeature = (
         type: "computedFeature",
         id: tag?.featureId ?? "",
         properties: convertCesium3DTileFeatureProperties(obj),
+        metaData: convertCesium3DTileFeatureMetaData(obj),
       },
     ];
   }

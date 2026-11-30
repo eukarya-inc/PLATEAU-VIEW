@@ -39,6 +39,7 @@ import { layerIdField, sampleTerrainHeightFromCartesian } from "../../common";
 import { arrayToCartecian3 } from "../../helpers/sphericalHaromic";
 import type { InternalCesium3DTileFeature } from "../../types";
 import {
+  convertCesium3DTileFeatureMetaData,
   convertCesium3DTileFeatureProperties,
   lookupFeatures,
   translationWithClamping,
@@ -218,7 +219,13 @@ const useFeature = ({
           ? selectedFeatureIdsRef.current.includes(tag?.featureId ?? "")
           : tag?.isFeatureSelected;
 
-        const computedFeature = evalFeature(layer, { ...feature?.feature, properties });
+        const metaData =
+          viewer && !(raw instanceof Model) ? convertCesium3DTileFeatureMetaData(raw) : undefined;
+        const computedFeature = evalFeature(layer, {
+          ...feature?.feature,
+          properties,
+          ...(metaData ? { metaData } : {}),
+        });
 
         const style = computedFeature?.["3dtiles"];
 
