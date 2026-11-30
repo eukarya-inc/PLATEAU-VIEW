@@ -13,11 +13,14 @@ import {
 import { isNotNullish } from "../../../prototypes/type-helpers";
 import { Properties } from "../../reearth/utils";
 import { TilesetFloodColorField } from "../../types/fieldComponents/3dtiles";
+import { getTilesetPropertyNames } from "../attributeConvention";
 import { BUILDING_FEATURE_TYPE } from "../constants";
 import { makePropertyName } from "../featureInspector";
 
 export type AvailableFeatures = ("color" | "buildingFilter" | "floodFilter")[];
 
+// `testProperty` takes the property ID and tells what the property is.
+// `getDisplayName` takes the label of the property: its display name, or else the same ID.
 interface QualitativeProperty {
   testProperty: (name: string, value: unknown) => boolean;
   colorSet?: QualitativeColorSet | ((id: string, name: string) => QualitativeColorSet);
@@ -140,6 +143,7 @@ const numberProperties: NumberProperty[] = [
 ];
 
 export type PlateauTilesetProperty = {
+  /** The property ID */
   name: string;
   availableFeatures: AvailableFeatures;
   displayName: string;
@@ -215,11 +219,14 @@ export class PlateauTilesetProperties extends Properties {
     const properties = super.value;
     if (!properties) return;
 
+    const names = getTilesetPropertyNames(properties);
     this._cachedComputedProperties = Object.entries(properties)
       .map(([name, value]) => {
         if (value == null || typeof value !== "object") {
           return undefined;
         }
+        // The property is told apart by its ID. Its display name only labels it.
+        const label = names[name] ?? name;
 
         const minimum =
           "minimum" in value && typeof value.minimum === "number" ? value.minimum : undefined;
@@ -239,18 +246,20 @@ export class PlateauTilesetProperties extends Properties {
               ? qualitativeProperty?.getMinMax?.(minimum, maximum) ?? [minimum, maximum]
               : [];
           const displayName =
-            qualitativeProperty.getDisplayName?.(name) ??
-            makePropertyName(`${BUILDING_FEATURE_TYPE}_${name}`, name, this._version) ??
-            name;
+            qualitativeProperty.getDisplayName?.(label) ??
+            makePropertyName(`${BUILDING_FEATURE_TYPE}_${label}`, label, this._version) ??
+            label;
+          // A property with a display name keeps its color set under its ID.
+          const colorSetKey = name in names ? name : displayName;
           return {
             name,
             type: "qualitative" as const,
             colorSet: !this._floodColors
               ? typeof qualitativeProperty.colorSet === "function"
-                ? qualitativeProperty.colorSet(`${displayName}_${this._shareId}`, displayName)
+                ? qualitativeProperty.colorSet(`${colorSetKey}_${this._shareId}`, displayName)
                 : qualitativeProperty.colorSet
               : atomsWithQualitativeColorSet({
-                  id: `${displayName}_component_${this._shareId}`,
+                  id: `${colorSetKey}_component_${this._shareId}`,
                   name: displayName,
                   colors: this._floodColors,
                 }),
@@ -273,9 +282,9 @@ export class PlateauTilesetProperties extends Properties {
           ];
           if (numberProperty != null) {
             const displayName =
-              numberProperty.getDisplayName?.(name) ??
-              makePropertyName(`${BUILDING_FEATURE_TYPE}_${name}`, name, this._version) ??
-              name;
+              numberProperty.getDisplayName?.(label) ??
+              makePropertyName(`${BUILDING_FEATURE_TYPE}_${label}`, label, this._version) ??
+              label;
             return {
               name,
               type: "number" as const,

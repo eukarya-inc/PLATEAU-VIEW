@@ -12,6 +12,8 @@ export function getRootFields(
   version: number,
   _dataType?: string,
   _fld?: FldInfo,
+  /** Display names of the properties, keyed like `properties`. A named property is labelled so. */
+  propertyNames?: Record<string, string>,
 ): any {
   const featureType = properties["feature_type"];
   const overriddenRootPropertyDefinitions = {
@@ -32,10 +34,11 @@ export function getRootFields(
     ).map(([k, v]) => {
       if (k.startsWith("_")) return [k, undefined];
       if (typeof v !== "string" && typeof v !== "number") return [k, undefined];
-      const key = `${featureType}_${k}`;
+      const label = propertyNames?.[k] ?? k;
+      const key = `${featureType}_${label}`;
       const attrVal = getPropertyAttributeValue(key, version);
       const value: string | number | undefined = attrVal ? makePropertyValue(attrVal, v) : v;
-      return [makePropertyName(key, k, version, attrVal), value];
+      return [makePropertyName(key, label, version, attrVal), value];
     }),
   );
   const overriddenRootProperties = Object.fromEntries(
