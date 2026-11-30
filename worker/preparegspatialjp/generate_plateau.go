@@ -36,7 +36,7 @@ func PreparePlateau(ctx context.Context, c *CMSWrapper, m MergeContext) (res str
 		return
 	}
 
-	// the JGD2024 version is made only when the 3D Tiles have been converted into JGD2024
+	// the JGD2024 version is made only when the 3D Tiles or MVT have been converted into JGD2024
 	var aidJGD2024 string
 	if hasJGD2024Data(m) {
 		pathJGD2024, w, err2 := mergePlateau(ctx, m, true)
@@ -80,13 +80,11 @@ func hasJGD2024Data(m MergeContext) bool {
 }
 
 // includeInPlateau reports whether the asset goes into the zip of the CRS. The JGD2011 zip
-// has the assets that are not of JGD2024. The JGD2024 zip has the JGD2024 assets and the
-// assets that are the same in every CRS (MVT).
+// has the assets that are not of JGD2024, and the JGD2024 zip has the JGD2024 assets only.
+// MVT is the same as 3D Tiles: an MVT without its JGD2024 version is not in the JGD2024 zip,
+// so that the zip never mixes the CRSs.
 func includeInPlateau(url string, jgd2024 bool) bool {
-	if cmsintegrationcommon.IsJGD2024Asset(url) {
-		return jgd2024
-	}
-	return !jgd2024 || cmsintegrationcommon.IsCRSIndependentAsset(url)
+	return cmsintegrationcommon.IsJGD2024Asset(url) == jgd2024
 }
 
 func mergePlateau(ctx context.Context, m MergeContext, jgd2024 bool) (string, []string, error) {
@@ -122,6 +120,14 @@ func mergePlateau(ctx context.Context, m MergeContext, jgd2024 bool) (string, []
 		}
 
 		log.Infofc(ctx, "preparing plateau (%s)...", ft)
+
+		if jgd2024 {
+			for _, url := range cmsintegrationcommon.AssetsWithoutJGD2024(fi.Data) {
+				if url != "" {
+					warning = append(warning, fmt.Sprintf("JGD2024版がないため、JGD2024のzipに含めていません: %s", path.Base(url)))
+				}
+			}
+		}
 
 		for _, url := range fi.Data {
 			log.Debugfc(ctx, "downloading url: %s", url)

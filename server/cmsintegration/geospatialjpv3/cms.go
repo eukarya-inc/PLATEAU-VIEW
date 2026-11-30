@@ -110,7 +110,7 @@ type CMSDataItem struct {
 	CityGML *cms.PublicAsset `json:"citygml,omitempty" cms:"citygml,asset"`
 	Plateau *cms.PublicAsset `json:"plateau,omitempty" cms:"plateau,asset"`
 	// PlateauJGD2024 is the 3D Tiles and MVT zip with the heights in JGD2024. It is made
-	// only when the 3D Tiles have been converted into JGD2024.
+	// only when the 3D Tiles or MVT have been converted into JGD2024.
 	PlateauJGD2024 *cms.PublicAsset `json:"plateau_jgd2024,omitempty" cms:"plateau_jgd2024,asset"`
 	Related        *cms.PublicAsset `json:"related,omitempty" cms:"related,asset"`
 	DescIndex      string           `json:"desc_index,omitempty" cms:"desc_index,markdown"`

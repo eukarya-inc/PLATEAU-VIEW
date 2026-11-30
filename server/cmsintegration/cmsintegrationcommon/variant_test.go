@@ -17,6 +17,21 @@ func TestIsJGD2024Asset(t *testing.T) {
 	assert.False(t, IsJGD2024Asset("https://example.com/13101_chiyoda-ku_city_2025_citygml_1_op_bldg_3dtiles_lod2.zip"))
 }
 
+func TestAssetsWithoutJGD2024(t *testing.T) {
+	const (
+		t2011     = "https://example.com/x_tran_3dtiles_lod1.zip"
+		t2011full = "https://example.com/x_tran_3dtiles_lod1_full.zip"
+		t2024full = "https://example.com/x_tran_3dtiles_lod1_full_jgd2024.zip"
+		m2011     = "https://example.com/x_tran_mvt_lod1.zip"
+		m2024     = "https://example.com/x_tran_mvt_lod1_jgd2024.zip"
+	)
+	// the 3D Tiles were converted before MVT got a JGD2024 version
+	assert.Equal(t, []string{m2011}, AssetsWithoutJGD2024([]string{t2011, t2011full, t2024full, m2011}))
+	assert.Empty(t, AssetsWithoutJGD2024([]string{t2011, t2011full, t2024full, m2011, m2024}))
+	assert.Equal(t, []string{t2011, m2011}, AssetsWithoutJGD2024([]string{t2011, m2011}))
+	assert.Empty(t, AssetsWithoutJGD2024(nil))
+}
+
 func TestMergeConvertedAssets(t *testing.T) {
 	names := map[string]string{
 		"a2011":     "x_bldg_3dtiles_lod2.zip",
@@ -47,71 +62,70 @@ func TestMergeConvertedAssets(t *testing.T) {
 	assert.ErrorContains(t, err, "unknown asset name: unknown")
 }
 
-func TestIsCRSIndependentAsset(t *testing.T) {
-	assert.True(t, IsCRSIndependentAsset("33211_bizen-shi_city_2023_citygml_1_op_tran_mvt_lod1.zip"))
-	assert.True(t, IsCRSIndependentAsset("https://example.com/x_urf_AreaClassification_mvt_lod1.zip"))
-	assert.True(t, IsCRSIndependentAsset("x_dm_geometric_attributes.zip"))
-	assert.False(t, IsCRSIndependentAsset("x_tran_3dtiles_lod1_jgd2024.zip"))
-	assert.False(t, IsCRSIndependentAsset("x_tran_3dtiles_lod2.zip"))
-}
-
 func TestMergeConvertedAssets_MVT(t *testing.T) {
-	// tran has 3D Tiles and MVT in one field. MVT has no heights, so it has no `_jgd2024`
-	// suffix even when it comes from a JGD2024 conversion.
+	// tran has 3D Tiles and MVT in one field. MVT has the `_jgd2024` suffix like 3D Tiles,
+	// and the JGD2011 and JGD2024 versions are kept side by side.
 	names := map[string]string{
-		"t2011": "x_tran_3dtiles_lod1.zip",
-		"t2024": "x_tran_3dtiles_lod1_jgd2024.zip",
-		"mvt":   "x_tran_mvt_lod1.zip",
-		"n2011": "https://example.com/x_tran_3dtiles_lod1.zip",
-		"n2024": "https://example.com/x_tran_3dtiles_lod1_jgd2024.zip",
-		"nmvt":  "https://example.com/x_tran_mvt_lod1.zip",
+		"t2011":  "x_tran_3dtiles_lod1.zip",
+		"t2024":  "x_tran_3dtiles_lod1_jgd2024.zip",
+		"m2011":  "x_tran_mvt_lod1.zip",
+		"m2024":  "x_tran_mvt_lod1_jgd2024.zip",
+		"n2011":  "https://example.com/x_tran_3dtiles_lod1.zip",
+		"n2024":  "https://example.com/x_tran_3dtiles_lod1_jgd2024.zip",
+		"nm2011": "https://example.com/x_tran_mvt_lod1.zip",
+		"nm2024": "https://example.com/x_tran_mvt_lod1_jgd2024.zip",
 	}
 
-	// a JGD2024 conversion with MVT is not a mix, and its MVT replaces the existing one
-	res, err := MergeConvertedAssets([]string{"t2011", "mvt"}, []string{"n2024", "nmvt"}, names)
+	// a JGD2024 conversion keeps the JGD2011 3D Tiles and MVT
+	res, err := MergeConvertedAssets([]string{"t2011", "m2011", "t2024", "m2024"}, []string{"n2024", "nm2024"}, names)
 	assert.NoError(t, err)
-	assert.Equal(t, []string{"n2024", "nmvt", "t2011"}, res)
+	assert.Equal(t, []string{"m2011", "n2024", "nm2024", "t2011"}, res)
 
-	// a JGD2024 conversion without MVT keeps the existing MVT
-	res, err = MergeConvertedAssets([]string{"t2011", "t2024", "mvt"}, []string{"n2024"}, names)
+	// a JGD2011 conversion keeps the JGD2024 3D Tiles and MVT
+	res, err = MergeConvertedAssets([]string{"t2011", "m2011", "t2024", "m2024"}, []string{"n2011", "nm2011"}, names)
 	assert.NoError(t, err)
-	assert.Equal(t, []string{"mvt", "n2024", "t2011"}, res)
+	assert.Equal(t, []string{"m2024", "n2011", "nm2011", "t2024"}, res)
 
-	// a JGD2011 conversion with MVT keeps the JGD2024 3D Tiles
-	res, err = MergeConvertedAssets([]string{"t2011", "t2024", "mvt"}, []string{"n2011", "nmvt"}, names)
+	// a JGD2024 conversion of MVT only replaces the JGD2024 MVT, and keeps the JGD2024 3D Tiles
+	res, err = MergeConvertedAssets([]string{"t2011", "m2011", "t2024", "m2024"}, []string{"nm2024"}, names)
 	assert.NoError(t, err)
-	assert.Equal(t, []string{"n2011", "nmvt", "t2024"}, res)
+	assert.Equal(t, []string{"m2011", "nm2024", "t2011", "t2024"}, res)
 
-	// a conversion of MVT only keeps every 3D Tiles
-	res, err = MergeConvertedAssets([]string{"t2011", "t2024", "mvt"}, []string{"nmvt"}, names)
+	// a conversion without MVT keeps the MVT of the same CRS
+	res, err = MergeConvertedAssets([]string{"t2011", "m2011", "t2024", "m2024"}, []string{"n2011"}, names)
 	assert.NoError(t, err)
-	assert.Equal(t, []string{"nmvt", "t2011", "t2024"}, res)
+	assert.Equal(t, []string{"m2011", "m2024", "n2011", "t2024"}, res)
+	res, err = MergeConvertedAssets([]string{"t2011", "m2011", "t2024", "m2024"}, []string{"n2024"}, names)
+	assert.NoError(t, err)
+	assert.Equal(t, []string{"m2011", "m2024", "n2024", "t2011"}, res)
 
-	// 3D Tiles of both CRSs are still a mix
-	_, err = MergeConvertedAssets(nil, []string{"n2011", "n2024", "nmvt"}, names)
+	// MVT without the suffix is JGD2011, so it is a mix with JGD2024 3D Tiles
+	_, err = MergeConvertedAssets(nil, []string{"n2024", "nm2011"}, names)
+	assert.ErrorContains(t, err, "mix JGD2011 and JGD2024")
+	_, err = MergeConvertedAssets(nil, []string{"nm2011", "nm2024"}, names)
 	assert.ErrorContains(t, err, "mix JGD2011 and JGD2024")
 }
 
 func TestMergeConvertedItems_MVT(t *testing.T) {
 	names := map[string]string{
-		"t2011": "x_veg_PlantCover_3dtiles_lod1.zip",
-		"mvt":   "x_veg_PlantCover_mvt_lod1.zip",
-		"n2024": "x_veg_PlantCover_3dtiles_lod1_jgd2024.zip",
-		"nmvt":  "x_veg_PlantCover_mvt_lod1.zip",
+		"t2011":  "x_veg_PlantCover_3dtiles_lod1.zip",
+		"m2011":  "x_veg_PlantCover_mvt_lod1.zip",
+		"n2024":  "x_veg_PlantCover_3dtiles_lod1_jgd2024.zip",
+		"nm2024": "x_veg_PlantCover_mvt_lod1_jgd2024.zip",
 	}
 	existing := []FeatureItemDatum{
 		{ID: "i3", Key: "veg_PlantCover_3dtiles", Data: []string{"t2011"}},
-		{ID: "im", Key: "veg_PlantCover_mvt", Data: []string{"mvt"}},
+		{ID: "im", Key: "veg_PlantCover_mvt", Data: []string{"m2011"}},
 	}
 
 	res, err := MergeConvertedItems(existing, map[string][]string{
 		"veg_PlantCover_3dtiles": {"n2024"},
-		"veg_PlantCover_mvt":     {"nmvt"},
+		"veg_PlantCover_mvt":     {"nm2024"},
 	}, []string{"veg_PlantCover_3dtiles", "veg_PlantCover_mvt"}, names, func() string { return "new" })
 	assert.NoError(t, err)
 	assert.Equal(t, []FeatureItemDatum{
 		{ID: "i3", Key: "veg_PlantCover_3dtiles", Data: []string{"n2024", "t2011"}},
-		{ID: "im", Key: "veg_PlantCover_mvt", Data: []string{"nmvt"}},
+		{ID: "im", Key: "veg_PlantCover_mvt", Data: []string{"m2011", "nm2024"}},
 	}, res)
 }
 
@@ -166,14 +180,24 @@ func TestConvertedCRS(t *testing.T) {
 		"a": "13100_bldg_lod1_3dtiles.zip",
 		"b": "13100_bldg_lod1_3dtiles_jgd2024.zip",
 		"m": "13100_tran_mvt.zip",
+		"n": "13100_tran_mvt_jgd2024.zip",
 	}
 	crs, err := ConvertedCRS([]string{"a", "m"}, names)
 	assert.NoError(t, err)
 	assert.Equal(t, CRSJGD2011, crs)
-	crs, err = ConvertedCRS([]string{"b", "m"}, names)
+	crs, err = ConvertedCRS([]string{"b", "n"}, names)
 	assert.NoError(t, err)
 	assert.Equal(t, CRSJGD2024, crs)
+	// MVT has a CRS as 3D Tiles does
 	crs, err = ConvertedCRS([]string{"m"}, names)
+	assert.NoError(t, err)
+	assert.Equal(t, CRSJGD2011, crs)
+	crs, err = ConvertedCRS([]string{"n"}, names)
+	assert.NoError(t, err)
+	assert.Equal(t, CRSJGD2024, crs)
+	_, err = ConvertedCRS([]string{"b", "m"}, names)
+	assert.ErrorContains(t, err, "mix JGD2011 and JGD2024")
+	crs, err = ConvertedCRS(nil, names)
 	assert.NoError(t, err)
 	assert.Equal(t, CRS(""), crs)
 

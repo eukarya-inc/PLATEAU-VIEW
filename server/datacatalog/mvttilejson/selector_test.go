@@ -61,3 +61,24 @@ func TestSelect(t *testing.T) {
 		assert.Nil(t, got)
 	})
 }
+
+func TestSelect_Crs(t *testing.T) {
+	city := lo.ToPtr("13101")
+	datasets := []Input{
+		{URL: "u2011", Format: "MVT", TypeCode: "luse", Year: 2025, CityCode: city, Crs: lo.ToPtr("JGD2011")},
+		{URL: "u2024", Format: "MVT", TypeCode: "luse", Year: 2025, CityCode: city, Crs: lo.ToPtr("JGD2024")},
+		{URL: "old2011", Format: "MVT", TypeCode: "luse", Year: 2024, CityCode: city, Crs: lo.ToPtr("JGD2011")},
+	}
+
+	got := Select(datasets, Spec{CityCode: "13101", Type: "luse", Crs: "JGD2011", Year: 2025})
+	if assert.NotNil(t, got) {
+		assert.Equal(t, "u2011", got.URL)
+	}
+	got = Select(datasets, Spec{CityCode: "13101", Type: "luse", Crs: "JGD2024", Year: 2025})
+	if assert.NotNil(t, got) {
+		assert.Equal(t, "u2024", got.URL)
+	}
+
+	// a dataset of another CRS is never used in place of a missing one
+	assert.Nil(t, Select(datasets, Spec{CityCode: "13101", Type: "luse", Crs: "JGD2024", Year: 2024}))
+}

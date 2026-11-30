@@ -17,6 +17,7 @@ func TestPlateauDatasetItemSeedFrom_Variants(t *testing.T) {
 		"https://example.com/11111_bar-shi_city_2025_citygml_1_op_bldg_3dtiles_lod2_no_texture_jgd2024.zip",
 		"https://example.com/11111_bar-shi_city_2025_citygml_1_op_bldg_3dtiles_lod2_no_texture_full_jgd2024.zip",
 		"https://example.com/11111_bar-shi_city_2025_citygml_1_op_bldg_mvt_lod0.zip",
+		"https://example.com/11111_bar-shi_city_2025_citygml_1_op_bldg_mvt_lod0_jgd2024.zip",
 	}
 	seed := plateauDatasetSeed{
 		AssetURLs:   urls,
@@ -44,13 +45,17 @@ func TestPlateauDatasetItemSeedFrom_Variants(t *testing.T) {
 		{"di_11111_bldg_lod2_full", "LOD2（全属性）", lo.ToPtr(plateauapi.CrsJgd2011), lo.ToPtr(plateauapi.AttributeSetFull)},
 		{"di_11111_bldg_lod2_no_texture_jgd2024", "LOD2（テクスチャなし）", lo.ToPtr(plateauapi.CrsJgd2024), lo.ToPtr(plateauapi.AttributeSetDefault)},
 		{"di_11111_bldg_lod2_no_texture_jgd2024_full", "LOD2（テクスチャなし・全属性）", lo.ToPtr(plateauapi.CrsJgd2024), lo.ToPtr(plateauapi.AttributeSetFull)},
-		{"di_11111_bldg_lod0", "LOD0", nil, nil},
+		// MVT has a CRS as 3D Tiles does
+		{"di_11111_bldg_lod0", "LOD0", lo.ToPtr(plateauapi.CrsJgd2011), nil},
+		{"di_11111_bldg_lod0_jgd2024", "LOD0", lo.ToPtr(plateauapi.CrsJgd2024), nil},
 	}, lo.Map(items, func(i *plateauapi.PlateauDatasetItem, _ int) got {
 		return got{i.ID.String(), i.Name, i.Crs, i.AttributeSet}
 	}))
 
-	// by default, only the JGD2011 default item and the MVT are returned
+	// by default, only the JGD2011 default item and the JGD2011 MVT are returned
 	assert.Equal(t, []string{"di_11111_bldg_lod2", "di_11111_bldg_lod0"}, itemIDs(plateauapi.FilterPlateauDatasetItems(items, nil, nil)))
+	// JGD2024 gives the JGD2024 3D Tiles and MVT only
+	assert.Equal(t, []string{"di_11111_bldg_lod2_no_texture_jgd2024", "di_11111_bldg_lod0_jgd2024"}, itemIDs(plateauapi.FilterPlateauDatasetItems(items, lo.ToPtr(plateauapi.CrsJgd2024), nil)))
 }
 
 func itemIDs(items []*plateauapi.PlateauDatasetItem) []string {

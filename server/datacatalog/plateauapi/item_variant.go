@@ -21,7 +21,7 @@ import "strings"
 // way. If users should be able to pick it in VIEW, it is a choice and is listed as items.
 
 // DefaultCrs is the CRS of the items returned when the caller does not ask for one.
-// Switching the published 3D Tiles to JGD2024 means changing this value.
+// Switching the published 3D Tiles and MVT to JGD2024 means changing this value.
 var DefaultCrs = CrsJgd2011
 
 // FullAttributeSetIDSuffix is appended to the ID of an item that has every attribute,
@@ -31,8 +31,9 @@ const FullAttributeSetIDSuffix = "_full"
 // FilterPlateauDatasetItems returns the items of the given CRS and attribute set, which
 // are the variants described above.
 //
-// A nil crs means DefaultCrs. Items without a CRS (MVT etc.) are always kept. An item of
-// another CRS is never used in place of a missing one, since that would mix geoid models.
+// A nil crs means DefaultCrs. Items without a CRS (neither 3D Tiles nor MVT) are always
+// kept. An item of another CRS is never used in place of a missing one, since that would
+// mix geoid models.
 //
 // A nil attributeSet prefers the default item of each choice and falls back to the
 // full one when the choice has no default item.

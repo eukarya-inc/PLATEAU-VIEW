@@ -134,7 +134,7 @@ type SimpleDatasetsResponseDataset struct {
 	// interior 専用データセットを指し、`false` は明示的な非 interior、
 	// `null` は interior 区分がそもそも存在しないデータ（LOD1 や MVT 等）。
 	Interior *bool `json:"interior,omitempty"`
-	// Crs は 3D Tiles の高さの測地系（"JGD2011" / "JGD2024"）。MVT 等では null。
+	// Crs は 3D Tiles と MVT の高さの測地系（"JGD2011" / "JGD2024"）。それ以外では null。
 	Crs *string `json:"crs,omitempty"`
 	// AttributeSet は 3D Tiles に含まれる属性の種類（"DEFAULT" / "FULL"）。MVT 等では null。
 	AttributeSet *string `json:"attribute_set,omitempty"`
@@ -404,7 +404,7 @@ func buildLatestDatasets(host string, datasets []*SimpleDatasetsResponseDataset)
 			}
 			url = host + "/datacatalog/3dtiles/" + buildSpec(areaCode, d.TypeCode, *d.LOD, isTrue(d.Interior), d.Texture, "latest") + "/tileset.json"
 		case "MVT":
-			url = host + "/datacatalog/mvt/" + buildMVTSpec(areaCode, d.TypeCode, d.LOD, isTrue(d.Interior), "latest") + "/tilejson.json"
+			url = host + "/datacatalog/mvt/" + buildMVTSpec(areaCode, d.TypeCode, d.LOD, isTrue(d.Interior), nil, "latest") + "/tilejson.json"
 		default:
 			continue
 		}
@@ -603,7 +603,7 @@ func buildDatasetCompositeURL(host string, d *SimpleDatasetsResponseDataset) str
 		}
 		return host + "/datacatalog/3dtiles/" + buildVariantSpec(areaCode, d.TypeCode, *d.LOD, isTrue(d.Interior), d.Texture, d.AttributeSet, d.Crs, strconv.Itoa(d.Year)) + "/tileset.json"
 	case "MVT":
-		return host + "/datacatalog/mvt/" + buildMVTSpec(areaCode, d.TypeCode, d.LOD, isTrue(d.Interior), strconv.Itoa(d.Year)) + "/tilejson.json"
+		return host + "/datacatalog/mvt/" + buildMVTSpec(areaCode, d.TypeCode, d.LOD, isTrue(d.Interior), d.Crs, strconv.Itoa(d.Year)) + "/tilejson.json"
 	}
 	return ""
 }
@@ -635,15 +635,18 @@ func buildCityGMLCompositeURL(host string, d *SimpleCityGMLDataset) string {
 }
 
 // buildMVTSpec assembles the path segment used by the MVT TileJSON endpoint.
-// LOD is included only when the dataset specifies one; the year argument is
-// either a 4-digit string or "latest".
-func buildMVTSpec(area, typeCode string, lod *string, interior bool, year string) string {
+// LOD is included only when the dataset specifies one, and the CRS only when it
+// is not the default one; the year argument is either a 4-digit string or "latest".
+func buildMVTSpec(area, typeCode string, lod *string, interior bool, crs *string, year string) string {
 	parts := []string{area, typeCode}
 	if lod != nil && *lod != "" {
 		parts = append(parts, "lod"+*lod)
 	}
 	if interior {
 		parts = append(parts, "interior")
+	}
+	if crs != nil && *crs != plateauapi.DefaultCrs.String() {
+		parts = append(parts, strings.ToLower(*crs))
 	}
 	parts = append(parts, year)
 	return strings.Join(parts, "-")

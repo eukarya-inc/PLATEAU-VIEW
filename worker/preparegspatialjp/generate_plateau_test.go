@@ -10,18 +10,26 @@ func TestIncludeInPlateau(t *testing.T) {
 	const (
 		bldg2011 = "https://example.com/13101_chiyoda-ku_city_2025_citygml_1_op_bldg_3dtiles_lod2.zip"
 		bldg2024 = "https://example.com/13101_chiyoda-ku_city_2025_citygml_1_op_bldg_3dtiles_lod2_full_jgd2024.zip"
-		tran     = "https://example.com/13101_chiyoda-ku_city_2025_citygml_1_op_tran_mvt_lod1.zip"
-		brid     = "https://example.com/13101_chiyoda-ku_city_2025_citygml_1_op_brid_dm_geometric_attributes.zip"
+		tran2011 = "https://example.com/13101_chiyoda-ku_city_2025_citygml_1_op_tran_mvt_lod1.zip"
+		tran2024 = "https://example.com/13101_chiyoda-ku_city_2025_citygml_1_op_tran_mvt_lod1_jgd2024.zip"
+		brid2011 = "https://example.com/13101_chiyoda-ku_city_2025_citygml_1_op_brid_dm_geometric_attributes.zip"
+		brid2024 = "https://example.com/13101_chiyoda-ku_city_2025_citygml_1_op_brid_dm_geometric_attributes_jgd2024.zip"
 	)
 
 	assert.True(t, includeInPlateau(bldg2011, false))
 	assert.False(t, includeInPlateau(bldg2024, false))
-	assert.True(t, includeInPlateau(tran, false))
+	assert.True(t, includeInPlateau(tran2011, false))
+	assert.False(t, includeInPlateau(tran2024, false))
+	assert.True(t, includeInPlateau(brid2011, false))
+	assert.False(t, includeInPlateau(brid2024, false))
 
 	assert.False(t, includeInPlateau(bldg2011, true))
 	assert.True(t, includeInPlateau(bldg2024, true))
-	assert.True(t, includeInPlateau(tran, true))
-	assert.True(t, includeInPlateau(brid, true))
+	// MVT without the JGD2024 suffix is JGD2011, as 3D Tiles is
+	assert.False(t, includeInPlateau(tran2011, true))
+	assert.True(t, includeInPlateau(tran2024, true))
+	assert.False(t, includeInPlateau(brid2011, true))
+	assert.True(t, includeInPlateau(brid2024, true))
 }
 
 func TestHasJGD2024Data(t *testing.T) {
@@ -35,5 +43,10 @@ func TestHasJGD2024Data(t *testing.T) {
 	assert.False(t, hasJGD2024Data(m))
 
 	m.AllFeatureItems["bldg"] = FeatureItem{Data: []string{"https://example.com/x_bldg_3dtiles_lod2.zip", "https://example.com/x_bldg_3dtiles_lod2_jgd2024.zip"}}
+	assert.True(t, hasJGD2024Data(m))
+
+	// JGD2024 MVT alone makes the JGD2024 zip too
+	m.AllFeatureItems["bldg"] = FeatureItem{Data: []string{"https://example.com/x_bldg_3dtiles_lod2.zip"}}
+	m.AllFeatureItems["tran"] = FeatureItem{Data: []string{"https://example.com/x_tran_mvt_lod1.zip", "https://example.com/x_tran_mvt_lod1_jgd2024.zip"}}
 	assert.True(t, hasJGD2024Data(m))
 }

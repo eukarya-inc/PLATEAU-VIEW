@@ -687,10 +687,10 @@ type PlateauDataset struct {
 	Type *PlateauDatasetType `json:"type"`
 	// データセットのアイテム。
 	// フォーマット・LOD・テクスチャの有無・屋内モデル・浸水規模が異なるアイテムは、利用者が選ぶ選択肢なので、全て返します（PLATEAU VIEW では、これらをデータセットのメニューに並べて選べるようにしています）。
-	// 一方、3D Tiles には、同じ選択肢について測地系（crs）と属性の種類（attributeSet）の異なる版が存在することがあります。これらは選択肢ではないため、選択肢ごとに1つの版だけを返します。
+	// 一方、3D Tiles と MVT には、同じ選択肢について測地系（crs）の異なる版が、3D Tiles には属性の種類（attributeSet）の異なる版も存在することがあります。これらは選択肢ではないため、選択肢ごとに1つの版だけを返します。
 	// 引数を指定しない場合は、既定の測地系（現在は JGD2011）の版のみを返し、属性の種類は既定の版（DEFAULT）を優先して、存在しない場合に FULL の版を返します。
 	// 指定した測地系の版が存在しない場合、別の測地系の版で代用することはありません。
-	// MVT など測地系によって内容が変わらないアイテムは、測地系の指定にかかわらず返されます。
+	// 測地系を持たないアイテムは、測地系の指定にかかわらず返されます。
 	// 全ての版を取得するには allItems を使用してください。
 	Items []*PlateauDatasetItem `json:"items"`
 	// データセットの全てのアイテム。items と異なり、測地系や属性の種類が異なる全ての版を含みます。
@@ -814,7 +814,8 @@ type PlateauDatasetItem struct {
 	// データセットのアイテムのレイヤー名。MVTやWMSなどのフォーマットの場合のみ存在。
 	// レイヤー名が複数存在する場合は、同時に複数のレイヤーを表示可能であることを意味します。
 	Layers []string `json:"layers,omitempty"`
-	// 自治体・整備年度・LOD・テクスチャを spec として動的に解決するエンドポイントの URL。
+	// 自治体・整備年度・LOD・テクスチャ・属性の種類・測地系を spec として動的に解決するエンドポイントの URL。
+	// 属性の種類と測地系は、既定の版でない場合のみ spec に含まれます。
 	// - 3D Tiles: 複合 tileset.json (`/datacatalog/3dtiles/{spec}/tileset.json`)
 	// - MVT:      自治体単位の TileJSON (`/datacatalog/mvt/{spec}/tilejson.json`)
 	// 自治体コードや整備年度が揃っていない場合は null。
@@ -832,7 +833,7 @@ type PlateauDatasetItem struct {
 	LodEx *int `json:"lodEx,omitempty"`
 	// データセットのアイテムのテクスチャの種類。
 	Texture *Texture `json:"texture,omitempty"`
-	// データセットのアイテムの高さの測地系。3D Tiles の場合に存在します。MVT など測地系によって内容が変わらないアイテムでは null になります。
+	// データセットのアイテムの高さの測地系。3D Tiles と MVT の場合に存在します。それ以外のアイテムでは null になります。
 	Crs *Crs `json:"crs,omitempty"`
 	// データセットのアイテムに含まれる属性の種類。3D Tiles の場合に存在します。
 	AttributeSet *AttributeSet `json:"attributeSet,omitempty"`

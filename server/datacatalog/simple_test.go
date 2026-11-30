@@ -74,6 +74,19 @@ func TestBuildDatasetCompositeURL(t *testing.T) {
 		})
 		assert.Equal(t, "http://api.example.com/datacatalog/mvt/13101-fld-lod1-2025/tilejson.json", u)
 	})
+
+	t.Run("MVT of a CRS", func(t *testing.T) {
+		u := buildDatasetCompositeURL(host, &SimpleDatasetsResponseDataset{
+			Format: "MVT", TypeCode: "fld", LOD: &lod1, CityCode: lo.ToPtr("13101"), Year: 2025, Crs: lo.ToPtr("JGD2024"),
+		})
+		assert.Equal(t, "http://api.example.com/datacatalog/mvt/13101-fld-lod1-jgd2024-2025/tilejson.json", u)
+
+		// the default CRS has no segment
+		u = buildDatasetCompositeURL(host, &SimpleDatasetsResponseDataset{
+			Format: "MVT", TypeCode: "luse", CityCode: lo.ToPtr("13101"), Year: 2025, Crs: lo.ToPtr("JGD2011"),
+		})
+		assert.Equal(t, "http://api.example.com/datacatalog/mvt/13101-luse-2025/tilejson.json", u)
+	})
 }
 
 func TestBuildCityGMLCompositeURL(t *testing.T) {

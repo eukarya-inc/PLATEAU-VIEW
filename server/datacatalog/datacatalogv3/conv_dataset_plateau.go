@@ -221,13 +221,13 @@ func formatVersionFor(f plateauapi.DatasetFormat, isFlow bool) *string {
 	return lo.ToPtr("1.0")
 }
 
-// crs returns the CRS of a 3D Tiles item. Other formats such as MVT have no heights,
-// so they are the same in every CRS and get nil.
+// crs returns the CRS of a 3D Tiles or MVT item. MVT has a JGD2024 version as 3D Tiles
+// does, so an MVT without `_jgd2024` is of JGD2011. Other formats get nil.
 func (i plateauDatasetItemSeed) crs() *plateauapi.Crs {
 	switch {
 	case i.JGD2024:
 		return lo.ToPtr(plateauapi.CrsJgd2024)
-	case i.Format == plateauapi.DatasetFormatCesium3dtiles:
+	case i.Format == plateauapi.DatasetFormatCesium3dtiles, i.Format == plateauapi.DatasetFormatMvt:
 		return lo.ToPtr(plateauapi.CrsJgd2011)
 	}
 	return nil

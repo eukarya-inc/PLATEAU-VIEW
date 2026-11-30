@@ -45,7 +45,7 @@ func BuildPlateauItemDynamicURL(host string, item *PlateauDatasetItem, parent *P
 			return ""
 		}
 		lod := strconv.Itoa(*item.Lod)
-		spec := buildSpec3DTiles(areaCode, parent.TypeCode, lod, interior, item.Texture, year)
+		spec := buildSpec3DTiles(areaCode, parent.TypeCode, lod, interior, item.Texture, item.AttributeSet, item.Crs, year)
 		return host + "/datacatalog/3dtiles/" + spec + "/tileset.json"
 	case DatasetFormatMvt:
 		var lod *string
@@ -53,14 +53,16 @@ func BuildPlateauItemDynamicURL(host string, item *PlateauDatasetItem, parent *P
 			s := strconv.Itoa(*item.Lod)
 			lod = &s
 		}
-		spec := buildSpecMVT(areaCode, parent.TypeCode, lod, interior, year)
+		spec := buildSpecMVT(areaCode, parent.TypeCode, lod, interior, item.Crs, year)
 		return host + "/datacatalog/mvt/" + spec + "/tilejson.json"
 	}
 	return ""
 }
 
 // buildSpec3DTiles assembles the path segment for the 3D Tiles composite endpoint.
-func buildSpec3DTiles(area, typeCode, lod string, interior bool, texture *Texture, year string) string {
+// The attribute set and CRS segments are added only for a variant that the default
+// selection does not pick, so that the URL resolves to the item itself.
+func buildSpec3DTiles(area, typeCode, lod string, interior bool, texture *Texture, attributeSet *AttributeSet, crs *Crs, year string) string {
 	parts := []string{area, typeCode, "lod" + lod}
 	if interior {
 		parts = append(parts, "interior")
@@ -73,12 +75,16 @@ func buildSpec3DTiles(area, typeCode, lod string, interior bool, texture *Textur
 			parts = append(parts, "notexture")
 		}
 	}
+	if attributeSet != nil && *attributeSet == AttributeSetFull {
+		parts = append(parts, "full")
+	}
+	parts = appendCrsSegment(parts, crs)
 	parts = append(parts, year)
 	return strings.Join(parts, "-")
 }
 
 // buildSpecMVT assembles the path segment for the MVT TileJSON endpoint.
-func buildSpecMVT(area, typeCode string, lod *string, interior bool, year string) string {
+func buildSpecMVT(area, typeCode string, lod *string, interior bool, crs *Crs, year string) string {
 	parts := []string{area, typeCode}
 	if lod != nil && *lod != "" {
 		parts = append(parts, "lod"+*lod)
@@ -86,8 +92,17 @@ func buildSpecMVT(area, typeCode string, lod *string, interior bool, year string
 	if interior {
 		parts = append(parts, "interior")
 	}
+	parts = appendCrsSegment(parts, crs)
 	parts = append(parts, year)
 	return strings.Join(parts, "-")
+}
+
+// appendCrsSegment adds the CRS segment (e.g. "jgd2024") unless it is DefaultCrs.
+func appendCrsSegment(parts []string, crs *Crs) []string {
+	if crs == nil || *crs == DefaultCrs {
+		return parts
+	}
+	return append(parts, strings.ToLower(crs.String()))
 }
 
 // buildCityGMLDynamicURL returns the citygml redirect URL for the given dataset

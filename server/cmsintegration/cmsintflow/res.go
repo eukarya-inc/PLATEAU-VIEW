@@ -190,7 +190,7 @@ func receiveResultFromFlow(ctx context.Context, s *Services, conf *Config, res F
 		if id.CRS != "" {
 			got, err := cmsintegrationcommon.ConvertedCRS(dataAssets, names)
 			if err == nil && got != id.CRS {
-				err = fmt.Errorf("expected %s, got %s", id.CRS, lo.Ternary(got == "", "no assets with heights", string(got)))
+				err = fmt.Errorf("expected %s, got %s", id.CRS, lo.Ternary(got == "", "no assets", string(got)))
 			}
 			if err != nil {
 				log.Infofc(ctx, "early return: converted assets are not of the expected CRS: %v", err)

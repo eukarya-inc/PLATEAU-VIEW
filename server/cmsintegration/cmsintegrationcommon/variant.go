@@ -52,12 +52,28 @@ func IsJGD2024Asset(nameOrURL string) bool {
 	return jgd2024
 }
 
-// IsCRSIndependentAsset reports whether the asset has no heights, so that it is the same in
-// every CRS. That is MVT, whose name has "_mvt" or "_dm_geometric_attributes". Such an asset
-// has no `_jgd2024` suffix even when it is output by a JGD2024 conversion.
-func IsCRSIndependentAsset(nameOrURL string) bool {
-	name := assetBaseName(nameOrURL)
-	return strings.Contains(name, "_mvt") || strings.Contains(name, "_dm_geometric_attributes")
+// AssetsWithoutJGD2024 returns the JGD2011 assets (file names or URLs) that have no JGD2024
+// version among the given assets. A JGD2024 asset is the version of a JGD2011 asset when
+// their names are the same without the variant suffixes, so a `_full_jgd2024` asset counts
+// as the JGD2024 version of the default one too.
+func AssetsWithoutJGD2024(namesOrURLs []string) []string {
+	jgd2024 := map[string]struct{}{}
+	for _, n := range namesOrURLs {
+		if name, j, _ := TrimAssetVariants(assetBaseName(n)); j {
+			jgd2024[name] = struct{}{}
+		}
+	}
+	var res []string
+	for _, n := range namesOrURLs {
+		name, j, _ := TrimAssetVariants(assetBaseName(n))
+		if j {
+			continue
+		}
+		if _, ok := jgd2024[name]; !ok {
+			res = append(res, n)
+		}
+	}
+	return res
 }
 
 func assetBaseName(nameOrURL string) string {
@@ -69,33 +85,46 @@ func assetBaseName(nameOrURL string) string {
 	return strings.TrimSuffix(name, path.Ext(name))
 }
 
-// convertedVariant tells which existing assets a conversion replaces.
-type convertedVariant struct {
-	// jgd2024 is the CRS of the converted assets that have heights.
-	jgd2024 bool
-	// heights is true when the conversion output any asset that has heights.
-	heights bool
-	// crsIndependent is true when the conversion output any CRS-independent asset (MVT).
-	crsIndependent bool
+// isMVTAsset reports whether the asset is MVT, whose name has "_mvt" or "_dm_geometric_attributes".
+func isMVTAsset(nameOrURL string) bool {
+	name := assetBaseName(nameOrURL)
+	return strings.Contains(name, "_mvt") || strings.Contains(name, "_dm_geometric_attributes")
 }
 
-// replaces reports whether the converted assets replace the existing asset.
+// convertedVariant tells which existing assets a conversion replaces.
+type convertedVariant struct {
+	// converted is true when the conversion output any asset.
+	converted bool
+	// jgd2024 is the CRS of the converted assets.
+	jgd2024 bool
+	// mvt is true when the conversion output any MVT.
+	mvt bool
+	// others is true when the conversion output any asset that is not MVT (3D Tiles).
+	others bool
+}
+
+// replaces reports whether the converted assets replace the existing asset. Only the assets
+// of the same CRS are replaced, and MVT only by a conversion that output MVT, and the
+// others only by a conversion that output any of them.
 func (v convertedVariant) replaces(name string) bool {
-	if IsCRSIndependentAsset(name) {
-		return v.crsIndependent
+	if !v.converted || IsJGD2024Asset(name) != v.jgd2024 {
+		return false
 	}
-	return v.heights && IsJGD2024Asset(name) == v.jgd2024
+	if isMVTAsset(name) {
+		return v.mvt
+	}
+	return v.others
 }
 
 // MergeConvertedAssets returns the assets of a field after a conversion. The converted
 // assets replace the existing assets of the same CRS, and the existing assets of the other
 // CRS are kept, so converting into JGD2024 does not remove the JGD2011 assets and vice versa.
-// MVT has no heights, so the converted MVT replaces the existing MVT whatever the CRS of the
-// conversion is.
+// The CRS is read from the `_jgd2024` suffix of every asset, 3D Tiles and MVT alike. MVT is
+// replaced only when the conversion output MVT, and 3D Tiles only when it output 3D Tiles.
 //
 // names maps every asset ID in existing and converted to its file name or URL. An existing
 // asset that is not in names no longer exists in CMS and is removed. The converted assets
-// that have heights must all be of the same CRS.
+// must all be of the same CRS.
 func MergeConvertedAssets(existing, converted []string, names map[string]string) ([]string, error) {
 	v, err := convertedCRS(converted, names)
 	if err != nil {
@@ -172,7 +201,7 @@ func MergeConvertedItems(existing []FeatureItemDatum, converted map[string][]str
 	return res, nil
 }
 
-// CRS is the CRS of the heights of converted assets.
+// CRS is the CRS of converted assets, which is in the name of an asset as `_jgd2024`.
 type CRS string
 
 const (
@@ -189,11 +218,11 @@ func ParseCRS(s string) (CRS, bool) {
 	return "", false
 }
 
-// ConvertedCRS returns the CRS of the converted assets that have heights, read from their
-// names. It is empty when none of them has heights (MVT only).
+// ConvertedCRS returns the CRS of the converted assets, read from their names. It is empty
+// when there is no converted asset.
 func ConvertedCRS(converted []string, names map[string]string) (CRS, error) {
 	v, err := convertedCRS(converted, names)
-	if err != nil || !v.heights {
+	if err != nil || !v.converted {
 		return "", err
 	}
 	if v.jgd2024 {
@@ -202,22 +231,22 @@ func ConvertedCRS(converted []string, names map[string]string) (CRS, error) {
 	return CRSJGD2011, nil
 }
 
-// convertedCRS reads the CRS of the converted assets. MVT is left out of the check because
-// it has no heights and so no `_jgd2024` suffix.
+// convertedCRS reads the CRS of the converted assets.
 func convertedCRS(converted []string, names map[string]string) (v convertedVariant, _ error) {
 	for _, id := range converted {
 		name, ok := names[id]
 		if !ok {
 			return convertedVariant{}, fmt.Errorf("unknown asset name: %s", id)
 		}
-		if IsCRSIndependentAsset(name) {
-			v.crsIndependent = true
-			continue
+		if isMVTAsset(name) {
+			v.mvt = true
+		} else {
+			v.others = true
 		}
 		j := IsJGD2024Asset(name)
-		if !v.heights {
+		if !v.converted {
 			v.jgd2024 = j
-			v.heights = true
+			v.converted = true
 		} else if j != v.jgd2024 {
 			return convertedVariant{}, fmt.Errorf("converted assets mix JGD2011 and JGD2024: %s", name)
 		}

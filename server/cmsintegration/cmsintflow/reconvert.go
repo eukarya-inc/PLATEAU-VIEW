@@ -14,17 +14,17 @@ import (
 )
 
 // ReconvertRequest asks to run the conversion of a feature item again with the Flow trigger
-// configured for its spec, without QC. It is used to add the JGD2024 3D Tiles to items that
-// were converted before: the converted assets are merged into the item by CRS, so the
+// configured for its spec, without QC. It is used to add the JGD2024 3D Tiles and MVT to items
+// that were converted before: the converted assets are merged into the item by CRS, so the
 // existing JGD2011 assets are kept.
 type ReconvertRequest struct {
 	ProjectID string `json:"projectId"`
 	// Model is the key of the feature model, such as "plateau-bldg".
 	Model  string `json:"model"`
 	ItemID string `json:"itemId"`
-	// CRS is the CRS the converted 3D Tiles must have: JGD2011 or JGD2024. A result of another
-	// CRS, or with no assets that have heights (MVT only), is not merged into the item, so it
-	// never replaces the assets of another CRS.
+	// CRS is the CRS the converted 3D Tiles and MVT must have: JGD2011 or JGD2024. A result of
+	// another CRS, or with no assets, is not merged into the item, so it never replaces the
+	// assets of another CRS.
 	CRS string `json:"crs"`
 }
 

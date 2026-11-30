@@ -71,7 +71,7 @@ type Props = {
   customPedestrian?: CameraPosition;
   customSiteUrl?: string;
   terrainUrl?: string;
-  // Height CRS of the PLATEAU 3D Tiles (a Crs value such as "JGD2024"). Unset or unknown
+  // Height CRS of the PLATEAU 3D Tiles and MVT (a Crs value such as "JGD2024"). Unset or unknown
   // values leave it to the data catalog's default CRS.
   plateauCrs?: string;
   // Notification setting

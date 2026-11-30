@@ -194,7 +194,7 @@ paths:
                           nullable: true
                           enum: ["JGD2011", "JGD2024"]
                           description: |
-                            3D Tiles の高さの測地系。MVT など測地系によって内容が変わらないデータでは省略されます。
+                            3D Tiles と MVT の高さの測地系。それ以外のデータでは省略されます。
                             この一覧には既定の測地系（現在は JGD2011）のデータのみが含まれます。
                         attribute_set:
                           type: string
@@ -618,7 +618,7 @@ paths:
         パスパラメータ `spec` の書式は次の通りです：
 
         ```
-        <cityCode>-<type>[-lod<N>][-interior]-<year>
+        <cityCode>-<type>[-lod<N>][-interior][-<crs>]-<year>
         ```
 
         - `cityCode`: 5桁の市区町村コード（区がある場合は区コード、無ければ市コード）
@@ -629,6 +629,9 @@ paths:
         - `interior` (省略可):
           - 省略時: 屋外モデル
           - `interior`: CityGML 3.0 の屋内モデルのみ
+        - `crs` (省略可):
+          - 省略時: 既定の測地系（現在は JGD2011）の版のみ
+          - `jgd2011` / `jgd2024`: 指定した測地系の版のみ。指定した測地系の版が無い場合、別の測地系の版で代用することはありません
         - `year`:
           - 西暦4桁: その整備年度のデータのみを採用
           - `latest`: 利用可能な最新整備年度のデータを採用
@@ -639,6 +642,7 @@ paths:
         - `/datacatalog/mvt/13101-luse-latest/tilejson.json`
         - `/datacatalog/mvt/13101-fld-lod1-2025/tilejson.json`
         - `/datacatalog/mvt/13101-bldg-lod3-interior-2025/tilejson.json`
+        - `/datacatalog/mvt/13101-luse-jgd2024-2025/tilejson.json`
       parameters:
         - in: path
           name: spec

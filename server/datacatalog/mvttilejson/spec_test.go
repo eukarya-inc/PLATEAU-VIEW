@@ -35,6 +35,21 @@ func TestParseSpec(t *testing.T) {
 			want: Spec{CityCode: "13101", Type: "fld", LOD: &lod1, YearMode: YearLatest},
 		},
 		{
+			name: "with crs",
+			in:   "13101-fld-lod1-jgd2024-2025",
+			want: Spec{CityCode: "13101", Type: "fld", LOD: &lod1, Crs: "JGD2024", Year: 2025},
+		},
+		{
+			name: "with interior and crs, latest",
+			in:   "13101-bldg-lod1-interior-jgd2011-latest",
+			want: Spec{CityCode: "13101", Type: "bldg", LOD: &lod1, Interior: true, Crs: "JGD2011", YearMode: YearLatest},
+		},
+		{
+			name:    "unknown crs",
+			in:      "13101-luse-jgd2000-2025",
+			wantErr: true,
+		},
+		{
 			name:    "non-5-digit area",
 			in:      "13-luse-2025",
 			wantErr: true,

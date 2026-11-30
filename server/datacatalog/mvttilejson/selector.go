@@ -14,6 +14,8 @@ type Input struct {
 	Year     int
 	LOD      *string
 	Interior *bool // nil/false = non-interior; true = interior
+	// Crs is the CRS of the dataset ("JGD2011" / "JGD2024"); nil when it has none.
+	Crs      *string
 	Layers   []string
 	PrefCode string
 	CityCode *string
@@ -26,7 +28,8 @@ type Input struct {
 
 // Select returns the single MVT dataset that matches the spec, or nil when
 // no dataset matches. When Spec.YearMode is YearLatest, the dataset with the
-// newest year wins.
+// newest year wins. A dataset of a CRS other than spec.Crs is never used, even
+// when there is no dataset of spec.Crs.
 func Select(datasets []Input, spec Spec) *Input {
 	var best *Input
 	for i := range datasets {
@@ -44,6 +47,9 @@ func Select(datasets []Input, spec Spec) *Input {
 			continue
 		}
 		if spec.Interior != (d.Interior != nil && *d.Interior) {
+			continue
+		}
+		if d.Crs != nil && *d.Crs != spec.Crs {
 			continue
 		}
 		if spec.YearMode == YearExact && d.Year != spec.Year {

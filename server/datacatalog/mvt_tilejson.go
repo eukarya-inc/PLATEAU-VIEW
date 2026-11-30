@@ -4,13 +4,14 @@ import (
 	"net/http"
 
 	"github.com/eukarya-inc/PLATEAU-VIEW/server/datacatalog/mvttilejson"
+	"github.com/eukarya-inc/PLATEAU-VIEW/server/datacatalog/plateauapi"
 	"github.com/labstack/echo/v4"
 )
 
 // MVTTileJSONAPI returns a handler that serves a dynamically generated
 // TileJSON 3.0 document for a single municipality's MVT dataset.
 //
-// Path parameter format: <cityCode>-<type>[-lod<N>]-<year|latest>
+// Path parameter format: <cityCode>-<type>[-lod<N>][-interior][-jgd2011|-jgd2024]-<year|latest>
 // Example: /datacatalog/mvt/13101-luse-2025/tilejson.json
 func (h *ReposHandler) MVTTileJSONAPI() echo.HandlerFunc {
 	return func(c echo.Context) error {
@@ -34,8 +35,13 @@ func (h *ReposHandler) MVTTileJSONAPI() echo.HandlerFunc {
 			return err
 		}
 
-		inputs := make([]mvttilejson.Input, 0, len(simple.Datasets))
-		for _, d := range simple.Datasets {
+		if spec.Crs == "" {
+			spec.Crs = plateauapi.DefaultCrs.String()
+		}
+
+		// AllDatasets also has the JGD2024 rows that the default listing leaves out
+		inputs := make([]mvttilejson.Input, 0, len(simple.AllDatasets))
+		for _, d := range simple.AllDatasets {
 			if d == nil {
 				continue
 			}
@@ -55,6 +61,7 @@ func (h *ReposHandler) MVTTileJSONAPI() echo.HandlerFunc {
 				Year:     d.Year,
 				LOD:      d.LOD,
 				Interior: d.Interior,
+				Crs:      d.Crs,
 				Layers:   d.Layers,
 				PrefCode: d.PrefCode,
 				CityCode: d.CityCode,

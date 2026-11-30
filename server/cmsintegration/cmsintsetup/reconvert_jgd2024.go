@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"path"
 	"regexp"
 	"slices"
 	"sort"
@@ -87,11 +88,12 @@ func (t ReconvertTarget) String() string {
 type ReconvertResultKind string
 
 const (
-	// ReconvertDone means the item has the JGD2024 3D Tiles.
+	// ReconvertDone means the conversion added the JGD2024 assets to the item. The message
+	// names the assets that are still without their JGD2024 version, if any.
 	ReconvertDone ReconvertResultKind = "done"
 	// ReconvertFailed means the conversion ended with an error, or could not be started.
 	ReconvertFailed ReconvertResultKind = "failed"
-	// ReconvertNoJGD2024 means the conversion succeeded but no JGD2024 asset was added.
+	// ReconvertNoJGD2024 means the conversion succeeded but the item has no JGD2024 asset.
 	ReconvertNoJGD2024 ReconvertResultKind = "no_jgd2024"
 	// ReconvertTimeout means the conversion did not end within the timeout. It may still be running.
 	ReconvertTimeout ReconvertResultKind = "timeout"
@@ -131,7 +133,7 @@ func (s *ReconvertSummary) String() string {
 
 const (
 	skipAlreadyJGD2024 = "already has JGD2024"
-	skipNoHeights      = "no 3d tiles (mvt only or no data)"
+	skipNoData         = "no data"
 	skipNoCityGML      = "no citygml"
 	skipOldSpec        = "spec older than 4.x"
 	skipNotFlow        = "not converted with flow"
@@ -416,13 +418,13 @@ func reconvertSkipReason(c reconvertCandidate, featureTypes plateaucms.PlateauFe
 		return skipNoCityGML
 	}
 	urls := dataAssetURLs(c.item)
-	if slices.ContainsFunc(urls, cmsintegrationcommon.IsJGD2024Asset) {
-		return skipAlreadyJGD2024
+	if len(urls) == 0 {
+		return skipNoData
 	}
-	// MVT has no heights and is the same in every CRS, so an item with only MVT has nothing to
-	// convert, and its conversion never adds a JGD2024 asset
-	if !slices.ContainsFunc(urls, func(u string) bool { return !cmsintegrationcommon.IsCRSIndependentAsset(u) }) {
-		return skipNoHeights
+	// MVT has a JGD2024 version as 3D Tiles does, so an item whose 3D Tiles were converted
+	// before its MVT got one is converted again
+	if len(cmsintegrationcommon.AssetsWithoutJGD2024(urls)) == 0 {
+		return skipAlreadyJGD2024
 	}
 	specv := fi.SpecMajorVersionInt()
 	if specv == 0 {
@@ -520,10 +522,17 @@ func (r *reconverter) convert(ctx context.Context, t ReconvertTarget) ReconvertR
 
 		switch status {
 		case string(cmsintegrationcommon.ConvertionStatusSuccess):
-			if slices.ContainsFunc(dataAssetURLs(item), cmsintegrationcommon.IsJGD2024Asset) {
-				return rec(ReconvertDone, "")
+			// the item is done when the conversion output any JGD2024 asset, so that an asset
+			// the Flow workflow never outputs in JGD2024 does not make it converted again in
+			// every run. The assets left without a JGD2024 version are in the message.
+			urls := dataAssetURLs(item)
+			if !slices.ContainsFunc(urls, cmsintegrationcommon.IsJGD2024Asset) {
+				return rec(ReconvertNoJGD2024, "the conversion succeeded but data has no JGD2024 asset")
 			}
-			return rec(ReconvertNoJGD2024, "the conversion succeeded but data has no JGD2024 asset")
+			if missing := cmsintegrationcommon.AssetsWithoutJGD2024(urls); len(missing) > 0 {
+				return rec(ReconvertDone, "no JGD2024 version of %s", assetFileNames(missing))
+			}
+			return rec(ReconvertDone, "")
 		case string(cmsintegrationcommon.ConvertionStatusError):
 			return rec(ReconvertFailed, "the conversion ended with an error (see the comments of the item)")
 		}
@@ -664,4 +673,13 @@ func sortedKeys[V any](m map[string]V) []string {
 	}
 	sort.Strings(keys)
 	return keys
+}
+
+// assetFileNames joins the file names of the asset URLs.
+func assetFileNames(urls []string) string {
+	names := make([]string, 0, len(urls))
+	for _, u := range urls {
+		names = append(names, path.Base(u))
+	}
+	return strings.Join(names, ", ")
 }
