@@ -41,6 +41,7 @@ export const findDatasetItemById = <T extends { id: string }>(
 // Returns the setting stored for the item, or else the one stored for the same choice under
 // another variant's ID. When several match, the one whose ID differs least wins
 // (CRS segment only before attribute set as well), and then the first in the list.
+// A setting stored under a JGD2024 item ID is used only for that item.
 export const findSettingForItem = <T extends { datasetId?: string; dataId?: string }>(
   settings: readonly T[],
   datasetId: string | undefined,
@@ -50,10 +51,8 @@ export const findSettingForItem = <T extends { datasetId?: string; dataId?: stri
   const candidates = datasetId ? settings.filter(s => s.datasetId === datasetId) : settings;
   return (
     candidates.find(s => s.dataId === dataId) ??
-    candidates.find(
-      s => !!s.dataId && toCrsAgnosticItemId(s.dataId) === toCrsAgnosticItemId(dataId),
-    ) ??
-    candidates.find(s => !!s.dataId && toChoiceItemId(s.dataId) === toChoiceItemId(dataId))
+    candidates.find(s => s.dataId === toCrsAgnosticItemId(dataId)) ??
+    candidates.find(s => s.dataId === toChoiceItemId(dataId))
   );
 };
 
