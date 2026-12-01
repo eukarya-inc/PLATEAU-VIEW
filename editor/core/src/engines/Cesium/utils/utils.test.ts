@@ -1,17 +1,14 @@
 import { Cesium3DTileFeature } from "cesium";
 import { expect, test } from "vitest";
 
-import {
-  convertCesium3DTileFeatureMetaData,
-  convertCesium3DTileFeaturePropertyNames,
-} from "./utils";
+import { convertCesium3DTileFeatureMetaData } from "./utils";
 
 const featureOf = (metadataClass: unknown) =>
   ({
     content: { batchTable: { _propertyTable: { class: metadataClass } } },
-  } as unknown as Cesium3DTileFeature);
+  }) as unknown as Cesium3DTileFeature;
 
-test("the property names of a feature are the names its metadata class states", () => {
+test("the metaData of a feature holds the names its metadata class states", () => {
   const metadataClass = {
     properties: {
       gen_1: { name: "階数" },
@@ -21,20 +18,18 @@ test("the property names of a feature are the names its metadata class states", 
     },
   };
 
-  const names = convertCesium3DTileFeaturePropertyNames(featureOf(metadataClass));
+  const metaData = convertCesium3DTileFeatureMetaData(featureOf(metadataClass));
 
-  expect(names).toEqual({ gen_1: "階数", fld_1_1_2_rank: "荒川_L2_浸水ランク" });
-  expect(convertCesium3DTileFeaturePropertyNames(featureOf(metadataClass))).toBe(names);
-  expect(convertCesium3DTileFeatureMetaData(featureOf(metadataClass))).toEqual({
-    propertyNames: names,
+  expect(metaData).toEqual({
+    propertyNames: { gen_1: "階数", fld_1_1_2_rank: "荒川_L2_浸水ランク" },
   });
+  expect(convertCesium3DTileFeatureMetaData(featureOf(metadataClass))).toBe(metaData);
 });
 
-test("a feature without named properties has no property names", () => {
+test("a feature without named properties has no metaData", () => {
   const unnamed = featureOf({ properties: { gml_id: {} } });
   const withoutClass = { content: { batchTable: {} } } as unknown as Cesium3DTileFeature;
 
-  expect(convertCesium3DTileFeaturePropertyNames(unnamed)).toBeUndefined();
   expect(convertCesium3DTileFeatureMetaData(unnamed)).toBeUndefined();
-  expect(convertCesium3DTileFeaturePropertyNames(withoutClass)).toBeUndefined();
+  expect(convertCesium3DTileFeatureMetaData(withoutClass)).toBeUndefined();
 });
