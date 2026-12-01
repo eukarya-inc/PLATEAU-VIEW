@@ -6,7 +6,7 @@ import {
   getTilesetPropertyNames,
   isPropertyId,
   setLayerPropertyNames,
-  toPropertyId,
+  toDoubleUnderscoreId,
 } from "./attributeConvention";
 
 afterEach(() => {
@@ -14,10 +14,10 @@ afterEach(() => {
 });
 
 test("a property ID written with colons is matched in either spelling", () => {
-  expect(toPropertyId("uro:BuildingDetailAttribute_uro:city")).toBe(
+  expect(toDoubleUnderscoreId("uro:BuildingDetailAttribute_uro:city")).toBe(
     "uro__BuildingDetailAttribute_uro__city",
   );
-  expect(toPropertyId("gml_id")).toBe("gml_id");
+  expect(toDoubleUnderscoreId("gml_id")).toBe("gml_id");
 
   expect(isPropertyId("bldg:usage", "bldg:usage")).toBe(true);
   expect(isPropertyId("bldg__usage", "bldg:usage")).toBe(true);

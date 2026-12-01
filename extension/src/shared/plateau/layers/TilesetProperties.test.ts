@@ -62,7 +62,7 @@ const summarize = (properties: PlateauTilesetProperties) =>
     ?.filter(p => p.type !== "unknown")
     .map(({ type, displayName, availableFeatures }) => ({ type, displayName, availableFeatures }));
 
-test("properties in the current convention are recognized as their legacy counterparts", () => {
+test("properties with double-underscore or generated IDs are recognized as their legacy counterparts", () => {
   mockLayers({ legacy: LEGACY_PROPERTIES, current: PROPERTIES });
 
   const legacy = summarize(new PlateauTilesetProperties("legacy"));
