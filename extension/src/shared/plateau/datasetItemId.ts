@@ -52,6 +52,7 @@ export const findSettingForItem = <T extends { datasetId?: string; dataId?: stri
   return (
     candidates.find(s => s.dataId === dataId) ??
     candidates.find(s => s.dataId === toCrsAgnosticItemId(dataId)) ??
+    candidates.find(s => s.dataId === dataId.replace(FULL_ID_SUFFIX, "")) ??
     candidates.find(s => s.dataId === toChoiceItemId(dataId))
   );
 };

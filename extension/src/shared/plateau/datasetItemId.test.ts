@@ -65,6 +65,9 @@ test("findSettingForItem", () => {
   expect(findSettingForItem(jgd2024Only, "d", "d_bldg_lod2")).toBeUndefined();
   expect(findSettingForItem(jgd2024Only, "d", "d_bldg_lod2_full")).toBeUndefined();
   expect(findSettingForItem(jgd2024Only, "d", "d_bldg_lod2_jgd2024_full")).toBe(jgd2024Only[1]);
+  expect(findSettingForItem(jgd2024Only.slice(0, 1), "d", "d_bldg_lod2_jgd2024_full")).toBe(
+    jgd2024Only[0],
+  );
 });
 
 test("hasItemsToShow", () => {
