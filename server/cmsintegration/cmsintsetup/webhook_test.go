@@ -58,7 +58,7 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 			fields: []*cms.Field{
 				{Key: "project_id", Type: "text", Value: "prj"},
 				{Key: "city_csv", Type: "asset", Value: csv},
-				{Key: "city_setup_status", Type: "select", Value: "完了"},
+				{Key: "city_setup_status", Type: "tag", Value: map[string]any{"name": "完了"}},
 			},
 		},
 		{
@@ -150,8 +150,15 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 			if tt.wantComments == 0 {
 				tt.wantComments = len(tt.wantStatus)
 			}
-			// the item as the CMS keeps it
-			fields := append([]*cms.Field(nil), tt.fields...)
+			// the item as the CMS keeps it; the status is in the metadata
+			var fields, meta []*cms.Field
+			for _, f := range tt.fields {
+				if f.Key == citySetupStatusField {
+					meta = append(meta, f)
+				} else {
+					fields = append(fields, f)
+				}
+			}
 			var gotArgs []string
 			var gotStatus []CitySetupStatus
 			var gotCSV string
@@ -166,20 +173,22 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 						return &cms.Model{ID: "workspaces", Key: workspacesModel}, nil
 					},
 					MockGetItem: func(ctx context.Context, id string, asset bool) (*cms.Item, error) {
-						return &cms.Item{ID: id, Fields: fields}, nil
+						return &cms.Item{ID: id, Fields: fields, MetadataFields: meta}, nil
 					},
 					MockUpdateItem: func(ctx context.Context, id string, updates []*cms.Field, metadataFields []*cms.Field) (*cms.Item, error) {
 						assert.Equal(t, "item", id)
-						item := &cms.Item{Fields: updates}
-						gotStatus = append(gotStatus, CitySetupStatus(*item.FieldByKey(citySetupStatusField).GetValue().String()))
+						item := &cms.Item{Fields: updates, MetadataFields: metadataFields}
+						f := item.MetadataFieldByKey(citySetupStatusField)
+						require.NotNil(t, f, "the status is written to the metadata")
+						assert.Equal(t, "tag", f.Type)
+						gotStatus = append(gotStatus, CitySetupStatus(*f.GetValue().String()))
 						if f := item.FieldByKey(citySetupCSVField); f != nil {
 							gotCSV = *f.GetValue().String()
 						}
-						for _, u := range updates {
-							if u.Key == citySetupStatusField && tt.statusIgnored {
-								continue
-							}
-							fields = append(fields, u)
+						fields = append(fields, updates...)
+						if !tt.statusIgnored {
+							// the CMS keeps a tag as an object with its name
+							meta = []*cms.Field{{Key: citySetupStatusField, Type: "tag", Value: map[string]any{"name": *f.GetValue().String()}}}
 						}
 						return item, nil
 					},
@@ -234,17 +243,20 @@ func TestHandleCitySetupWebhook_Concurrent(t *testing.T) {
 			MockGetItem: func(ctx context.Context, id string, asset bool) (*cms.Item, error) {
 				mu.Lock()
 				defer mu.Unlock()
-				return &cms.Item{ID: id, Fields: []*cms.Field{
+				item := &cms.Item{ID: id, Fields: []*cms.Field{
 					{Key: "project_id", Type: "text", Value: "prj"},
 					{Key: "city_csv", Type: "asset", Value: csv},
-					{Key: citySetupStatusField, Type: "select", Value: status},
-				}}, nil
+				}}
+				if status != "" {
+					item.MetadataFields = []*cms.Field{{Key: citySetupStatusField, Type: "tag", Value: map[string]any{"name": status}}}
+				}
+				return item, nil
 			},
 			MockUpdateItem: func(ctx context.Context, id string, fields []*cms.Field, metadataFields []*cms.Field) (*cms.Item, error) {
 				mu.Lock()
 				defer mu.Unlock()
-				item := &cms.Item{Fields: fields}
-				if f := item.FieldByKey(citySetupStatusField); f != nil {
+				item := &cms.Item{Fields: fields, MetadataFields: metadataFields}
+				if f := item.MetadataFieldByKey(citySetupStatusField); f != nil {
 					status = *f.GetValue().String()
 				}
 				return item, nil
@@ -332,7 +344,7 @@ func TestReportCitySetup(t *testing.T) {
 	var comment string
 	c := &cmsintegrationcommon.CMSMock{
 		MockUpdateItem: func(ctx context.Context, id string, fields []*cms.Field, metadataFields []*cms.Field) (*cms.Item, error) {
-			got = &cms.Item{ID: id, Fields: fields}
+			got = &cms.Item{ID: id, Fields: fields, MetadataFields: metadataFields}
 			return got, nil
 		},
 		MockCommentToItem: func(ctx context.Context, id, content string) error {
@@ -346,12 +358,12 @@ func TestReportCitySetup(t *testing.T) {
 
 	require.NoError(t, ReportCitySetup(context.Background(), c, "item", res, nil))
 	assert.Equal(t, "item", got.ID)
-	assert.Equal(t, string(CitySetupStatusDone), *got.FieldByKey(citySetupStatusField).GetValue().String())
+	assert.Equal(t, string(CitySetupStatusDone), *got.MetadataFieldByKey(citySetupStatusField).GetValue().String())
 	assert.Equal(t, "都市アイテムの作成が完了しました。\n"+res.String(), comment)
 	// the status is set, so the update does not start the setup again
 	assert.Nil(t, got.FieldByKey(citySetupCSVField))
 
 	require.NoError(t, ReportCitySetup(context.Background(), c, "item", res, errors.New("boom")))
-	assert.Equal(t, string(CitySetupStatusError), *got.FieldByKey(citySetupStatusField).GetValue().String())
+	assert.Equal(t, string(CitySetupStatusError), *got.MetadataFieldByKey(citySetupStatusField).GetValue().String())
 	assert.Equal(t, "都市アイテムの作成に失敗しました。\n"+res.String()+"\nboom", comment)
 }

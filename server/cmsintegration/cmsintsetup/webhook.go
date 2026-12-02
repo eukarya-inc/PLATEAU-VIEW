@@ -47,9 +47,9 @@ type WorkspaceCitySetup struct {
 	ID        string           `cms:"id"`
 	ProjectID string           `cms:"project_id,text"`
 	CityCSV   *cms.PublicAsset `cms:"city_csv,asset"`
-	// Status is the status of the setup. The setup starts when it is empty, so clearing it
-	// starts the setup again, with the CSV in city_csv.
-	Status string `cms:"city_setup_status,select"`
+	// Status is the status of the setup, a tag in the metadata. The setup starts when it is
+	// empty, so clearing it starts the setup again, with the CSV in city_csv.
+	Status *cms.Tag `cms:"city_setup_status,tag,metadata"`
 	// SetupCSV is the ID of the city CSV asset the setup was last started for. It is a record
 	// for people and does not decide whether the setup starts.
 	SetupCSV string `cms:"city_setup_csv,text"`
@@ -102,7 +102,7 @@ func handleCitySetupWebhook(ctx context.Context, s *Services, w *cmswebhook.Payl
 
 	// The status the server writes comes back as webhooks too. They stop here because the
 	// status is set. Clearing the status starts the setup again.
-	if item.CityCSV == nil || item.CityCSV.ID == "" || item.Status != "" {
+	if item.CityCSV == nil || item.CityCSV.ID == "" || item.status() != "" {
 		return nil
 	}
 	if t, ok := citySetupFailedAt[item.ID]; ok && time.Since(t) < citySetupRetryInterval {
@@ -177,7 +177,7 @@ func ReportCitySetup(ctx context.Context, c cms.Interface, itemID string, res *S
 }
 
 // confirmCitySetupStatus reads the status of a workspaces item back, since the CMS drops a
-// field whose key the model does not have without an error.
+// field whose key the schema does not have without an error.
 func confirmCitySetupStatus(ctx context.Context, c cms.Interface, itemID string, want CitySetupStatus) error {
 	raw, err := c.GetItem(ctx, itemID, false)
 	if err != nil {
@@ -185,23 +185,32 @@ func confirmCitySetupStatus(ctx context.Context, c cms.Interface, itemID string,
 	}
 	item := WorkspaceCitySetup{}
 	raw.Unmarshal(&item)
-	if item.Status != string(want) {
-		return fmt.Errorf("%s is %q after writing %q: check that the field exists and has the option", citySetupStatusField, item.Status, want)
+	if got := item.status(); got != string(want) {
+		return fmt.Errorf("%s is %q after writing %q: check that the metadata field exists and has the tag", citySetupStatusField, got, want)
 	}
 	return nil
+}
+
+func (i WorkspaceCitySetup) status() string {
+	if i.Status == nil {
+		return ""
+	}
+	return i.Status.Name
 }
 
 // updateCitySetup updates the status of a workspaces item, and the setup CSV when csvID is not empty.
 // msg is posted as a comment on the item, so the item keeps the history of every run.
 func updateCitySetup(ctx context.Context, c cms.Interface, itemID, csvID string, status CitySetupStatus, msg string) error {
-	fields := []*cms.Field{
-		{Key: citySetupStatusField, Type: "select", Value: string(status)},
+	// the status is a tag in the metadata, set by its name
+	metadataFields := []*cms.Field{
+		{Key: citySetupStatusField, Type: "tag", Value: string(status)},
 	}
+	var fields []*cms.Field
 	if csvID != "" {
 		fields = append(fields, &cms.Field{Key: citySetupCSVField, Type: "text", Value: csvID})
 	}
 
-	if _, err := c.UpdateItem(ctx, itemID, fields, nil); err != nil {
+	if _, err := c.UpdateItem(ctx, itemID, fields, metadataFields); err != nil {
 		return fmt.Errorf("failed to update workspaces item: %w", err)
 	}
 
