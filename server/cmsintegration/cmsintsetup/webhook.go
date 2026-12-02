@@ -31,17 +31,27 @@ const (
 	CitySetupStatusError   CitySetupStatus = "エラー"
 )
 
-// citySetupLock serializes reading a workspaces item and recording its CSV in
-// city_setup_csv, so that close webhooks for the same CSV in this process start
-// only one job.
+// citySetupLock serializes reading a workspaces item and writing its status, so that
+// close webhooks for the same item in this process start only one job.
 var citySetupLock sync.Mutex
+
+// citySetupRetryInterval is how long a setup whose status could not be written is not
+// tried again, so that a status field the CMS does not take cannot start a job on every
+// webhook the failed attempt causes.
+const citySetupRetryInterval = 10 * time.Minute
+
+var citySetupFailedAt = map[string]time.Time{}
 
 // WorkspaceCitySetup is the part of a workspaces item in the system project that drives the city setup.
 type WorkspaceCitySetup struct {
 	ID        string           `cms:"id"`
 	ProjectID string           `cms:"project_id,text"`
 	CityCSV   *cms.PublicAsset `cms:"city_csv,asset"`
-	// SetupCSV is the ID of the city CSV asset the setup was last started for.
+	// Status is the status of the setup. The setup starts when it is empty, so clearing it
+	// starts the setup again, with the CSV in city_csv.
+	Status string `cms:"city_setup_status,select"`
+	// SetupCSV is the ID of the city CSV asset the setup was last started for. It is a record
+	// for people and does not decide whether the setup starts.
 	SetupCSV string `cms:"city_setup_csv,text"`
 }
 
@@ -90,9 +100,12 @@ func handleCitySetupWebhook(ctx context.Context, s *Services, w *cmswebhook.Payl
 	item := WorkspaceCitySetup{}
 	raw.Unmarshal(&item)
 
-	// The status updates below come back as webhooks too. They stop here because
-	// the CSV has already been recorded. Clearing city_setup_csv runs the setup again.
-	if item.CityCSV == nil || item.CityCSV.ID == "" || item.CityCSV.ID == item.SetupCSV {
+	// The status the server writes comes back as webhooks too. They stop here because the
+	// status is set. Clearing the status starts the setup again.
+	if item.CityCSV == nil || item.CityCSV.ID == "" || item.Status != "" {
+		return nil
+	}
+	if t, ok := citySetupFailedAt[item.ID]; ok && time.Since(t) < citySetupRetryInterval {
 		return nil
 	}
 
@@ -103,8 +116,21 @@ func handleCitySetupWebhook(ctx context.Context, s *Services, w *cmswebhook.Payl
 		return updateCitySetup(ctx, s.CMS, item.ID, item.CityCSV.ID, CitySetupStatusError, "city_csv のURLを取得できませんでした。")
 	}
 
-	if err := updateCitySetup(ctx, s.CMS, item.ID, item.CityCSV.ID, CitySetupStatusRunning, "都市アイテムの作成を開始しました。"); err != nil {
+	if err := updateCitySetup(ctx, s.CMS, item.ID, item.CityCSV.ID, CitySetupStatusRunning, ""); err != nil {
 		return err
+	}
+
+	// Starting a job while the status stays empty would start one on every later webhook,
+	// so the job runs only once the status is confirmed.
+	if err := confirmCitySetupStatus(ctx, s.CMS, item.ID, CitySetupStatusRunning); err != nil {
+		citySetupFailedAt[item.ID] = time.Now()
+		log.Errorfc(ctx, "cmsintsetup: city setup of %s is not started: %v", item.ID, err)
+		return err
+	}
+	delete(citySetupFailedAt, item.ID)
+
+	if err := s.CMS.CommentToItem(ctx, item.ID, "都市アイテムの作成を開始しました。"); err != nil {
+		return fmt.Errorf("failed to comment to workspaces item: %w", err)
 	}
 
 	args := []string{
@@ -138,6 +164,21 @@ func ReportCitySetup(ctx context.Context, c cms.Interface, itemID string, res *S
 	}
 
 	return updateCitySetup(ctx, c, itemID, "", status, msg)
+}
+
+// confirmCitySetupStatus reads the status of a workspaces item back, since the CMS leaves
+// a select field unchanged when the value is not one of its options.
+func confirmCitySetupStatus(ctx context.Context, c cms.Interface, itemID string, want CitySetupStatus) error {
+	raw, err := c.GetItem(ctx, itemID, false)
+	if err != nil {
+		return fmt.Errorf("failed to get workspaces item: %w", err)
+	}
+	item := WorkspaceCitySetup{}
+	raw.Unmarshal(&item)
+	if item.Status != string(want) {
+		return fmt.Errorf("%s is %q after writing %q: check that the field exists and has the option", citySetupStatusField, item.Status, want)
+	}
+	return nil
 }
 
 // updateCitySetup updates the status of a workspaces item, and the setup CSV when csvID is not empty.

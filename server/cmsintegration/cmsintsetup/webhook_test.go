@@ -5,6 +5,7 @@ import (
 	"errors"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/eukarya-inc/PLATEAU-VIEW/server/cmsintegration/cmsintegrationcommon"
 	cms "github.com/reearth/reearth-cms-api/go"
@@ -22,11 +23,15 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 		modelID  string
 		fields   []*cms.Field
 		jobErr   error
-		wantArgs []string
+		// the CMS does not take the status (e.g. the select has no such option)
+		statusIgnored bool
+		wantArgs      []string
 		// status written to the workspaces item, in order
 		wantStatus []CitySetupStatus
 		wantCSV    string
-		wantErr    bool
+		// comments posted to the workspaces item; -1 means one per status change
+		wantComments int
+		wantErr      bool
 	}{
 		{
 			name:     "start the job",
@@ -47,7 +52,17 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 			wantCSV:    "csv",
 		},
 		{
-			name:     "CSV already processed",
+			name:     "already started",
+			modelKey: workspacesModel,
+			modelID:  "workspaces",
+			fields: []*cms.Field{
+				{Key: "project_id", Type: "text", Value: "prj"},
+				{Key: "city_csv", Type: "asset", Value: csv},
+				{Key: "city_setup_status", Type: "select", Value: "完了"},
+			},
+		},
+		{
+			name:     "status cleared to start again with the same CSV",
 			modelKey: workspacesModel,
 			modelID:  "workspaces",
 			fields: []*cms.Field{
@@ -55,6 +70,29 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 				{Key: "city_csv", Type: "asset", Value: csv},
 				{Key: "city_setup_csv", Type: "text", Value: "csv"},
 			},
+			wantArgs: []string{
+				"setup-city-items",
+				"-project", "prj",
+				"-system-project", "system",
+				"-file", "https://example.com/cities.csv",
+				"-report-item", "item",
+			},
+			wantStatus: []CitySetupStatus{CitySetupStatusRunning},
+			wantCSV:    "csv",
+		},
+		{
+			name:     "status not taken by the CMS",
+			modelKey: workspacesModel,
+			modelID:  "workspaces",
+			fields: []*cms.Field{
+				{Key: "project_id", Type: "text", Value: "prj"},
+				{Key: "city_csv", Type: "asset", Value: csv},
+			},
+			statusIgnored: true,
+			wantStatus:    []CitySetupStatus{CitySetupStatusRunning},
+			wantCSV:       "csv",
+			wantComments:  0,
+			wantErr:       true,
 		},
 		{
 			name:     "no CSV",
@@ -108,6 +146,12 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			citySetupFailedAt = map[string]time.Time{}
+			if tt.wantComments == 0 && !tt.statusIgnored {
+				tt.wantComments = len(tt.wantStatus)
+			}
+			// the item as the CMS keeps it
+			fields := append([]*cms.Field(nil), tt.fields...)
 			var gotArgs []string
 			var gotStatus []CitySetupStatus
 			var gotCSV string
@@ -122,15 +166,20 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 						return &cms.Model{ID: "workspaces", Key: workspacesModel}, nil
 					},
 					MockGetItem: func(ctx context.Context, id string, asset bool) (*cms.Item, error) {
-						assert.True(t, asset)
-						return &cms.Item{ID: id, Fields: tt.fields}, nil
+						return &cms.Item{ID: id, Fields: fields}, nil
 					},
-					MockUpdateItem: func(ctx context.Context, id string, fields []*cms.Field, metadataFields []*cms.Field) (*cms.Item, error) {
+					MockUpdateItem: func(ctx context.Context, id string, updates []*cms.Field, metadataFields []*cms.Field) (*cms.Item, error) {
 						assert.Equal(t, "item", id)
-						item := &cms.Item{Fields: fields}
+						item := &cms.Item{Fields: updates}
 						gotStatus = append(gotStatus, CitySetupStatus(*item.FieldByKey(citySetupStatusField).GetValue().String()))
 						if f := item.FieldByKey(citySetupCSVField); f != nil {
 							gotCSV = *f.GetValue().String()
+						}
+						for _, u := range updates {
+							if u.Key == citySetupStatusField && tt.statusIgnored {
+								continue
+							}
+							fields = append(fields, u)
 						}
 						return item, nil
 					},
@@ -163,8 +212,7 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 			assert.Equal(t, tt.wantArgs, gotArgs)
 			assert.Equal(t, tt.wantStatus, gotStatus)
 			assert.Equal(t, tt.wantCSV, gotCSV)
-			// every status change comes with a comment
-			assert.Equal(t, len(tt.wantStatus), gotComments)
+			assert.Equal(t, tt.wantComments, gotComments)
 		})
 	}
 }
@@ -173,8 +221,9 @@ func TestHandleCitySetupWebhook_Concurrent(t *testing.T) {
 	csv := map[string]any{"id": "csv", "url": "https://example.com/cities.csv"}
 
 	var mu sync.Mutex
-	setupCSV := ""
+	status := ""
 	jobs := 0
+	citySetupFailedAt = map[string]time.Time{}
 
 	s := &Services{
 		SystemProject: "system",
@@ -188,15 +237,15 @@ func TestHandleCitySetupWebhook_Concurrent(t *testing.T) {
 				return &cms.Item{ID: id, Fields: []*cms.Field{
 					{Key: "project_id", Type: "text", Value: "prj"},
 					{Key: "city_csv", Type: "asset", Value: csv},
-					{Key: citySetupCSVField, Type: "text", Value: setupCSV},
+					{Key: citySetupStatusField, Type: "select", Value: status},
 				}}, nil
 			},
 			MockUpdateItem: func(ctx context.Context, id string, fields []*cms.Field, metadataFields []*cms.Field) (*cms.Item, error) {
 				mu.Lock()
 				defer mu.Unlock()
 				item := &cms.Item{Fields: fields}
-				if f := item.FieldByKey(citySetupCSVField); f != nil {
-					setupCSV = *f.GetValue().String()
+				if f := item.FieldByKey(citySetupStatusField); f != nil {
+					status = *f.GetValue().String()
 				}
 				return item, nil
 			},
@@ -254,7 +303,7 @@ func TestReportCitySetup(t *testing.T) {
 	assert.Equal(t, "item", got.ID)
 	assert.Equal(t, string(CitySetupStatusDone), *got.FieldByKey(citySetupStatusField).GetValue().String())
 	assert.Equal(t, "都市アイテムの作成が完了しました。\n"+res.String(), comment)
-	// the CSV is kept, so the update does not start the setup again
+	// the status is set, so the update does not start the setup again
 	assert.Nil(t, got.FieldByKey(citySetupCSVField))
 
 	require.NoError(t, ReportCitySetup(context.Background(), c, "item", res, errors.New("boom")))
