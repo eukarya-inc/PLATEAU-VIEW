@@ -89,9 +89,9 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 				{Key: "city_csv", Type: "asset", Value: csv},
 			},
 			statusIgnored: true,
-			wantStatus:    []CitySetupStatus{CitySetupStatusRunning},
+			wantStatus:    []CitySetupStatus{CitySetupStatusRunning, CitySetupStatusError},
 			wantCSV:       "csv",
-			wantComments:  0,
+			wantComments:  1,
 			wantErr:       true,
 		},
 		{
@@ -147,7 +147,7 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			citySetupFailedAt = map[string]time.Time{}
-			if tt.wantComments == 0 && !tt.statusIgnored {
+			if tt.wantComments == 0 {
 				tt.wantComments = len(tt.wantStatus)
 			}
 			// the item as the CMS keeps it
@@ -280,6 +280,51 @@ func TestHandleCitySetupWebhook_Concurrent(t *testing.T) {
 	wg.Wait()
 
 	assert.Equal(t, 1, jobs)
+}
+
+// When the CMS does not keep the status, the webhooks the server's own writes cause read an
+// empty status again. They must not write and comment again and again.
+func TestHandleCitySetupWebhook_StatusDropped(t *testing.T) {
+	citySetupFailedAt = map[string]time.Time{}
+	csv := map[string]any{"id": "csv", "url": "https://example.com/cities.csv"}
+	updates, comments, jobs := 0, 0, 0
+	s := &Services{
+		SystemProject: "system",
+		CMS: &cmsintegrationcommon.CMSMock{
+			MockGetModelByKey: func(ctx context.Context, projectID, key string) (*cms.Model, error) {
+				return &cms.Model{ID: "workspaces", Key: workspacesModel}, nil
+			},
+			MockGetItem: func(ctx context.Context, id string, asset bool) (*cms.Item, error) {
+				// no project_id, and the status never stays
+				return &cms.Item{ID: id, Fields: []*cms.Field{{Key: "city_csv", Type: "asset", Value: csv}}}, nil
+			},
+			MockUpdateItem: func(ctx context.Context, id string, fields, metadataFields []*cms.Field) (*cms.Item, error) {
+				updates++
+				return &cms.Item{}, nil
+			},
+			MockCommentToItem: func(ctx context.Context, id, content string) error {
+				comments++
+				return nil
+			},
+		},
+		RunJob: func(ctx context.Context, args []string) error {
+			jobs++
+			return nil
+		},
+	}
+	payload := &cmswebhook.Payload{
+		Type: cmswebhook.EventItemUpdate,
+		ItemData: &cmswebhook.ItemData{
+			Item:  &cms.Item{ID: "item"},
+			Model: &cms.Model{ID: "workspaces", Key: workspacesModel},
+		},
+	}
+	for range 5 {
+		assert.NoError(t, handleCitySetupWebhook(context.Background(), s, payload))
+	}
+	assert.Equal(t, 1, updates)
+	assert.Equal(t, 1, comments)
+	assert.Equal(t, 0, jobs)
 }
 
 func TestReportCitySetup(t *testing.T) {

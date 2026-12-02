@@ -35,9 +35,9 @@ const (
 // close webhooks for the same item in this process start only one job.
 var citySetupLock sync.Mutex
 
-// citySetupRetryInterval is how long a setup whose status could not be written is not
-// tried again, so that a status field the CMS does not take cannot start a job on every
-// webhook the failed attempt causes.
+// citySetupRetryInterval is how long an item whose setup was attempted but not started is
+// not tried again in this process, so that a status the CMS does not keep cannot make the
+// webhooks the attempt causes start it again and again.
 const citySetupRetryInterval = 10 * time.Minute
 
 var citySetupFailedAt = map[string]time.Time{}
@@ -108,6 +108,10 @@ func handleCitySetupWebhook(ctx context.Context, s *Services, w *cmswebhook.Payl
 	if t, ok := citySetupFailedAt[item.ID]; ok && time.Since(t) < citySetupRetryInterval {
 		return nil
 	}
+	// Every write below sends a webhook back. If the status does not stay (the field key
+	// differs, so the CMS drops it), that webhook reads an empty status again; the item is
+	// not tried again for a while, so this cannot loop. A successful start clears it.
+	citySetupFailedAt[item.ID] = time.Now()
 
 	if item.ProjectID == "" {
 		return updateCitySetup(ctx, s.CMS, item.ID, item.CityCSV.ID, CitySetupStatusError, "project_id が設定されていません。")
@@ -116,21 +120,27 @@ func handleCitySetupWebhook(ctx context.Context, s *Services, w *cmswebhook.Payl
 		return updateCitySetup(ctx, s.CMS, item.ID, item.CityCSV.ID, CitySetupStatusError, "city_csv のURLを取得できませんでした。")
 	}
 
+	// The CMS rejects a select value that is not one of its options, and drops a field whose
+	// key the model does not have.
 	if err := updateCitySetup(ctx, s.CMS, item.ID, item.CityCSV.ID, CitySetupStatusRunning, ""); err != nil {
+		log.Errorfc(ctx, "cmsintsetup: city setup of %s is not started: %v", item.ID, err)
 		return err
 	}
 
 	// Starting a job while the status stays empty would start one on every later webhook,
 	// so the job runs only once the status is confirmed.
 	if err := confirmCitySetupStatus(ctx, s.CMS, item.ID, CitySetupStatusRunning); err != nil {
-		citySetupFailedAt[item.ID] = time.Now()
 		log.Errorfc(ctx, "cmsintsetup: city setup of %s is not started: %v", item.ID, err)
+		// The status may have been written though it could not be read back. Leave エラー
+		// with a comment instead of 実行中 with no job.
+		_ = updateCitySetup(ctx, s.CMS, item.ID, "", CitySetupStatusError, fmt.Sprintf("都市アイテムの作成を開始できませんでした: %v", err))
 		return err
 	}
 	delete(citySetupFailedAt, item.ID)
 
+	// the job still starts when the comment fails, since the status already says 実行中
 	if err := s.CMS.CommentToItem(ctx, item.ID, "都市アイテムの作成を開始しました。"); err != nil {
-		return fmt.Errorf("failed to comment to workspaces item: %w", err)
+		log.Warnfc(ctx, "cmsintsetup: failed to comment to workspaces item %s: %v", item.ID, err)
 	}
 
 	args := []string{
@@ -166,8 +176,8 @@ func ReportCitySetup(ctx context.Context, c cms.Interface, itemID string, res *S
 	return updateCitySetup(ctx, c, itemID, "", status, msg)
 }
 
-// confirmCitySetupStatus reads the status of a workspaces item back, since the CMS leaves
-// a select field unchanged when the value is not one of its options.
+// confirmCitySetupStatus reads the status of a workspaces item back, since the CMS drops a
+// field whose key the model does not have without an error.
 func confirmCitySetupStatus(ctx context.Context, c cms.Interface, itemID string, want CitySetupStatus) error {
 	raw, err := c.GetItem(ctx, itemID, false)
 	if err != nil {
