@@ -47,6 +47,23 @@ func TestParseSetupCSV(t *testing.T) {
 			err:              nil,
 		},
 		{
+			name: "empty rows are skipped",
+			csvData: "city_code,city,city_en,pref,Feature1\n" +
+				"13201,八王子市,hachioji-shi,東京都,Yes\n" +
+				",,,,\n" +
+				", ,,,\n",
+			expected: []SetupCSVItem{
+				{
+					Name:       "八王子市",
+					NameEn:     "hachioji-shi",
+					Code:       "13201",
+					Prefecture: "東京都",
+					Features:   []string{"Feature1"},
+				},
+			},
+			expectedFeatures: []string{"Feature1"},
+		},
+		{
 			name: "normalized csv",
 			csvData: "\ufeffcity_code,city,city_en,pref,Feature1\n" +
 				"2321,鰺ヶ沢町,ajigasawa-machi,青森県,LOD2\n" +

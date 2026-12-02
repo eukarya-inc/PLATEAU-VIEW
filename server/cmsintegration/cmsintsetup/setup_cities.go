@@ -464,6 +464,11 @@ func parseSetupCSV(r io.Reader) ([]SetupCSVItem, []string, error) {
 			row[i] = nv
 		}
 
+		// spreadsheet apps write the empty rows below the data as rows of commas
+		if !slices.ContainsFunc(row, func(v string) bool { return v != "" }) {
+			continue
+		}
+
 		if row[nameIndex] == "" {
 			return nil, nil, fmt.Errorf("empty city name at line %d", line)
 		}
