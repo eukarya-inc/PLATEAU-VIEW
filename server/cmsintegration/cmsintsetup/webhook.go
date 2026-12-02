@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"path"
 	"sync"
 	"time"
 
@@ -17,7 +18,6 @@ import (
 
 const (
 	workspacesModel      = "workspaces"
-	citySetupCSVField    = "city_setup_csv"
 	citySetupStatusField = "city_setup_status"
 	// citySetupJobTimeout covers a full year of cities, which takes a few thousand CMS requests.
 	citySetupJobTimeout = 3 * time.Hour
@@ -50,9 +50,6 @@ type WorkspaceCitySetup struct {
 	// Status is the status of the setup, a tag in the metadata. The setup starts when it is
 	// empty, so clearing it starts the setup again, with the CSV in city_csv.
 	Status *cms.Tag `cms:"city_setup_status,tag,metadata"`
-	// SetupCSV is the ID of the city CSV asset the setup was last started for. It is a record
-	// for people and does not decide whether the setup starts.
-	SetupCSV string `cms:"city_setup_csv,text"`
 }
 
 // WebhookHandler starts the city setup when a city CSV is attached to a workspaces item in the system project.
@@ -114,15 +111,15 @@ func handleCitySetupWebhook(ctx context.Context, s *Services, w *cmswebhook.Payl
 	citySetupFailedAt[item.ID] = time.Now()
 
 	if item.ProjectID == "" {
-		return updateCitySetup(ctx, s.CMS, item.ID, item.CityCSV.ID, CitySetupStatusError, "project_id が設定されていません。")
+		return updateCitySetup(ctx, s.CMS, item.ID, CitySetupStatusError, "project_id が設定されていません。")
 	}
 	if item.CityCSV.URL == "" {
-		return updateCitySetup(ctx, s.CMS, item.ID, item.CityCSV.ID, CitySetupStatusError, "city_csv のURLを取得できませんでした。")
+		return updateCitySetup(ctx, s.CMS, item.ID, CitySetupStatusError, "city_csv のURLを取得できませんでした。")
 	}
 
 	// The CMS rejects a select value that is not one of its options, and drops a field whose
 	// key the model does not have.
-	if err := updateCitySetup(ctx, s.CMS, item.ID, item.CityCSV.ID, CitySetupStatusRunning, ""); err != nil {
+	if err := updateCitySetup(ctx, s.CMS, item.ID, CitySetupStatusRunning, ""); err != nil {
 		log.Errorfc(ctx, "cmsintsetup: city setup of %s is not started: %v", item.ID, err)
 		return err
 	}
@@ -133,13 +130,13 @@ func handleCitySetupWebhook(ctx context.Context, s *Services, w *cmswebhook.Payl
 		log.Errorfc(ctx, "cmsintsetup: city setup of %s is not started: %v", item.ID, err)
 		// The status may have been written though it could not be read back. Leave エラー
 		// with a comment instead of 実行中 with no job.
-		_ = updateCitySetup(ctx, s.CMS, item.ID, "", CitySetupStatusError, fmt.Sprintf("都市アイテムの作成を開始できませんでした: %v", err))
+		_ = updateCitySetup(ctx, s.CMS, item.ID, CitySetupStatusError, fmt.Sprintf("都市アイテムの作成を開始できませんでした: %v", err))
 		return err
 	}
 	delete(citySetupFailedAt, item.ID)
 
 	// the job still starts when the comment fails, since the status already says 実行中
-	if err := s.CMS.CommentToItem(ctx, item.ID, "都市アイテムの作成を開始しました。"); err != nil {
+	if err := s.CMS.CommentToItem(ctx, item.ID, fmt.Sprintf("都市アイテムの作成を開始しました。CSV: %s", path.Base(item.CityCSV.URL))); err != nil {
 		log.Warnfc(ctx, "cmsintsetup: failed to comment to workspaces item %s: %v", item.ID, err)
 	}
 
@@ -153,7 +150,7 @@ func handleCitySetupWebhook(ctx context.Context, s *Services, w *cmswebhook.Payl
 
 	log.Infofc(ctx, "run job: %v", args)
 	if err := s.RunJob(ctx, args); err != nil {
-		_ = updateCitySetup(ctx, s.CMS, item.ID, item.CityCSV.ID, CitySetupStatusError, fmt.Sprintf("ジョブを起動できませんでした: %v", err))
+		_ = updateCitySetup(ctx, s.CMS, item.ID, CitySetupStatusError, fmt.Sprintf("ジョブを起動できませんでした: %v", err))
 		return fmt.Errorf("failed to run job: %w", err)
 	}
 
@@ -173,7 +170,7 @@ func ReportCitySetup(ctx context.Context, c cms.Interface, itemID string, res *S
 		msg += "\n" + setupErr.Error()
 	}
 
-	return updateCitySetup(ctx, c, itemID, "", status, msg)
+	return updateCitySetup(ctx, c, itemID, status, msg)
 }
 
 // confirmCitySetupStatus reads the status of a workspaces item back, since the CMS drops a
@@ -198,19 +195,14 @@ func (i WorkspaceCitySetup) status() string {
 	return i.Status.Name
 }
 
-// updateCitySetup updates the status of a workspaces item, and the setup CSV when csvID is not empty.
+// updateCitySetup updates the status of a workspaces item.
 // msg is posted as a comment on the item, so the item keeps the history of every run.
-func updateCitySetup(ctx context.Context, c cms.Interface, itemID, csvID string, status CitySetupStatus, msg string) error {
+func updateCitySetup(ctx context.Context, c cms.Interface, itemID string, status CitySetupStatus, msg string) error {
 	// the status is a tag in the metadata, set by its name
 	metadataFields := []*cms.Field{
 		{Key: citySetupStatusField, Type: "tag", Value: string(status)},
 	}
-	var fields []*cms.Field
-	if csvID != "" {
-		fields = append(fields, &cms.Field{Key: citySetupCSVField, Type: "text", Value: csvID})
-	}
-
-	if _, err := c.UpdateItem(ctx, itemID, fields, metadataFields); err != nil {
+	if _, err := c.UpdateItem(ctx, itemID, nil, metadataFields); err != nil {
 		return fmt.Errorf("failed to update workspaces item: %w", err)
 	}
 

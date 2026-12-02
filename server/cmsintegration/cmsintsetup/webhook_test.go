@@ -28,7 +28,6 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 		wantArgs      []string
 		// status written to the workspaces item, in order
 		wantStatus []CitySetupStatus
-		wantCSV    string
 		// comments posted to the workspaces item; -1 means one per status change
 		wantComments int
 		wantErr      bool
@@ -49,7 +48,6 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 				"-report-item", "item",
 			},
 			wantStatus: []CitySetupStatus{CitySetupStatusRunning},
-			wantCSV:    "csv",
 		},
 		{
 			name:     "already started",
@@ -68,7 +66,6 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 			fields: []*cms.Field{
 				{Key: "project_id", Type: "text", Value: "prj"},
 				{Key: "city_csv", Type: "asset", Value: csv},
-				{Key: "city_setup_csv", Type: "text", Value: "csv"},
 			},
 			wantArgs: []string{
 				"setup-city-items",
@@ -78,7 +75,6 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 				"-report-item", "item",
 			},
 			wantStatus: []CitySetupStatus{CitySetupStatusRunning},
-			wantCSV:    "csv",
 		},
 		{
 			name:     "status not taken by the CMS",
@@ -90,7 +86,6 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 			},
 			statusIgnored: true,
 			wantStatus:    []CitySetupStatus{CitySetupStatusRunning, CitySetupStatusError},
-			wantCSV:       "csv",
 			wantComments:  1,
 			wantErr:       true,
 		},
@@ -110,7 +105,6 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 				{Key: "city_csv", Type: "asset", Value: csv},
 			},
 			wantStatus: []CitySetupStatus{CitySetupStatusError},
-			wantCSV:    "csv",
 		},
 		{
 			name:     "job fails to start",
@@ -129,7 +123,6 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 				"-report-item", "item",
 			},
 			wantStatus: []CitySetupStatus{CitySetupStatusRunning, CitySetupStatusError},
-			wantCSV:    "csv",
 			wantErr:    true,
 		},
 		{
@@ -161,7 +154,6 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 			}
 			var gotArgs []string
 			var gotStatus []CitySetupStatus
-			var gotCSV string
 			var gotComments int
 
 			s := &Services{
@@ -182,9 +174,7 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 						require.NotNil(t, f, "the status is written to the metadata")
 						assert.Equal(t, "tag", f.Type)
 						gotStatus = append(gotStatus, CitySetupStatus(*f.GetValue().String()))
-						if f := item.FieldByKey(citySetupCSVField); f != nil {
-							gotCSV = *f.GetValue().String()
-						}
+						assert.Empty(t, updates, "only the metadata is written")
 						fields = append(fields, updates...)
 						if !tt.statusIgnored {
 							// the CMS keeps a tag as an object with its name
@@ -220,7 +210,6 @@ func TestHandleCitySetupWebhook(t *testing.T) {
 			}
 			assert.Equal(t, tt.wantArgs, gotArgs)
 			assert.Equal(t, tt.wantStatus, gotStatus)
-			assert.Equal(t, tt.wantCSV, gotCSV)
 			assert.Equal(t, tt.wantComments, gotComments)
 		})
 	}
@@ -360,8 +349,7 @@ func TestReportCitySetup(t *testing.T) {
 	assert.Equal(t, "item", got.ID)
 	assert.Equal(t, string(CitySetupStatusDone), *got.MetadataFieldByKey(citySetupStatusField).GetValue().String())
 	assert.Equal(t, "都市アイテムの作成が完了しました。\n"+res.String(), comment)
-	// the status is set, so the update does not start the setup again
-	assert.Nil(t, got.FieldByKey(citySetupCSVField))
+	assert.Empty(t, got.Fields)
 
 	require.NoError(t, ReportCitySetup(context.Background(), c, "item", res, errors.New("boom")))
 	assert.Equal(t, string(CitySetupStatusError), *got.MetadataFieldByKey(citySetupStatusField).GetValue().String())
