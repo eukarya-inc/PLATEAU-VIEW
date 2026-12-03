@@ -33,7 +33,11 @@ export type GeneralFeatureContentProps = {
 };
 
 export const getGeneralFeatureInformation = ({ rootLayer, values }: GeneralFeatureContentProps) => {
-  const firstFeature = window.reearth?.layers?.findFeatureById?.(values[0].layerId, values[0].key);
+  // `findFeatureById` ignores the layer ID and can return a feature with the same ID in another layer,
+  // e.g. CZML files number their entities "1", "2", ... `findFeaturesByIds` only searches the given layer.
+  const firstFeature = window.reearth?.layers?.findFeaturesByIds?.(values[0].layerId, [
+    values[0].key,
+  ])?.[0];
 
   const hasDescription = !!firstFeature?.metaData?.description;
   const displayType =
