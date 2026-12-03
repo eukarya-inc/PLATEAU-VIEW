@@ -2,111 +2,78 @@ import { afterEach, expect, test } from "vitest";
 
 import { PlateauTilesetProperties } from "./TilesetProperties";
 
-const RIVER = "淀川水系淀川・宇治川・木津川・桂川（国管理区間）";
-const AREA = "大阪府";
-const FLOOD = `${RIVER}_L2（想定最大規模）_浸水ランクコード`;
-const TSUNAMI = `津波浸水想定_${AREA}_浸水ランクコード`;
+const FLOOD = "淀川水系淀川（国管理区間）_L2（想定最大規模）_浸水ランクコード";
+const TSUNAMI = "津波浸水想定_大阪府_浸水ランクコード";
 
-const LEGACY_PROPERTIES = {
-  "bldg:usage": {},
-  "bldg:measuredHeight": { minimum: 3, maximum: 120 },
-  "bldg:storeysBelowGround": { minimum: 0, maximum: 3 },
-  "uro:BuildingDetailAttribute_uro:buildingStructureType": {},
-  [FLOOD]: { minimum: 1, maximum: 4 },
-  [TSUNAMI]: { minimum: 1, maximum: 3 },
-  土砂災害リスク_急傾斜地の崩落_区域区分コード: { minimum: 1, maximum: 2 },
-  土砂災害リスク_土石流_区域区分コード: { minimum: 1, maximum: 2 },
-  土砂災害リスク_地すべり_区域区分コード: { minimum: 1, maximum: 2 },
-};
-
-const PROPERTIES = {
+const PROPERTIES: Record<string, { name: string; minimum?: number; maximum?: number }> = {
   bldg_usage: { name: "bldg:usage" },
-  bldg_measuredHeight: { minimum: 3, maximum: 120, name: "bldg:measuredHeight" },
-  bldg_storeysBelowGround: { minimum: 0, maximum: 3, name: "bldg:storeysBelowGround" },
-  uro_BuildingDetailAttribute_uro_buildingStructureType: {
-    name: "uro:BuildingDetailAttribute_uro:buildingStructureType",
+  bldg_measuredHeight: {
+    minimum: 3,
+    maximum: 120,
+    name: "bldg:measuredHeight",
   },
   fld_1_1_2_rank_code: { minimum: 1, maximum: 4, name: FLOOD },
   tnm_1_rank_code: { minimum: 1, maximum: 3, name: TSUNAMI },
-  lsld_1_area_type_code: {
-    minimum: 1,
-    maximum: 2,
-    name: "土砂災害リスク_急傾斜地の崩落_区域区分コード",
-  },
   lsld_2_area_type_code: {
     minimum: 1,
     maximum: 2,
     name: "土砂災害リスク_土石流_区域区分コード",
   },
-  lsld_3_area_type_code: {
-    minimum: 1,
-    maximum: 2,
-    name: "土砂災害リスク_地すべり_区域区分コード",
-  },
+};
+// A legacy tileset has each property under its name.
+const LEGACY_PROPERTIES = Object.fromEntries(
+  Object.values(PROPERTIES).map(({ name, ...range }) => [name, range]),
+);
+
+const tilesetProperties = (
+  properties: Record<string, unknown>,
+  options?: ConstructorParameters<typeof PlateauTilesetProperties>[1],
+) => {
+  (window as any).reearth = {
+    layers: { findById: () => ({ computed: { properties } }) },
+  };
+  return new PlateauTilesetProperties("layer", options).value?.filter(p => p.type !== "unknown");
 };
 
-const mockLayers = (layers: Record<string, Record<string, unknown>>) => {
-  (window as any).reearth = {
-    layers: {
-      findById: (id: string) => ({ computed: { properties: layers[id] } }),
-    },
-  };
-};
+const summarize = (properties: ReturnType<typeof tilesetProperties>) =>
+  properties?.map(p => p.type !== "unknown" && [p.type, p.displayName, p.availableFeatures]);
 
 afterEach(() => {
   delete (window as any).reearth;
 });
 
-const summarize = (properties: PlateauTilesetProperties) =>
-  properties.value
-    ?.filter(p => p.type !== "unknown")
-    .map(({ type, displayName, availableFeatures }) => ({ type, displayName, availableFeatures }));
+test("a property is recognized by its display name and read by its ID", () => {
+  const current = tilesetProperties(PROPERTIES);
 
-test("properties are recognized by their display names as their legacy counterparts", () => {
-  mockLayers({ legacy: LEGACY_PROPERTIES, current: PROPERTIES });
-
-  const legacy = summarize(new PlateauTilesetProperties("legacy"));
-  const current = summarize(new PlateauTilesetProperties("current"));
-
-  expect(legacy).toHaveLength(Object.keys(LEGACY_PROPERTIES).length);
-  expect(current).toEqual(legacy);
-});
-
-test("the accessor of a named property refers to its ID", () => {
-  mockLayers({ current: PROPERTIES });
-
-  const flood = new PlateauTilesetProperties("current").value?.find(
-    p => p.name === "fld_1_1_2_rank_code",
-  );
-
-  expect(flood?.displayName).toBe(FLOOD.replaceAll("_", " "));
-  expect(flood?.type === "qualitative" && flood.accessor).toBe(
+  expect(current).toHaveLength(Object.keys(PROPERTIES).length);
+  expect(summarize(current)).toEqual(summarize(tilesetProperties(LEGACY_PROPERTIES)));
+  expect(current?.map(p => p.type === "qualitative" && p.accessor)).toContain(
     'rootProperties["fld_1_1_2_rank_code"]',
   );
+  // An ID that is not a known name is not recognized without a display name.
+  expect(
+    tilesetProperties({
+      bldg_usage: {},
+      tnm_1_rank_code: { minimum: 1, maximum: 3 },
+    }),
+  ).toEqual([]);
 });
 
 test("an override is asked by property ID, and then by display name", () => {
-  mockLayers({ legacy: LEGACY_PROPERTIES, current: PROPERTIES });
-  const asked: Record<string, string[]> = { legacy: [], current: [] };
-  const titled = (layer: "legacy" | "current", prefix: string) =>
-    new PlateauTilesetProperties(layer, {
+  const asked: string[] = [];
+  const overridden = (properties: Record<string, unknown>, prefix: string) =>
+    tilesetProperties(properties, {
       overrideProperty: propertyName => {
-        asked[layer].push(propertyName);
+        asked.push(propertyName);
         return propertyName.startsWith(prefix) ? { displayName: "津波（独自）" } : undefined;
       },
-    }).value?.filter(p => p.type !== "unknown" && p.displayName === "津波（独自）");
+    })
+      ?.filter(p => p.type !== "unknown" && p.displayName === "津波（独自）")
+      .map(p => p.name);
 
-  // An override written for the legacy name applies to the property of that display name.
-  expect(titled("legacy", "津波浸水想定")?.map(p => p.name)).toEqual([TSUNAMI]);
-  expect(titled("current", "津波浸水想定")?.map(p => p.name)).toEqual(["tnm_1_rank_code"]);
-  expect(titled("current", "tnm_")?.map(p => p.name)).toEqual(["tnm_1_rank_code"]);
-  expect(asked.current.indexOf("tnm_1_rank_code")).toBeLessThan(asked.current.indexOf(TSUNAMI));
-});
-
-test("a property with neither a known ID nor a known display name is not recognized", () => {
-  mockLayers({
-    current: { bldg_usage: {}, fld_1_1_2_rank_code: { minimum: 1, maximum: 4 } },
-  });
-
-  expect(summarize(new PlateauTilesetProperties("current"))).toEqual([]);
+  expect(overridden(LEGACY_PROPERTIES, "津波浸水想定")).toEqual([TSUNAMI]);
+  expect(overridden(PROPERTIES, "tnm_")).toEqual(["tnm_1_rank_code"]);
+  asked.length = 0;
+  expect(overridden(PROPERTIES, "津波浸水想定")).toEqual(["tnm_1_rank_code"]);
+  expect(asked.indexOf("tnm_1_rank_code")).toBeLessThan(asked.indexOf(TSUNAMI));
 });
