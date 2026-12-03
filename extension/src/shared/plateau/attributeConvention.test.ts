@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "vitest";
 
-import { getLayerPropertyNames } from "./attributeConvention";
+import { getLayerPropertyNames, readProperty } from "./attributeConvention";
 
 afterEach(() => {
   delete (window as any).reearth;
@@ -28,4 +28,16 @@ test("the display names of a layer are the ones its tileset.json properties stat
   });
   expect(getLayerPropertyNames("other")).toEqual({});
   expect(getLayerPropertyNames(undefined)).toBeUndefined();
+});
+
+test("a property is read by its ID, or else by its display name", () => {
+  const feature = {
+    properties: { gml_name: "庁舎", "bldg:usage": "", gen_2: "商業" },
+    metaData: { propertyNames: { gml_name: "gml:name", gen_2: "gml_name" } },
+  };
+
+  expect(readProperty(feature, "名称", "gml:name")).toBe("庁舎");
+  expect(readProperty(feature, "gml_name")).toBe("庁舎");
+  expect(readProperty(feature, "bldg:usage", "用途")).toBeUndefined();
+  expect(readProperty({ properties: feature.properties }, "gml:name")).toBeUndefined();
 });

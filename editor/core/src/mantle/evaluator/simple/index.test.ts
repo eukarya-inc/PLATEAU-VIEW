@@ -673,6 +673,7 @@ describe("Properties referred to by display name", () => {
   test("a reference that is no property ID reads the property of that display name", () => {
     expect(colorOf("${bldg:usage}", properties, names)).toBe("match");
     expect(colorOf("${feature['bldg:usage']}", properties, names)).toBe("match");
+    expect(colorOf('${rootProperties["bldg:usage"]}', properties, names)).toBe("match");
     expect(colorOf("${bldg:usage}", properties)).toBe("no");
     expect(colorOf("${用途}", properties, names)).toBe("no");
   });

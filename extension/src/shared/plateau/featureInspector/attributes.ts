@@ -1,5 +1,7 @@
 import { omit } from "lodash-es";
 
+import { resolvePropertyId } from "../attributeConvention";
+
 import { attributesMap } from "./loadAttributes";
 import type { FldInfo, Properties } from "./types";
 import { getPropertyAttributeValue, makePropertyName, makePropertyValue } from "./utils";
@@ -16,7 +18,7 @@ export function getRootFields(
   propertyNames?: Record<string, string>,
 ): any {
   const featureType = properties["feature_type"];
-  const overriddenRootPropertyDefinitions = {
+  const overriddenRootPropertyRefs = {
     "分類 ※大規模集客施設": "uro:LargeCustomerFacilityAttribute_uro:class",
     "延床面積 ※大規模集客施設": "uro:LargeCustomerFacilityAttribute_uro:totalFloorArea",
     "都市計画区域 ※大規模集客施設": "uro:LargeCustomerFacilityAttribute_uro:urbanPlanType",
@@ -28,6 +30,12 @@ export function getRootFields(
     ...veg(properties),
     ...tran(properties),
   };
+  // A definition refers to a property by its ID, or else by its display name.
+  const overriddenRootPropertyDefinitions = Object.fromEntries(
+    Object.entries(overriddenRootPropertyRefs).flatMap(([k, v]) =>
+      v ? [[k, resolvePropertyId(properties, propertyNames, v) ?? v]] : [],
+    ),
+  );
   const baseRootProperties = Object.fromEntries(
     Object.entries(
       omit(properties, [...Object.values(overriddenRootPropertyDefinitions), "attributes"]),

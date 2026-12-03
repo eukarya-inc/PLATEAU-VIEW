@@ -20,3 +20,33 @@ export const getLayerPropertyNames = (layerId: string | undefined): PropertyName
   if (!layerId) return;
   return getTilesetPropertyNames(window.reearth?.layers?.findById?.(layerId)?.computed?.properties);
 };
+
+type NamedFeature = {
+  properties?: Record<string, any>;
+  metaData?: { propertyNames?: PropertyNames };
+};
+
+/**
+ * Returns the ID of the property that `ref` refers to: `ref` itself when `properties` has a
+ * property of that ID, or else the ID of the property whose display name is `ref`.
+ */
+export const resolvePropertyId = (
+  properties: Record<string, unknown> | undefined,
+  names: PropertyNames | undefined,
+  ref: string,
+): string | undefined => {
+  if (!properties) return;
+  if (ref in properties) return ref;
+  if (!names) return;
+  return Object.keys(names).find(id => names[id] === ref && id in properties);
+};
+
+/** Returns the value of the first of `refs` that refers to a property of `feature` with a value. */
+export const readProperty = (feature: NamedFeature | undefined, ...refs: string[]): any => {
+  for (const ref of refs) {
+    const id = resolvePropertyId(feature?.properties, feature?.metaData?.propertyNames, ref);
+    const value = id === undefined ? undefined : feature?.properties?.[id];
+    if (value != null && value !== "") return value;
+  }
+  return;
+};

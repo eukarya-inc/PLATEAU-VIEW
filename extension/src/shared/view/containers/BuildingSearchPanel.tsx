@@ -34,6 +34,7 @@ import {
   makePropertyName,
   retrieveAttributes,
 } from "../../plateau";
+import { readProperty } from "../../plateau/attributeConvention";
 import { BUILDING_FEATURE_TYPE } from "../../plateau/constants";
 import { lookAtTileFeature } from "../../reearth/utils";
 import {
@@ -268,7 +269,7 @@ export const BuildingSearchPanel: FC<Props> = ({
             name,
           options: uniqBy(
             allFeatures.reduce((res, f) => {
-              const propertyValue = get(f.properties, accessor ?? value);
+              const propertyValue = accessor ? get(f.properties, accessor) : readProperty(f, name);
               if (!propertyValue) return res;
               res.push({ label: propertyValue, value: propertyValue, accessor: accessor ?? name });
               return res;
@@ -306,7 +307,7 @@ export const BuildingSearchPanel: FC<Props> = ({
           allFeatures
             .filter(f =>
               conditionEntries.every(([_, values, accessor]) =>
-                values.includes(get(f.properties, accessor)),
+                values.includes(get(f.properties, accessor) ?? readProperty(f, accessor)),
               ),
             )
             .map(f => f.id),
@@ -347,7 +348,7 @@ export const BuildingSearchPanel: FC<Props> = ({
     if (!layerId || !featureId) return;
     const feature = window.reearth?.layers?.findFeatureById?.(layerId, featureId);
     if (!feature) return;
-    lookAtTileFeature(feature.properties);
+    lookAtTileFeature(feature);
   }, [searchedFeatures, layerId]);
 
   const handleHighlightResultButtonClick = useCallback(() => {

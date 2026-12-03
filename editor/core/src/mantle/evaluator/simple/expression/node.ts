@@ -208,7 +208,7 @@ export class Node {
     return property;
   }
   _evaluateMemberDot(feature?: Feature) {
-    if (checkFeature(this._left)) {
+    if (checkFeature(this._left) || checkRootProperties(this._left, feature)) {
       return readProperty(feature, this._right.evaluate(feature));
     }
     const property = this._left.evaluate(feature);
@@ -221,7 +221,7 @@ export class Node {
   }
 
   _evaluateMemberBrackets(feature?: Feature) {
-    if (checkFeature(this._left)) {
+    if (checkFeature(this._left) || checkRootProperties(this._left, feature)) {
       return readProperty(feature, this._right.evaluate(feature));
     }
     const property = this._left.evaluate(feature);
@@ -567,6 +567,16 @@ function cleanseNumberStringInput(input: any): any {
 
 function checkFeature(ast: any): boolean {
   return ast._value === "feature";
+}
+
+// `rootProperties` is the properties of the feature, unless the feature has a property of that ID.
+function checkRootProperties(ast: any, feature?: Feature): boolean {
+  return (
+    ast._type === ExpressionNodeType.VARIABLE &&
+    ast._value === "rootProperties" &&
+    !!feature?.properties &&
+    !("rootProperties" in feature.properties)
+  );
 }
 
 function isArray(value: any): boolean {
