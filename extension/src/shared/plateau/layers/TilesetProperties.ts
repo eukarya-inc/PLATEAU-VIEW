@@ -71,7 +71,7 @@ const qualitativeProperties: QualitativeProperty[] = [
     availableFeatures: ["color"],
   },
   {
-    testProperty: propertyName => propertyName === "_bldg__usage_code",
+    testProperty: propertyName => propertyName === "_bldg_usage_code",
     getDisplayName: () => "用途",
     colorSet: usageCodeColorSet,
     availableFeatures: ["color"],
@@ -86,7 +86,7 @@ const qualitativeProperties: QualitativeProperty[] = [
   },
   {
     testProperty: propertyName =>
-      propertyName === "_uro__BuildingDetailAttribute_uro__buildingStructureType_code",
+      propertyName === "_uro_BuildingDetailAttribute_uro_buildingStructureType_code",
     getDisplayName: () => "構造種別",
     colorSet: structureTypeCodeColorSet,
     availableFeatures: ["color"],
@@ -101,7 +101,7 @@ const qualitativeProperties: QualitativeProperty[] = [
   },
   {
     testProperty: propertyName =>
-      propertyName === "_uro__BuildingDetailAttribute_uro__fireproofStructureType_code",
+      propertyName === "_uro_BuildingDetailAttribute_uro_fireproofStructureType_code",
     getDisplayName: () => "耐火構造種別",
     colorSet: fireproofStructureTypeCodeColorSet,
     availableFeatures: ["color"],
