@@ -19,8 +19,8 @@ import { makePropertyName } from "../featureInspector";
 
 export type AvailableFeatures = ("color" | "buildingFilter" | "floodFilter")[];
 
-// `testProperty` takes the property ID and tells what the property is.
-// `getDisplayName` takes the label of the property: its display name, or else the same ID.
+// `testProperty` and `getDisplayName` take the label of the property: its display name, or else
+// its ID. A legacy tileset has no display names, so its IDs are the labels.
 interface QualitativeProperty {
   testProperty: (name: string, value: unknown) => boolean;
   colorSet?: QualitativeColorSet | ((id: string, name: string) => QualitativeColorSet);
@@ -225,8 +225,15 @@ export class PlateauTilesetProperties extends Properties {
         if (value == null || typeof value !== "object") {
           return undefined;
         }
-        // The property is told apart by its ID. Its display name only labels it.
+        // The property is told apart by its label, and read by its ID.
         const label = names[name] ?? name;
+        // An override is given for the ID, or else for the label.
+        const override = (displayName: string) =>
+          this._overrideProperty?.(name, displayName, this._shareId) ??
+          (label !== name
+            ? this._overrideProperty?.(label, displayName, this._shareId)
+            : undefined) ??
+          {};
 
         const minimum =
           "minimum" in value && typeof value.minimum === "number" ? value.minimum : undefined;
@@ -236,7 +243,7 @@ export class PlateauTilesetProperties extends Properties {
         // TODO: Support qualitative properties of non-number type if there
         // are any.
         const qualitativeProperty = qualitativeProperties?.find(({ testProperty }) =>
-          testProperty(name, value),
+          testProperty(label, value),
         );
         const hasMinMaxForNeededCase =
           !qualitativeProperty?.isMinMaxNeeded || (minimum != null && maximum != null);
@@ -268,13 +275,13 @@ export class PlateauTilesetProperties extends Properties {
             displayName,
             availableFeatures: qualitativeProperty.availableFeatures,
             accessor: makeAccessor(name),
-            ...(this._overrideProperty?.(name, displayName, this._shareId) ?? {}),
+            ...override(displayName),
           };
         }
 
         if (minimum != null && maximum != null) {
           const numberProperty = numberProperties?.find(({ testProperty }) =>
-            testProperty(name, value),
+            testProperty(label, value),
           );
           const [finalMinimum, finalMaximum] = numberProperty?.getMinMax?.(minimum, maximum) ?? [
             minimum,
@@ -294,7 +301,7 @@ export class PlateauTilesetProperties extends Properties {
               availableFeatures: numberProperty.availableFeatures,
               accessor: makeAccessor(name),
               defaultValue: numberProperty.defaultValue,
-              ...(this._overrideProperty?.(name, displayName, this._shareId) ?? {}),
+              ...override(displayName),
             };
           }
         }

@@ -654,3 +654,51 @@ test("Conditions with JSONPath, strictly equal and JSONPath result, colon", asyn
     },
   });
 });
+
+describe("Properties referred to by display name", () => {
+  const evalColor = (expression: string, properties: any, propertyNames?: Record<string, string>) =>
+    evalLayerAppearances(
+      { "3dtiles": { color: { expression } } },
+      { id: "x", type: "simple" },
+      {
+        type: "feature",
+        id: "f",
+        properties,
+        ...(propertyNames ? { metaData: { propertyNames } } : {}),
+      },
+    )["3dtiles"]?.color;
+
+  const names = { bldg_usage: "bldg:usage", gen_1: "階数", gen_2: "bldg_usage" };
+  const properties = { bldg_usage: "住宅", gen_1: 3, gen_2: "x" };
+
+  test("a variable that is no property ID reads the property of that display name", () => {
+    expect(evalColor("${bldg:usage} === '住宅' ? '#111111' : '#222222'", properties, names)).toBe(
+      "#111111",
+    );
+    expect(evalColor("${階数} > 2 ? '#111111' : '#222222'", properties, names)).toBe("#111111");
+  });
+
+  test("member access on feature reads by display name too", () => {
+    expect(
+      evalColor("${feature['bldg:usage']} === '住宅' ? '#111111' : '#222222'", properties, names),
+    ).toBe("#111111");
+  });
+
+  test("a property ID is read before a display name of the same spelling", () => {
+    expect(evalColor("${bldg_usage} === '住宅' ? '#111111' : '#222222'", properties, names)).toBe(
+      "#111111",
+    );
+  });
+
+  test("the same name resolves per feature when layers give it to different IDs", () => {
+    expect(evalColor("${階数} > 2 ? '#111111' : '#222222'", properties, names)).toBe("#111111");
+    expect(
+      evalColor("${階数} > 2 ? '#111111' : '#222222'", { gen_1: "a", gen_5: 1 }, { gen_5: "階数" }),
+    ).toBe("#222222");
+  });
+
+  test("a variable that is neither an ID nor a display name is empty", () => {
+    expect(evalColor("${用途} === '' ? '#111111' : '#222222'", properties, names)).toBe("#111111");
+    expect(evalColor("${bldg:usage} === '' ? '#111111' : '#222222'", properties)).toBe("#111111");
+  });
+});

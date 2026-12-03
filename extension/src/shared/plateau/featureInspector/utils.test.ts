@@ -120,13 +120,13 @@ test("a property is labelled by the dictionary entry of its display name, or els
     rows(
       {
         properties: {
-          urf__function: "商業地域",
-          urf__custom: "a",
+          urf_function: "商業地域",
+          urf_custom: "a",
           gml_id: "b",
           other_key: "c",
         },
       },
-      { urf__function: "urf:function", urf__custom: "urf:custom" },
+      { urf_function: "urf:function", urf_custom: "urf:custom" },
     ),
   ).toEqual([
     { name: "機能", values: ["商業地域"] },
@@ -142,16 +142,16 @@ test("an inspector setting labels a property by the dictionary entry of its disp
   const properties = makePropertyForFeatureInspector({
     features: [
       {
-        properties: { bldg__usage: "住宅", bldg__class: "普通建物" },
-        metaData: { propertyNames: { bldg__usage: "bldg:usage", bldg__class: "bldg:class" } },
+        properties: { bldg_usage: "住宅", bldg_class: "普通建物" },
+        metaData: { propertyNames: { bldg_usage: "bldg:usage", bldg_class: "bldg:class" } },
       },
     ],
     layer: undefined,
     featureInspector: {
       emphasisProperty: {
         properties: [
-          { jsonPath: "$.bldg__usage", visible: true },
-          { jsonPath: "$.bldg__class", visible: true },
+          { jsonPath: "$.bldg_usage", visible: true },
+          { jsonPath: "$.bldg_class", visible: true },
           { jsonPath: "$['bldg:usage']", visible: true },
         ],
       },

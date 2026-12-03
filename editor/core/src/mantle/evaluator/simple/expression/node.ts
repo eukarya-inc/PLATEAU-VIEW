@@ -8,6 +8,7 @@ import {
   binaryFunctions,
   Color,
 } from "./functions";
+import { readProperty } from "./property";
 
 export class Node {
   private _type;
@@ -180,7 +181,7 @@ export class Node {
     while (match !== null) {
       const placeholder = match[0];
       const variableName = match[1];
-      let property = feature?.properties[variableName];
+      let property = readProperty(feature, variableName) as any;
       if (typeof property === "undefined") {
         property = "";
       }
@@ -197,6 +198,9 @@ export class Node {
       property = feature?.id;
     } else if (feature && String(this._value) === "rootProperties") {
       property = feature.properties;
+    } else {
+      // No property has this ID: read the one whose display name it is.
+      property = readProperty(feature, String(this._value));
     }
     if (typeof property === "undefined") {
       property = "";
@@ -205,7 +209,7 @@ export class Node {
   }
   _evaluateMemberDot(feature?: Feature) {
     if (checkFeature(this._left)) {
-      return feature?.properties[this._right.evaluate(feature)];
+      return readProperty(feature, this._right.evaluate(feature));
     }
     const property = this._left.evaluate(feature);
     if (typeof property === "undefined") {
@@ -218,7 +222,7 @@ export class Node {
 
   _evaluateMemberBrackets(feature?: Feature) {
     if (checkFeature(this._left)) {
-      return feature?.properties[this._right.evaluate(feature)];
+      return readProperty(feature, this._right.evaluate(feature));
     }
     const property = this._left.evaluate(feature);
     if (typeof property === "undefined") {

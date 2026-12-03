@@ -20,10 +20,10 @@ const LEGACY_PROPERTIES = {
 };
 
 const PROPERTIES = {
-  bldg__usage: { name: "bldg:usage" },
-  bldg__measuredHeight: { minimum: 3, maximum: 120, name: "bldg:measuredHeight" },
-  bldg__storeysBelowGround: { minimum: 0, maximum: 3, name: "bldg:storeysBelowGround" },
-  uro__BuildingDetailAttribute_uro__buildingStructureType: {
+  bldg_usage: { name: "bldg:usage" },
+  bldg_measuredHeight: { minimum: 3, maximum: 120, name: "bldg:measuredHeight" },
+  bldg_storeysBelowGround: { minimum: 0, maximum: 3, name: "bldg:storeysBelowGround" },
+  uro_BuildingDetailAttribute_uro_buildingStructureType: {
     name: "uro:BuildingDetailAttribute_uro:buildingStructureType",
   },
   fld_1_1_2_rank_code: { minimum: 1, maximum: 4, name: FLOOD },
@@ -62,7 +62,7 @@ const summarize = (properties: PlateauTilesetProperties) =>
     ?.filter(p => p.type !== "unknown")
     .map(({ type, displayName, availableFeatures }) => ({ type, displayName, availableFeatures }));
 
-test("properties with double-underscore or generated IDs are recognized as their legacy counterparts", () => {
+test("properties are recognized by their display names as their legacy counterparts", () => {
   mockLayers({ legacy: LEGACY_PROPERTIES, current: PROPERTIES });
 
   const legacy = summarize(new PlateauTilesetProperties("legacy"));
@@ -85,29 +85,7 @@ test("the accessor of a named property refers to its ID", () => {
   );
 });
 
-test("a risk property is recognized by its ID when it has no display name", () => {
-  mockLayers({
-    current: {
-      fld_1_1_2_rank_code: { minimum: 1, maximum: 4 },
-      lsld_2_area_type_code: { minimum: 1, maximum: 2 },
-    },
-  });
-
-  expect(summarize(new PlateauTilesetProperties("current"))).toEqual([
-    {
-      type: "qualitative",
-      displayName: "浸水ランク",
-      availableFeatures: ["color", "floodFilter"],
-    },
-    {
-      type: "qualitative",
-      displayName: "土石流",
-      availableFeatures: ["color"],
-    },
-  ]);
-});
-
-test("an override is asked by property ID, which is the Japanese name in a legacy tileset", () => {
+test("an override is asked by property ID, and then by display name", () => {
   mockLayers({ legacy: LEGACY_PROPERTIES, current: PROPERTIES });
   const asked: Record<string, string[]> = { legacy: [], current: [] };
   const titled = (layer: "legacy" | "current", prefix: string) =>
@@ -118,24 +96,17 @@ test("an override is asked by property ID, which is the Japanese name in a legac
       },
     }).value?.filter(p => p.type !== "unknown" && p.displayName === "津波（独自）");
 
+  // An override written for the legacy name applies to the property of that display name.
   expect(titled("legacy", "津波浸水想定")?.map(p => p.name)).toEqual([TSUNAMI]);
+  expect(titled("current", "津波浸水想定")?.map(p => p.name)).toEqual(["tnm_1_rank_code"]);
   expect(titled("current", "tnm_")?.map(p => p.name)).toEqual(["tnm_1_rank_code"]);
-  expect(asked.legacy).toContain(FLOOD);
-  expect(asked.current).toContain("fld_1_1_2_rank_code");
-  expect(asked.current).not.toContain(FLOOD);
-  expect(asked.current).toContain("bldg__usage");
-  expect(asked.current).not.toContain("bldg:usage");
+  expect(asked.current.indexOf("tnm_1_rank_code")).toBeLessThan(asked.current.indexOf(TSUNAMI));
 });
 
-test("a property is recognized by its ID when it has no display name", () => {
-  mockLayers({ current: { bldg__usage: {}, bldg__measuredHeight: { minimum: 3, maximum: 120 } } });
+test("a property with neither a known ID nor a known display name is not recognized", () => {
+  mockLayers({
+    current: { bldg_usage: {}, fld_1_1_2_rank_code: { minimum: 1, maximum: 4 } },
+  });
 
-  expect(summarize(new PlateauTilesetProperties("current"))).toEqual([
-    { type: "qualitative", displayName: "用途", availableFeatures: ["color"] },
-    {
-      type: "number",
-      displayName: "bldgmeasuredHeight",
-      availableFeatures: ["color", "buildingFilter"],
-    },
-  ]);
+  expect(summarize(new PlateauTilesetProperties("current"))).toEqual([]);
 });
