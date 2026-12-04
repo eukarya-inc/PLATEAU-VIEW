@@ -8548,7 +8548,7 @@ __metadata:
 
 "@reearth/core@file:../core/dist::locator=%40reearth%2Fvisualizer%40workspace%3A.":
   version: 0.0.7-alpha.33
-  resolution: "@reearth/core@file:../core/dist#../core/dist::hash=7b6f2e&locator=%40reearth%2Fvisualizer%40workspace%3A."
+  resolution: "@reearth/core@file:../core/dist#../core/dist::hash=ff9e77&locator=%40reearth%2Fvisualizer%40workspace%3A."
   dependencies:
     "@radix-ui/react-checkbox": "npm:1.1.1"
     "@radix-ui/react-dialog": "npm:1.1.1"
@@ -8603,7 +8603,7 @@ __metadata:
     cesium: 1.118.x
     react: ^18.2.0
     react-dom: ^18.2.0
-  checksum: 10c0/00b7ba924fef4f458db83327a049d1d0612c492c7f82e2b00ce629d1a35c1c591059f771bf2741f138c3d47b47a6c0781969a2428ca2e338e1d4662a7cbbd324
+  checksum: 10c0/7285bc29d009a52ccef93c55c0e177a4fab6fe6932e68c6df70eb6345fcb4147f008dfaca16cc4df822d12ae4ee87b16e7fff679cb233b9e34e317c8d9220a84
   languageName: node
   linkType: hard
 
