@@ -7,6 +7,7 @@ import { layerDatasetTypes } from "../../../prototypes/view/constants/datasetTyp
 import { datasetTypeNames } from "../../../prototypes/view/constants/datasetTypeNames";
 import { Feature } from "../../reearth/types/layer";
 import { RootLayerForDataset } from "../../view-layers";
+import { PropertyNames } from "../attributeConvention";
 
 import { getAttributeLabel, getRootFields } from "./attributes";
 import type { AttributeValue } from "./loadAttributes";
@@ -64,15 +65,27 @@ export const makePropertyForFeatureInspector = ({
   featureType,
   sortRootPropertyNames,
   version,
+  propertyNames,
 }: {
   featureInspector?: RootLayerForDataset["featureInspector"];
   layer: LayerModel | undefined;
-  features: Pick<Feature, "properties">[];
+  features: Pick<Feature, "properties" | "metaData">[];
   builtin?: boolean;
   sortRootPropertyNames?: (names: string[]) => string[];
   featureType: string;
   version: number;
+  /**
+   * Display names of the properties of the features' layer, keyed by property ID. The names a
+   * feature states itself take precedence.
+   */
+  propertyNames?: PropertyNames;
 }) => {
+  // A property with a display name is labelled by it. It is still read by its ID.
+  const labels: PropertyNames = Object.assign(
+    {},
+    propertyNames,
+    ...features.map(f => f.metaData?.propertyNames),
+  );
   const shouldUseSettingProperty =
     (!builtin &&
       (featureInspector?.basic?.displayType === "auto" || !featureInspector?.basic?.displayType)) ||
@@ -109,11 +122,12 @@ export const makePropertyForFeatureInspector = ({
               isNaN(Number(key)),
           )
           .join("_");
+        const statedName = lastPathName ? labels[lastPathName] : undefined;
         const label = lastPathName
-          ? getAttributeLabel(`${featureType}_${lastPathName}`, version)?.description
+          ? getAttributeLabel(`${featureType}_${statedName ?? lastPathName}`, version)?.description
           : undefined;
         return {
-          name: p.displayName || label || lastPathName,
+          name: p.displayName || label || statedName || lastPathName,
           values: p.nodes
             .map(n => {
               if (!n) return;
@@ -161,6 +175,7 @@ export const makePropertyForFeatureInspector = ({
                     ? datasetTypeNames[datasetType] ?? datasetTypeNames.usecase
                     : undefined,
                 },
+                labels,
               )
             : undefined,
         )
@@ -209,12 +224,13 @@ export const makePropertyForFeatureInspector = ({
               return !settingRootPropertyNames?.includes(n);
             })
             .map(name => {
-              const joinedName = `${featureType}_${name}`;
+              const label = labels[name] ?? name;
+              const joinedName = `${featureType}_${label}`;
               const attrVal = getPropertyAttributeValue(joinedName, version);
               const firstValue = features[0]?.properties?.[name];
               const isValueObject = firstValue && typeof firstValue === "object";
               return {
-                name: makePropertyName(joinedName, name, version, attrVal) || name,
+                name: makePropertyName(joinedName, label, version, attrVal) || label,
                 values: features
                   .map(f =>
                     attrVal
