@@ -3,8 +3,11 @@ import {
   QualitativeColorSet,
   atomsWithQualitativeColorSet,
   usageColorSet,
+  usageCodeColorSet,
   structureTypeColorSet,
+  structureTypeCodeColorSet,
   fireproofStructureTypeColorSet,
+  fireproofStructureTypeCodeColorSet,
   steepSlopeRiskColorSet,
   mudflowRiskColorSet,
   landslideRiskColorSet,
@@ -68,6 +71,12 @@ const qualitativeProperties: QualitativeProperty[] = [
     availableFeatures: ["color"],
   },
   {
+    testProperty: propertyName => propertyName === "_bldg:usage_code",
+    getDisplayName: () => "用途",
+    colorSet: usageCodeColorSet,
+    availableFeatures: ["color"],
+  },
+  {
     testProperty: propertyName =>
       propertyName === "構造種別" ||
       propertyName === "uro:BuildingDetailAttribute_uro:buildingStructureType",
@@ -77,10 +86,24 @@ const qualitativeProperties: QualitativeProperty[] = [
   },
   {
     testProperty: propertyName =>
+      propertyName === "_uro:BuildingDetailAttribute_uro:buildingStructureType_code",
+    getDisplayName: () => "構造種別",
+    colorSet: structureTypeCodeColorSet,
+    availableFeatures: ["color"],
+  },
+  {
+    testProperty: propertyName =>
       propertyName === "耐火構造種別" ||
       propertyName === "uro:BuildingDetailAttribute_uro:fireproofStructureType",
     getDisplayName: () => "耐火構造種別",
     colorSet: fireproofStructureTypeColorSet,
+    availableFeatures: ["color"],
+  },
+  {
+    testProperty: propertyName =>
+      propertyName === "_uro:BuildingDetailAttribute_uro:fireproofStructureType_code",
+    getDisplayName: () => "耐火構造種別",
+    colorSet: fireproofStructureTypeCodeColorSet,
     availableFeatures: ["color"],
   },
   {

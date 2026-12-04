@@ -73,3 +73,36 @@ export const usageColorSet = (id: string, name: string) =>
     name,
     colors: USAGE_COLORS,
   });
+
+const USAGE_CODES: Record<string, number> = {
+  業務施設: 401,
+  商業施設: 402,
+  宿泊施設: 403,
+  商業系複合施設: 404,
+  住宅: 411,
+  共同住宅: 412,
+  店舗等併用住宅: 413,
+  店舗等併用共同住宅: 414,
+  作業所併用住宅: 415,
+  官公庁施設: 421,
+  文教厚生施設: 422,
+  運輸倉庫施設: 431,
+  工場: 441,
+  農林漁業用施設: 451,
+  供給処理施設: 452,
+  防衛施設: 453,
+  その他: 454,
+  不明: 461,
+};
+
+export const USAGE_CODE_COLORS = USAGE_COLORS.map(color => ({
+  ...color,
+  value: USAGE_CODES[color.name],
+}));
+
+export const usageCodeColorSet = (id: string, name: string) =>
+  atomsWithQualitativeColorSet({
+    id: `${id}-usage_code`,
+    name,
+    colors: USAGE_CODE_COLORS,
+  });

@@ -23,3 +23,22 @@ export const fireproofStructureTypeColorSet = (id: string, name: string) =>
     name,
     colors: FIREPROOF_STRUCTURE_TYPE_COLORS,
   });
+
+const FIREPROOF_STRUCTURE_TYPE_CODES: Record<string, number> = {
+  耐火: 1001,
+  準耐火造: 1002,
+  その他: 1003,
+  不明: 1011,
+};
+
+export const FIREPROOF_STRUCTURE_TYPE_CODE_COLORS = FIREPROOF_STRUCTURE_TYPE_COLORS.map(color => ({
+  ...color,
+  value: FIREPROOF_STRUCTURE_TYPE_CODES[color.name],
+}));
+
+export const fireproofStructureTypeCodeColorSet = (id: string, name: string) =>
+  atomsWithQualitativeColorSet({
+    id: `${id}-fireproof_structure_type_code`,
+    name,
+    colors: FIREPROOF_STRUCTURE_TYPE_CODE_COLORS,
+  });
