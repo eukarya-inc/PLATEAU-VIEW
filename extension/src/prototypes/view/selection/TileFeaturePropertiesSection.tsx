@@ -3,6 +3,7 @@ import { intersectionBy, uniqBy } from "lodash-es";
 import { useMemo, type FC } from "react";
 
 import { useOptionalAtomValue } from "../../../shared/hooks";
+import { getLayerPropertyNames } from "../../../shared/plateau/attributeConvention";
 import {
   ancestorsKey,
   makePropertyForFeatureInspector,
@@ -51,8 +52,8 @@ export const TileFeaturePropertiesSection: FC<TileFeaturePropertiesSectionProps>
 
       const layer = findLayer(rootLayersLayers, l => l.id === datasetId);
       const rootLayer = findRootLayer(datasetId ?? "");
-      return res.concat({ features: fs ?? [], layer, rootLayer });
-    }, [] as { features: Pick<Feature, "properties">[]; layer?: LayerModel; rootLayer?: RootLayerForDataset }[]);
+      return res.concat({ features: fs ?? [], layer, rootLayer, layerId });
+    }, [] as { features: Pick<Feature, "properties" | "metaData">[]; layer?: LayerModel; rootLayer?: RootLayerForDataset; layerId: string }[]);
   }, [values, findLayer, findRootLayer, rootLayersLayers]);
 
   const tilesetLayer = layers[0].layer as BuildingLayerModel | undefined;
@@ -67,7 +68,7 @@ export const TileFeaturePropertiesSection: FC<TileFeaturePropertiesSectionProps>
 
   const properties = useMemo(() => {
     // TODO: Replace properties by JSONPath
-    const properties = layers.reduce((res, { features, layer, rootLayer }) => {
+    const properties = layers.reduce((res, { features, layer, rootLayer, layerId }) => {
       const featureType = features[0]?.properties["feature_type"];
       return res.concat(
         ...makePropertyForFeatureInspector({
@@ -86,6 +87,7 @@ export const TileFeaturePropertiesSection: FC<TileFeaturePropertiesSectionProps>
           },
           featureType,
           version: plateauSpecMajorVersion,
+          propertyNames: getLayerPropertyNames(layerId),
         }),
       );
     }, [] as Feature["properties"][]);

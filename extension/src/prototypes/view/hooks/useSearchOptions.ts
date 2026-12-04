@@ -6,6 +6,7 @@ import invariant from "tiny-invariant";
 import { useEstatAreasLazy } from "../../../shared/api/estat";
 import { useDatasets } from "../../../shared/graphql";
 import { Dataset, DatasetsQuery } from "../../../shared/graphql/types/catalog";
+import { readProperty } from "../../../shared/plateau/attributeConvention";
 import { TileFeatureIndex } from "../../../shared/plateau/layers";
 import { flyToBBox, inEditor, lookAtTileFeature } from "../../../shared/reearth/utils";
 import { areasAtom } from "../../../shared/states/address";
@@ -159,13 +160,11 @@ function useBuildingSearchOption({
           ) ?? [];
         const addedIds: string[] = [];
         return fs.reduce<BuildingSearchOption[]>((res, f) => {
-          if (
-            (f?.properties?.["名称"] || f?.properties?.["gml:name"]) &&
-            !addedIds.includes(f.id)
-          ) {
+          const name = readProperty(f, "名称", "gml:name");
+          if (name && !addedIds.includes(f.id)) {
             res.push({
               type: "building" as const,
-              name: f?.properties?.["名称"] ?? f?.properties?.["gml:name"],
+              name,
               featureIndex,
               id: f?.id,
               datasetId: id,
@@ -297,7 +296,7 @@ export function useSearchOptions(options?: SearchOptionsParams): SearchOptions {
           const featureId = buildingOption.id;
           const feature = window.reearth?.layers?.findFeatureById?.(layerId, featureId);
           if (!feature) return;
-          lookAtTileFeature(feature.properties);
+          lookAtTileFeature(feature);
 
           setScreenSpaceSelection([
             {

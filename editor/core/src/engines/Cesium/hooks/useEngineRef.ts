@@ -40,6 +40,7 @@ import { PickedFeature, pickManyFromViewportAsFeature } from "../pickMany";
 import { createGeometry } from "../Sketch/createGeometry";
 import { CursorType } from "../types";
 import {
+  convertCesium3DTileFeatureMetaData,
   convertCesium3DTileFeatureProperties,
   convertEntityDescription,
   convertEntityProperties,
@@ -815,6 +816,7 @@ export default function useEngineRef(
             type: "feature",
             id: tag.featureId,
             properties: convertCesium3DTileFeatureProperties(entity),
+            metaData: convertCesium3DTileFeatureMetaData(entity),
           };
         }
         return;
@@ -866,6 +868,7 @@ export default function useEngineRef(
               type: "computedFeature",
               id: tag.featureId,
               properties: convertCesium3DTileFeatureProperties(entity),
+              metaData: convertCesium3DTileFeatureMetaData(entity),
             }
           );
         }

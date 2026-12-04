@@ -398,6 +398,36 @@ export const convertCesium3DTileFeatureProperties = (
   return Object.fromEntries(feature.getPropertyIds().map(id => [id, feature.getProperty(id)]));
 };
 
+type FeatureMetaData = { propertyNames: Record<string, string> };
+
+const metaDataByMetadataClass = new WeakMap<object, FeatureMetaData | null>();
+
+/**
+ * Returns the `metaData` of a 3D Tiles feature: the display names that its metadata class states
+ * for its properties, keyed by property ID. A property without a stated name is left out, and the
+ * result is undefined when no property has one. Features of the same class share one result.
+ */
+export const convertCesium3DTileFeatureMetaData = (
+  feature: Cesium3DTileFeature | Cesium3DTilePointFeature,
+): FeatureMetaData | undefined => {
+  // Cesium has no public accessor for the metadata class of a feature.
+  const metadataClass = (feature as any).content?.batchTable?._propertyTable?.class;
+  const classProperties = metadataClass?.properties;
+  if (!classProperties || typeof classProperties !== "object") return;
+
+  const cached = metaDataByMetadataClass.get(metadataClass);
+  if (cached !== undefined) return cached ?? undefined;
+
+  const propertyNames = Object.fromEntries(
+    Object.entries<{ name?: unknown }>(classProperties).flatMap(([id, property]) =>
+      typeof property?.name === "string" && property.name ? [[id, property.name]] : [],
+    ),
+  );
+  const result = Object.keys(propertyNames).length ? { propertyNames } : null;
+  metaDataByMetadataClass.set(metadataClass, result);
+  return result ?? undefined;
+};
+
 export const convertObjToComputedFeature = (
   currentTime: JulianDate,
   obj: object,
@@ -410,6 +440,7 @@ export const convertObjToComputedFeature = (
         type: "computedFeature",
         id: tag?.featureId ?? "",
         properties: convertCesium3DTileFeatureProperties(obj),
+        metaData: convertCesium3DTileFeatureMetaData(obj),
       },
     ];
   }

@@ -135,6 +135,8 @@ export type CommonFeature<T extends "feature" | "computedFeature"> = {
   // Map engine specific information.
   metaData?: {
     description?: string;
+    /** Display names of the properties, keyed by property ID, where the data states them. */
+    propertyNames?: Record<string, string>;
   };
   range?: DataRange;
 };

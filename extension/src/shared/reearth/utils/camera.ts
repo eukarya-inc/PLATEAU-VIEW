@@ -1,3 +1,4 @@
+import { readProperty } from "../../plateau/attributeConvention";
 import { CameraPosition, XYZ } from "../types";
 
 import { isReEarthAPIv2 } from "./reearth";
@@ -52,7 +53,12 @@ export const lookAtXYZ = ({ x, y, z, radius }: XYZ) => {
   );
 };
 
-export const lookAtTileFeature = (properties: Record<string, any> | undefined) => {
+export const lookAtTileFeature = (
+  feature:
+    | { properties?: Record<string, any>; metaData?: { propertyNames?: Record<string, string> } }
+    | undefined,
+) => {
+  const properties = feature?.properties;
   if (!properties) return;
   const [x, y] = [properties["_x"], properties["_y"]];
   if (x === undefined || y === undefined) return;
@@ -66,7 +72,7 @@ export const lookAtTileFeature = (properties: Record<string, any> | undefined) =
         lng: x,
         lat: y,
         height:
-          (Number(properties["計測高さ"] ?? properties["bldg:measuredHeight"]) || 100) +
+          (Number(readProperty(feature, "計測高さ", "bldg:measuredHeight")) || 100) +
           (terrainHeight ?? 0),
         range: 300,
       },

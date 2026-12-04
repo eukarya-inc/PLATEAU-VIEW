@@ -8,6 +8,7 @@ import {
   binaryFunctions,
   Color,
 } from "./functions";
+import { readProperty } from "./property";
 
 export class Node {
   private _type;
@@ -180,7 +181,7 @@ export class Node {
     while (match !== null) {
       const placeholder = match[0];
       const variableName = match[1];
-      let property = feature?.properties[variableName];
+      let property = readProperty(feature, variableName) as any;
       if (typeof property === "undefined") {
         property = "";
       }
@@ -197,6 +198,9 @@ export class Node {
       property = feature?.id;
     } else if (feature && String(this._value) === "rootProperties") {
       property = feature.properties;
+    } else {
+      // No property has this ID: read the one whose display name it is.
+      property = readProperty(feature, String(this._value));
     }
     if (typeof property === "undefined") {
       property = "";
@@ -204,8 +208,8 @@ export class Node {
     return property;
   }
   _evaluateMemberDot(feature?: Feature) {
-    if (checkFeature(this._left)) {
-      return feature?.properties[this._right.evaluate(feature)];
+    if (checkFeature(this._left) || checkRootProperties(this._left, feature)) {
+      return readProperty(feature, this._right.evaluate(feature));
     }
     const property = this._left.evaluate(feature);
     if (typeof property === "undefined") {
@@ -217,8 +221,8 @@ export class Node {
   }
 
   _evaluateMemberBrackets(feature?: Feature) {
-    if (checkFeature(this._left)) {
-      return feature?.properties[this._right.evaluate(feature)];
+    if (checkFeature(this._left) || checkRootProperties(this._left, feature)) {
+      return readProperty(feature, this._right.evaluate(feature));
     }
     const property = this._left.evaluate(feature);
     if (typeof property === "undefined") {
@@ -563,6 +567,16 @@ function cleanseNumberStringInput(input: any): any {
 
 function checkFeature(ast: any): boolean {
   return ast._value === "feature";
+}
+
+// `rootProperties` is the properties of the feature, unless the feature has a property of that ID.
+function checkRootProperties(ast: any, feature?: Feature): boolean {
+  return (
+    ast._type === ExpressionNodeType.VARIABLE &&
+    ast._value === "rootProperties" &&
+    !!feature?.properties &&
+    !("rootProperties" in feature.properties)
+  );
 }
 
 function isArray(value: any): boolean {

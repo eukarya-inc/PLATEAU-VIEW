@@ -8,6 +8,7 @@ import {
   type SCREEN_SPACE_SELECTION,
   type SelectionGroup,
 } from "../../../prototypes/view/states/selection";
+import { getLayerPropertyNames } from "../../plateau/attributeConvention";
 import {
   ancestorsKey,
   makePropertyForFeatureInspector,
@@ -59,9 +60,9 @@ export const GeneralFeaturePropertiesSection: FC<GeneralFeaturePropertiesSection
       const layer = findLayer(rootLayersLayers, l => l.id === datasetId);
       const rootLayer = findRootLayer(datasetId ?? "");
 
-      res.push({ features: features ?? [], rootLayer, layer });
+      res.push({ features: features ?? [], rootLayer, layer, layerId });
       return res;
-    }, [] as { features: Pick<Feature, "properties">[]; layer?: LayerModel; rootLayer: RootLayerForDataset | undefined }[]);
+    }, [] as { features: Pick<Feature, "properties" | "metaData">[]; layer?: LayerModel; rootLayer: RootLayerForDataset | undefined; layerId: string }[]);
   }, [values, findLayer, findRootLayer, rootLayersLayers]);
 
   const featureType = useMemo(() => layers[0].features[0]?.properties["feature_type"], [layers]);
@@ -73,7 +74,7 @@ export const GeneralFeaturePropertiesSection: FC<GeneralFeaturePropertiesSection
 
   const properties = useMemo(() => {
     // TODO: Replace properties by JSONPath
-    return layers.reduce((res, { features, rootLayer, layer }) => {
+    return layers.reduce((res, { features, rootLayer, layer, layerId }) => {
       const featureType = features[0]?.properties["feature_type"];
       return res.concat(
         ...makePropertyForFeatureInspector({
@@ -82,6 +83,7 @@ export const GeneralFeaturePropertiesSection: FC<GeneralFeaturePropertiesSection
           featureInspector: rootLayer?.featureInspector,
           featureType,
           version: plateauSpecMajorVersion,
+          propertyNames: getLayerPropertyNames(layerId),
         }),
       );
     }, [] as Feature["properties"][]);

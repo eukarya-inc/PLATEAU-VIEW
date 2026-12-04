@@ -266,6 +266,8 @@ export declare type CommonFeature<T extends "feature" | "computedFeature"> = {
     properties?: any;
     metaData?: {
         description?: string;
+        /** Display names of the properties, keyed by property ID, where the data states them. */
+        propertyNames?: Record<string, string>;
     };
     range?: DataRange;
 };
