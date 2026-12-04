@@ -77,16 +77,16 @@ function requireReactJsxRuntime_development() {
     var we = t.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
     function ue($c) {
       {
-        for (var tf = arguments.length, lf = new Array(tf > 1 ? tf - 1 : 0), bf = 1; bf < tf; bf++)
-          lf[bf - 1] = arguments[bf];
-        bt("error", $c, lf);
+        for (var tf = arguments.length, uf = new Array(tf > 1 ? tf - 1 : 0), bf = 1; bf < tf; bf++)
+          uf[bf - 1] = arguments[bf];
+        bt("error", $c, uf);
       }
     }
-    function bt($c, tf, lf) {
+    function bt($c, tf, uf) {
       {
         var bf = we.ReactDebugCurrentFrame, Of = bf.getStackAddendum();
-        Of !== "" && (tf += "%s", lf = lf.concat([Of]));
-        var Ff = lf.map(function(Mf) {
+        Of !== "" && (tf += "%s", uf = uf.concat([Of]));
+        var Ff = uf.map(function(Mf) {
           return String(Mf);
         });
         Ff.unshift("Warning: " + tf), Function.prototype.apply.call(console[$c], console, Ff);
@@ -101,12 +101,12 @@ function requireReactJsxRuntime_development() {
       // with.
       $c.$$typeof === ya || $c.getModuleId !== void 0));
     }
-    function rc($c, tf, lf) {
+    function rc($c, tf, uf) {
       var bf = $c.displayName;
       if (bf)
         return bf;
       var Of = tf.displayName || tf.name || "";
-      return Of !== "" ? lf + "(" + Of + ")" : lf;
+      return Of !== "" ? uf + "(" + Of + ")" : uf;
     }
     function Xa($c) {
       return $c.displayName || "Context";
@@ -138,8 +138,8 @@ function requireReactJsxRuntime_development() {
             var tf = $c;
             return Xa(tf) + ".Consumer";
           case h:
-            var lf = $c;
-            return Xa(lf._context) + ".Provider";
+            var uf = $c;
+            return Xa(uf._context) + ".Provider";
           case y:
             return rc($c, $c.render, "ForwardRef");
           case G:
@@ -156,14 +156,14 @@ function requireReactJsxRuntime_development() {
         }
       return null;
     }
-    var ot = Object.assign, da = 0, Va, Fc, mc, bc, mu, rl, Nl;
+    var ot = Object.assign, da = 0, Va, Fc, mc, bc, mu, Nl, rl;
     function Vu() {
     }
     Vu.__reactDisabledLog = !0;
     function ad() {
       {
         if (da === 0) {
-          Va = console.log, Fc = console.info, mc = console.warn, bc = console.error, mu = console.group, rl = console.groupCollapsed, Nl = console.groupEnd;
+          Va = console.log, Fc = console.info, mc = console.warn, bc = console.error, mu = console.group, Nl = console.groupCollapsed, rl = console.groupEnd;
           var $c = {
             configurable: !0,
             enumerable: !0,
@@ -208,49 +208,49 @@ function requireReactJsxRuntime_development() {
               value: mu
             }),
             groupCollapsed: ot({}, $c, {
-              value: rl
+              value: Nl
             }),
             groupEnd: ot({}, $c, {
-              value: Nl
+              value: rl
             })
           });
         }
         da < 0 && ue("disabledDepth fell below zero. This is a bug in React. Please file an issue.");
       }
     }
-    var uf = we.ReactCurrentDispatcher, ff;
-    function mf($c, tf, lf) {
+    var lf = we.ReactCurrentDispatcher, hf;
+    function mf($c, tf, uf) {
       {
-        if (ff === void 0)
+        if (hf === void 0)
           try {
             throw Error();
           } catch (Of) {
             var bf = Of.stack.trim().match(/\n( *(at )?)/);
-            ff = bf && bf[1] || "";
+            hf = bf && bf[1] || "";
           }
         return `
-` + ff + $c;
+` + hf + $c;
       }
     }
-    var hf = !1, of;
+    var ff = !1, of;
     {
       var yf = typeof WeakMap == "function" ? WeakMap : Map;
       of = new yf();
     }
     function Tf($c, tf) {
-      if (!$c || hf)
+      if (!$c || ff)
         return "";
       {
-        var lf = of.get($c);
-        if (lf !== void 0)
-          return lf;
+        var uf = of.get($c);
+        if (uf !== void 0)
+          return uf;
       }
       var bf;
-      hf = !0;
+      ff = !0;
       var Of = Error.prepareStackTrace;
       Error.prepareStackTrace = void 0;
       var Ff;
-      Ff = uf.current, uf.current = null, ad();
+      Ff = lf.current, lf.current = null, ad();
       try {
         if (tf) {
           var Mf = function() {
@@ -303,19 +303,19 @@ function requireReactJsxRuntime_development() {
             }
         }
       } finally {
-        hf = !1, uf.current = Ff, ud(), Error.prepareStackTrace = Of;
+        ff = !1, lf.current = Ff, ud(), Error.prepareStackTrace = Of;
       }
       var Cp = $c ? $c.displayName || $c.name : "", lp = Cp ? mf(Cp) : "";
       return typeof $c == "function" && of.set($c, lp), lp;
     }
-    function _f($c, tf, lf) {
+    function _f($c, tf, uf) {
       return Tf($c, !1);
     }
     function hc($c) {
       var tf = $c.prototype;
       return !!(tf && tf.isReactComponent);
     }
-    function af($c, tf, lf) {
+    function af($c, tf, uf) {
       if ($c == null)
         return "";
       if (typeof $c == "function")
@@ -333,11 +333,11 @@ function requireReactJsxRuntime_development() {
           case y:
             return _f($c.render);
           case G:
-            return af($c.type, tf, lf);
+            return af($c.type, tf, uf);
           case W: {
             var bf = $c, Of = bf._payload, Ff = bf._init;
             try {
-              return af(Ff(Of), tf, lf);
+              return af(Ff(Of), tf, uf);
             } catch {
             }
           }
@@ -347,12 +347,12 @@ function requireReactJsxRuntime_development() {
     var hd = Object.prototype.hasOwnProperty, rd = {}, Zu = we.ReactDebugCurrentFrame;
     function Ad($c) {
       if ($c) {
-        var tf = $c._owner, lf = af($c.type, $c._source, tf ? tf.type : null);
-        Zu.setExtraStackFrame(lf);
+        var tf = $c._owner, uf = af($c.type, $c._source, tf ? tf.type : null);
+        Zu.setExtraStackFrame(uf);
       } else
         Zu.setExtraStackFrame(null);
     }
-    function cf($c, tf, lf, bf, Of) {
+    function cf($c, tf, uf, bf, Of) {
       {
         var Ff = Function.call.bind(hd);
         for (var Mf in $c)
@@ -360,14 +360,14 @@ function requireReactJsxRuntime_development() {
             var Lf = void 0;
             try {
               if (typeof $c[Mf] != "function") {
-                var Nf = Error((bf || "React class") + ": " + lf + " type `" + Mf + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof $c[Mf] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`.");
+                var Nf = Error((bf || "React class") + ": " + uf + " type `" + Mf + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof $c[Mf] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`.");
                 throw Nf.name = "Invariant Violation", Nf;
               }
-              Lf = $c[Mf](tf, Mf, bf, lf, null, "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED");
+              Lf = $c[Mf](tf, Mf, bf, uf, null, "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED");
             } catch (Df) {
               Lf = Df;
             }
-            Lf && !(Lf instanceof Error) && (Ad(Of), ue("%s: type specification of %s `%s` is invalid; the type checker function must return `null` or an `Error` but returned a %s. You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument).", bf || "React class", lf, Mf, typeof Lf), Ad(null)), Lf instanceof Error && !(Lf.message in rd) && (rd[Lf.message] = !0, Ad(Of), ue("Failed %s type: %s", lf, Lf.message), Ad(null));
+            Lf && !(Lf instanceof Error) && (Ad(Of), ue("%s: type specification of %s `%s` is invalid; the type checker function must return `null` or an `Error` but returned a %s. You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument).", bf || "React class", uf, Mf, typeof Lf), Ad(null)), Lf instanceof Error && !(Lf.message in rd) && (rd[Lf.message] = !0, Ad(Of), ue("Failed %s type: %s", uf, Lf.message), Ad(null));
           }
       }
     }
@@ -377,8 +377,8 @@ function requireReactJsxRuntime_development() {
     }
     function df($c) {
       {
-        var tf = typeof Symbol == "function" && Symbol.toStringTag, lf = tf && $c[Symbol.toStringTag] || $c.constructor.name || "Object";
-        return lf;
+        var tf = typeof Symbol == "function" && Symbol.toStringTag, uf = tf && $c[Symbol.toStringTag] || $c.constructor.name || "Object";
+        return uf;
       }
     }
     function xf($c) {
@@ -422,34 +422,34 @@ function requireReactJsxRuntime_development() {
     }
     function vf($c, tf) {
       {
-        var lf = function() {
+        var uf = function() {
           Yf || (Yf = !0, ue("%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://reactjs.org/link/special-props)", tf));
         };
-        lf.isReactWarning = !0, Object.defineProperty($c, "key", {
-          get: lf,
+        uf.isReactWarning = !0, Object.defineProperty($c, "key", {
+          get: uf,
           configurable: !0
         });
       }
     }
     function Gf($c, tf) {
       {
-        var lf = function() {
+        var uf = function() {
           Sf || (Sf = !0, ue("%s: `ref` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://reactjs.org/link/special-props)", tf));
         };
-        lf.isReactWarning = !0, Object.defineProperty($c, "ref", {
-          get: lf,
+        uf.isReactWarning = !0, Object.defineProperty($c, "ref", {
+          get: uf,
           configurable: !0
         });
       }
     }
-    var Wf = function($c, tf, lf, bf, Of, Ff, Mf) {
+    var Wf = function($c, tf, uf, bf, Of, Ff, Mf) {
       var Lf = {
         // This tag allows us to uniquely identify this as a React Element
         $$typeof: n,
         // Built-in properties that belong on the element
         type: $c,
         key: tf,
-        ref: lf,
+        ref: uf,
         props: Mf,
         // Record the component responsible for creating this element.
         _owner: Ff
@@ -471,10 +471,10 @@ function requireReactJsxRuntime_development() {
         value: Of
       }), Object.freeze && (Object.freeze(Lf.props), Object.freeze(Lf)), Lf;
     };
-    function Uf($c, tf, lf, bf, Of) {
+    function Uf($c, tf, uf, bf, Of) {
       {
         var Ff, Mf = {}, Lf = null, Nf = null;
-        lf !== void 0 && (Ef(lf), Lf = "" + lf), jf(tf) && (Ef(tf.key), Lf = "" + tf.key), Rf(tf) && (Nf = tf.ref, kf(tf, Of));
+        uf !== void 0 && (Ef(uf), Lf = "" + uf), jf(tf) && (Ef(tf.key), Lf = "" + tf.key), Rf(tf) && (Nf = tf.ref, kf(tf, Of));
         for (Ff in tf)
           hd.call(tf, Ff) && !Af.hasOwnProperty(Ff) && (Mf[Ff] = tf[Ff]);
         if ($c && $c.defaultProps) {
@@ -492,8 +492,8 @@ function requireReactJsxRuntime_development() {
     var qf = we.ReactCurrentOwner, tp = we.ReactDebugCurrentFrame;
     function Hf($c) {
       if ($c) {
-        var tf = $c._owner, lf = af($c.type, $c._source, tf ? tf.type : null);
-        tp.setExtraStackFrame(lf);
+        var tf = $c._owner, uf = af($c.type, $c._source, tf ? tf.type : null);
+        tp.setExtraStackFrame(uf);
       } else
         tp.setExtraStackFrame(null);
     }
@@ -522,10 +522,10 @@ Check the render method of \`` + $c + "`.";
       {
         var tf = rp();
         if (!tf) {
-          var lf = typeof $c == "string" ? $c : $c.displayName || $c.name;
-          lf && (tf = `
+          var uf = typeof $c == "string" ? $c : $c.displayName || $c.name;
+          uf && (tf = `
 
-Check the top-level render call using <` + lf + ">.");
+Check the top-level render call using <` + uf + ">.");
         }
         return tf;
       }
@@ -535,12 +535,12 @@ Check the top-level render call using <` + lf + ">.");
         if (!$c._store || $c._store.validated || $c.key != null)
           return;
         $c._store.validated = !0;
-        var lf = rf(tf);
-        if (wf[lf])
+        var uf = rf(tf);
+        if (wf[uf])
           return;
-        wf[lf] = !0;
+        wf[uf] = !0;
         var bf = "";
-        $c && $c._owner && $c._owner !== qf.current && (bf = " It was passed a child from " + zt($c._owner.type) + "."), Hf($c), ue('Each child in a list should have a unique "key" prop.%s%s See https://reactjs.org/link/warning-keys for more information.', lf, bf), Hf(null);
+        $c && $c._owner && $c._owner !== qf.current && (bf = " It was passed a child from " + zt($c._owner.type) + "."), Hf($c), ue('Each child in a list should have a unique "key" prop.%s%s See https://reactjs.org/link/warning-keys for more information.', uf, bf), Hf(null);
       }
     }
     function Vf($c, tf) {
@@ -548,8 +548,8 @@ Check the top-level render call using <` + lf + ">.");
         if (typeof $c != "object")
           return;
         if (nf($c))
-          for (var lf = 0; lf < $c.length; lf++) {
-            var bf = $c[lf];
+          for (var uf = 0; uf < $c.length; uf++) {
+            var bf = $c[uf];
             ep(bf) && Cf(bf, tf);
           }
         else if (ep($c))
@@ -567,18 +567,18 @@ Check the top-level render call using <` + lf + ">.");
         var tf = $c.type;
         if (tf == null || typeof tf == "string")
           return;
-        var lf;
+        var uf;
         if (typeof tf == "function")
-          lf = tf.propTypes;
+          uf = tf.propTypes;
         else if (typeof tf == "object" && (tf.$$typeof === y || // Note: Memo only checks outer props here.
         // Inner props are checked in the reconciler.
         tf.$$typeof === G))
-          lf = tf.propTypes;
+          uf = tf.propTypes;
         else
           return;
-        if (lf) {
+        if (uf) {
           var bf = zt(tf);
-          cf(lf, $c.props, "prop", bf, $c);
+          cf(uf, $c.props, "prop", bf, $c);
         } else if (tf.PropTypes !== void 0 && !np) {
           np = !0;
           var Of = zt(tf);
@@ -589,8 +589,8 @@ Check the top-level render call using <` + lf + ">.");
     }
     function Kf($c) {
       {
-        for (var tf = Object.keys($c.props), lf = 0; lf < tf.length; lf++) {
-          var bf = tf[lf];
+        for (var tf = Object.keys($c.props), uf = 0; uf < tf.length; uf++) {
+          var bf = tf[uf];
           if (bf !== "children" && bf !== "key") {
             Hf($c), ue("Invalid prop `%s` supplied to `React.Fragment`. React.Fragment can only have `key` and `children` props.", bf), Hf(null);
             break;
@@ -599,7 +599,7 @@ Check the top-level render call using <` + lf + ">.");
         $c.ref !== null && (Hf($c), ue("Invalid attribute `ref` supplied to `React.Fragment`."), Hf(null));
       }
     }
-    function ip($c, tf, lf, bf, Of, Ff) {
+    function ip($c, tf, uf, bf, Of, Ff) {
       {
         var Mf = uc($c);
         if (!Mf) {
@@ -610,7 +610,7 @@ Check the top-level render call using <` + lf + ">.");
           var Df;
           $c === null ? Df = "null" : nf($c) ? Df = "array" : $c !== void 0 && $c.$$typeof === n ? (Df = "<" + (zt($c.type) || "Unknown") + " />", Lf = " Did you accidentally export a JSX literal instead of a component?") : Df = typeof $c, ue("React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: %s.%s", Df, Lf);
         }
-        var Bf = Uf($c, tf, lf, Of, Ff);
+        var Bf = Uf($c, tf, uf, Of, Ff);
         if (Bf == null)
           return Bf;
         if (Mf) {
@@ -629,11 +629,11 @@ Check the top-level render call using <` + lf + ">.");
         return $c === s ? Kf(Bf) : Zf(Bf), Bf;
       }
     }
-    function dp($c, tf, lf) {
-      return ip($c, tf, lf, !0);
+    function dp($c, tf, uf) {
+      return ip($c, tf, uf, !0);
     }
-    function hp($c, tf, lf) {
-      return ip($c, tf, lf, !1);
+    function hp($c, tf, uf) {
+      return ip($c, tf, uf, !1);
     }
     var mp = hp, gp = dp;
     reactJsxRuntime_development.Fragment = s, reactJsxRuntime_development.jsx = mp, reactJsxRuntime_development.jsxs = gp;
@@ -1394,14 +1394,14 @@ const SUSPENSE_PROMISE = Symbol(), isSuspensePromise = (t) => !!t[SUSPENSE_PROMI
   t[SUSPENSE_PROMISE].o
 ), promiseAbortMap = /* @__PURE__ */ new WeakMap(), hasInitialValue = (t) => "init" in t, READ_ATOM = "r", WRITE_ATOM = "w", COMMIT_ATOM = "c", SUBSCRIBE_ATOM = "s", RESTORE_ATOMS = "h", createStore = (t) => {
   const n = /* @__PURE__ */ new WeakMap(), o = /* @__PURE__ */ new WeakMap(), s = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new WeakMap(), d = (mc, bc, mu) => {
-    let rl = c.get(bc);
-    rl || (rl = /* @__PURE__ */ new Map(), c.set(bc, rl)), mu.then(() => {
-      rl.get(mc) === mu && (rl.delete(mc), rl.size || c.delete(bc));
-    }), rl.set(mc, mu);
+    let Nl = c.get(bc);
+    Nl || (Nl = /* @__PURE__ */ new Map(), c.set(bc, Nl)), mu.then(() => {
+      Nl.get(mc) === mu && (Nl.delete(mc), Nl.size || c.delete(bc));
+    }), Nl.set(mc, mu);
   }, h = (mc) => {
     const bc = /* @__PURE__ */ new Set(), mu = c.get(mc);
-    return mu && (c.delete(mc), mu.forEach((rl, Nl) => {
-      cancelSuspensePromise(rl), bc.add(Nl);
+    return mu && (c.delete(mc), mu.forEach((Nl, rl) => {
+      cancelSuspensePromise(Nl), bc.add(rl);
     })), bc;
   }, p = /* @__PURE__ */ new WeakMap(), y = (mc) => {
     let bc = p.get(mc);
@@ -1409,31 +1409,31 @@ const SUSPENSE_PROMISE = Symbol(), isSuspensePromise = (t) => !!t[SUSPENSE_PROMI
   }, T = (mc, bc) => {
     if (mc) {
       const mu = y(mc);
-      let rl = mu.get(bc);
-      return rl || (rl = T(mc.p, bc), rl && "p" in rl && isSuspensePromiseAlreadyCancelled(rl.p) && (rl = void 0), rl && mu.set(bc, rl)), rl;
+      let Nl = mu.get(bc);
+      return Nl || (Nl = T(mc.p, bc), Nl && "p" in Nl && isSuspensePromiseAlreadyCancelled(Nl.p) && (Nl = void 0), Nl && mu.set(bc, Nl)), Nl;
     }
     return n.get(bc);
   }, L = (mc, bc, mu) => {
     if (mc)
       y(mc).set(bc, mu);
     else {
-      const rl = n.get(bc);
-      n.set(bc, mu), s.has(bc) || s.set(bc, rl);
+      const Nl = n.get(bc);
+      n.set(bc, mu), s.has(bc) || s.set(bc, Nl);
     }
   }, G = (mc, bc = /* @__PURE__ */ new Map(), mu) => {
     if (!mu)
       return bc;
-    const rl = /* @__PURE__ */ new Map();
-    let Nl = !1;
+    const Nl = /* @__PURE__ */ new Map();
+    let rl = !1;
     return mu.forEach((Vu) => {
       var ad;
       const ud = ((ad = T(mc, Vu)) == null ? void 0 : ad.r) || 0;
-      rl.set(Vu, ud), bc.get(Vu) !== ud && (Nl = !0);
-    }), bc.size === rl.size && !Nl ? bc : rl;
-  }, W = (mc, bc, mu, rl, Nl) => {
+      Nl.set(Vu, ud), bc.get(Vu) !== ud && (rl = !0);
+    }), bc.size === Nl.size && !rl ? bc : Nl;
+  }, W = (mc, bc, mu, Nl, rl) => {
     const Vu = T(mc, bc);
     if (Vu) {
-      if (Nl && (!("p" in Vu) || !isEqualSuspensePromise(Vu.p, Nl)))
+      if (rl && (!("p" in Vu) || !isEqualSuspensePromise(Vu.p, rl)))
         return Vu;
       "p" in Vu && cancelSuspensePromise(Vu.p);
     }
@@ -1441,16 +1441,16 @@ const SUSPENSE_PROMISE = Symbol(), isSuspensePromise = (t) => !!t[SUSPENSE_PROMI
       v: mu,
       r: (Vu == null ? void 0 : Vu.r) || 0,
       y: !0,
-      d: G(mc, Vu == null ? void 0 : Vu.d, rl)
+      d: G(mc, Vu == null ? void 0 : Vu.d, Nl)
     };
     let ud = !(Vu != null && Vu.y);
-    return !Vu || !("v" in Vu) || !Object.is(Vu.v, mu) ? (ud = !0, ++ad.r, ad.d.has(bc) && (ad.d = new Map(ad.d).set(bc, ad.r))) : ad.d !== Vu.d && (ad.d.size !== Vu.d.size || !Array.from(ad.d.keys()).every((uf) => Vu.d.has(uf))) && (ud = !0, Promise.resolve().then(() => {
+    return !Vu || !("v" in Vu) || !Object.is(Vu.v, mu) ? (ud = !0, ++ad.r, ad.d.has(bc) && (ad.d = new Map(ad.d).set(bc, ad.r))) : ad.d !== Vu.d && (ad.d.size !== Vu.d.size || !Array.from(ad.d.keys()).every((lf) => Vu.d.has(lf))) && (ud = !0, Promise.resolve().then(() => {
       zt(mc);
     })), Vu && !ud ? Vu : (L(mc, bc, ad), ad);
-  }, B = (mc, bc, mu, rl, Nl) => {
+  }, B = (mc, bc, mu, Nl, rl) => {
     const Vu = T(mc, bc);
     if (Vu) {
-      if (Nl && (!("p" in Vu) || !isEqualSuspensePromise(Vu.p, Nl)))
+      if (rl && (!("p" in Vu) || !isEqualSuspensePromise(Vu.p, rl)))
         return Vu;
       "p" in Vu && cancelSuspensePromise(Vu.p);
     }
@@ -1458,67 +1458,67 @@ const SUSPENSE_PROMISE = Symbol(), isSuspensePromise = (t) => !!t[SUSPENSE_PROMI
       e: mu,
       r: ((Vu == null ? void 0 : Vu.r) || 0) + 1,
       y: !0,
-      d: G(mc, Vu == null ? void 0 : Vu.d, rl)
+      d: G(mc, Vu == null ? void 0 : Vu.d, Nl)
     };
     return L(mc, bc, ad), ad;
-  }, j = (mc, bc, mu, rl) => {
-    const Nl = T(mc, bc);
-    if (Nl && "p" in Nl) {
-      if (isEqualSuspensePromise(Nl.p, mu) && !isSuspensePromiseAlreadyCancelled(Nl.p))
-        return Nl.y ? Nl : { ...Nl, y: !0 };
-      cancelSuspensePromise(Nl.p);
+  }, j = (mc, bc, mu, Nl) => {
+    const rl = T(mc, bc);
+    if (rl && "p" in rl) {
+      if (isEqualSuspensePromise(rl.p, mu) && !isSuspensePromiseAlreadyCancelled(rl.p))
+        return rl.y ? rl : { ...rl, y: !0 };
+      cancelSuspensePromise(rl.p);
     }
     d(mc, bc, mu);
     const Vu = {
       p: mu,
-      r: ((Nl == null ? void 0 : Nl.r) || 0) + 1,
+      r: ((rl == null ? void 0 : rl.r) || 0) + 1,
       y: !0,
-      d: G(mc, Nl == null ? void 0 : Nl.d, rl)
+      d: G(mc, rl == null ? void 0 : rl.d, Nl)
     };
     return L(mc, bc, Vu), Vu;
-  }, Q = (mc, bc, mu, rl) => {
+  }, Q = (mc, bc, mu, Nl) => {
     if (mu instanceof Promise) {
-      const Nl = createSuspensePromise(
+      const rl = createSuspensePromise(
         mu,
         mu.then((Vu) => {
-          W(mc, bc, Vu, rl, Nl);
+          W(mc, bc, Vu, Nl, rl);
         }).catch((Vu) => {
           if (Vu instanceof Promise)
             return isSuspensePromise(Vu) ? Vu.then(() => {
               we(mc, bc, !0);
             }) : Vu;
-          B(mc, bc, Vu, rl, Nl);
+          B(mc, bc, Vu, Nl, rl);
         })
       );
       return j(
         mc,
         bc,
-        Nl,
-        rl
+        rl,
+        Nl
       );
     }
     return W(
       mc,
       bc,
       mu,
-      rl
+      Nl
     );
   }, tt = (mc, bc) => {
     const mu = T(mc, bc);
     if (mu) {
-      const rl = {
+      const Nl = {
         ...mu,
         y: !1
       };
-      L(mc, bc, rl);
+      L(mc, bc, Nl);
     }
   }, we = (mc, bc, mu) => {
     if (!mu) {
-      const Nl = T(mc, bc);
-      if (Nl) {
-        if (Nl.y && "p" in Nl && !isSuspensePromiseAlreadyCancelled(Nl.p))
-          return Nl;
-        if (Nl.d.forEach((Vu, ad) => {
+      const rl = T(mc, bc);
+      if (rl) {
+        if (rl.y && "p" in rl && !isSuspensePromiseAlreadyCancelled(rl.p))
+          return rl;
+        if (rl.d.forEach((Vu, ad) => {
           if (ad !== bc)
             if (!o.has(ad))
               we(mc, ad);
@@ -1526,17 +1526,17 @@ const SUSPENSE_PROMISE = Symbol(), isSuspensePromise = (t) => !!t[SUSPENSE_PROMI
               const ud = T(mc, ad);
               ud && !ud.y && we(mc, ad);
             }
-        }), Array.from(Nl.d).every(([Vu, ad]) => {
+        }), Array.from(rl.d).every(([Vu, ad]) => {
           const ud = T(mc, Vu);
           return ud && !("p" in ud) && ud.r === ad;
         }))
-          return Nl.y ? Nl : { ...Nl, y: !0 };
+          return rl.y ? rl : { ...rl, y: !0 };
       }
     }
-    const rl = /* @__PURE__ */ new Set();
+    const Nl = /* @__PURE__ */ new Set();
     try {
-      const Nl = bc.read((Vu) => {
-        rl.add(Vu);
+      const rl = bc.read((Vu) => {
+        Nl.add(Vu);
         const ad = Vu === bc ? T(mc, Vu) : we(mc, Vu);
         if (ad) {
           if ("e" in ad)
@@ -1549,18 +1549,18 @@ const SUSPENSE_PROMISE = Symbol(), isSuspensePromise = (t) => !!t[SUSPENSE_PROMI
           return Vu.init;
         throw new Error("no atom init");
       });
-      return Q(mc, bc, Nl, rl);
-    } catch (Nl) {
-      if (Nl instanceof Promise) {
-        const Vu = isSuspensePromise(Nl) && isSuspensePromiseAlreadyCancelled(Nl) ? copySuspensePromise(Nl) : createSuspensePromise(Nl, Nl);
+      return Q(mc, bc, rl, Nl);
+    } catch (rl) {
+      if (rl instanceof Promise) {
+        const Vu = isSuspensePromise(rl) && isSuspensePromiseAlreadyCancelled(rl) ? copySuspensePromise(rl) : createSuspensePromise(rl, rl);
         return j(
           mc,
           bc,
           Vu,
-          rl
+          Nl
         );
       }
-      return B(mc, bc, Nl, rl);
+      return B(mc, bc, rl, Nl);
     }
   }, ue = (mc, bc) => we(bc, mc), bt = (mc, bc) => {
     let mu = o.get(bc);
@@ -1570,89 +1570,89 @@ const SUSPENSE_PROMISE = Symbol(), isSuspensePromise = (t) => !!t[SUSPENSE_PROMI
     mu && yi(bc, mu) && rc(mc, bc);
   }, qi = (mc, bc) => {
     const mu = o.get(bc);
-    mu == null || mu.t.forEach((rl) => {
-      rl !== bc && (tt(mc, rl), qi(mc, rl));
+    mu == null || mu.t.forEach((Nl) => {
+      Nl !== bc && (tt(mc, Nl), qi(mc, Nl));
     });
   }, pa = (mc, bc, mu) => {
-    let rl = !0;
-    const Nl = (ud, uf) => {
-      const ff = we(mc, ud);
-      if ("e" in ff)
-        throw ff.e;
-      if ("p" in ff) {
-        if (uf != null && uf.unstable_promise)
-          return ff.p.then(() => {
+    let Nl = !0;
+    const rl = (ud, lf) => {
+      const hf = we(mc, ud);
+      if ("e" in hf)
+        throw hf.e;
+      if ("p" in hf) {
+        if (lf != null && lf.unstable_promise)
+          return hf.p.then(() => {
             const mf = T(mc, ud);
-            return mf && "p" in mf && mf.p === ff.p ? new Promise((hf) => setTimeout(hf)).then(
-              () => Nl(ud, uf)
-            ) : Nl(ud, uf);
+            return mf && "p" in mf && mf.p === hf.p ? new Promise((ff) => setTimeout(ff)).then(
+              () => rl(ud, lf)
+            ) : rl(ud, lf);
           });
-        throw ff.p;
+        throw hf.p;
       }
-      if ("v" in ff)
-        return ff.v;
+      if ("v" in hf)
+        return hf.v;
       throw new Error("no value found");
-    }, Vu = (ud, uf) => {
-      let ff;
+    }, Vu = (ud, lf) => {
+      let hf;
       if (ud === bc) {
         if (!hasInitialValue(ud))
           throw new Error("atom not writable");
         h(ud).forEach((yf) => {
-          yf !== mc && Q(yf, ud, uf);
+          yf !== mc && Q(yf, ud, lf);
         });
-        const hf = T(mc, ud), of = Q(mc, ud, uf);
-        hf !== of && qi(mc, ud);
+        const ff = T(mc, ud), of = Q(mc, ud, lf);
+        ff !== of && qi(mc, ud);
       } else
-        ff = pa(mc, ud, uf);
-      return rl || zt(mc), ff;
-    }, ad = bc.write(Nl, Vu, mu);
-    return rl = !1, ad;
+        hf = pa(mc, ud, lf);
+      return Nl || zt(mc), hf;
+    }, ad = bc.write(rl, Vu, mu);
+    return Nl = !1, ad;
   }, fs = (mc, bc, mu) => {
-    const rl = pa(mu, mc, bc);
-    return zt(mu), rl;
+    const Nl = pa(mu, mc, bc);
+    return zt(mu), Nl;
   }, ya = (mc) => !!mc.write, uc = (mc, bc, mu) => {
-    const rl = {
+    const Nl = {
       t: new Set(mu && [mu]),
       l: /* @__PURE__ */ new Set()
     };
-    if (o.set(bc, rl), we(void 0, bc).d.forEach((Vu, ad) => {
+    if (o.set(bc, Nl), we(void 0, bc).d.forEach((Vu, ad) => {
       const ud = o.get(ad);
       ud ? ud.t.add(bc) : ad !== bc && uc(mc, ad, bc);
     }), ya(bc) && bc.onMount) {
       const Vu = (ud) => fs(bc, ud, mc), ad = bc.onMount(Vu);
-      mc = void 0, ad && (rl.u = ad);
+      mc = void 0, ad && (Nl.u = ad);
     }
-    return rl;
+    return Nl;
   }, rc = (mc, bc) => {
     var mu;
-    const rl = (mu = o.get(bc)) == null ? void 0 : mu.u;
-    rl && rl(), o.delete(bc);
-    const Nl = T(mc, bc);
-    Nl && ("p" in Nl && cancelSuspensePromise(Nl.p), Nl.d.forEach((Vu, ad) => {
+    const Nl = (mu = o.get(bc)) == null ? void 0 : mu.u;
+    Nl && Nl(), o.delete(bc);
+    const rl = T(mc, bc);
+    rl && ("p" in rl && cancelSuspensePromise(rl.p), rl.d.forEach((Vu, ad) => {
       if (ad !== bc) {
         const ud = o.get(ad);
         ud && (ud.t.delete(bc), yi(ad, ud) && rc(mc, ad));
       }
     }));
-  }, Xa = (mc, bc, mu, rl) => {
-    const Nl = new Set(mu.d.keys());
-    rl == null || rl.forEach((Vu, ad) => {
-      if (Nl.has(ad)) {
-        Nl.delete(ad);
+  }, Xa = (mc, bc, mu, Nl) => {
+    const rl = new Set(mu.d.keys());
+    Nl == null || Nl.forEach((Vu, ad) => {
+      if (rl.has(ad)) {
+        rl.delete(ad);
         return;
       }
       const ud = o.get(ad);
       ud && (ud.t.delete(bc), yi(ad, ud) && rc(mc, ad));
-    }), Nl.forEach((Vu) => {
+    }), rl.forEach((Vu) => {
       const ad = o.get(Vu);
       ad ? ad.t.add(bc) : o.has(bc) && uc(mc, Vu, bc);
     });
   }, zt = (mc) => {
     if (mc) {
-      y(mc).forEach((mu, rl) => {
-        const Nl = n.get(rl);
-        if (mu !== Nl) {
-          const Vu = o.get(rl);
+      y(mc).forEach((mu, Nl) => {
+        const rl = n.get(Nl);
+        if (mu !== rl) {
+          const Vu = o.get(Nl);
           Vu == null || Vu.l.forEach((ad) => ad(mc));
         }
       });
@@ -1660,29 +1660,29 @@ const SUSPENSE_PROMISE = Symbol(), isSuspensePromise = (t) => !!t[SUSPENSE_PROMI
     }
     for (; s.size; ) {
       const bc = Array.from(s);
-      s.clear(), bc.forEach(([mu, rl]) => {
-        const Nl = T(void 0, mu);
-        if (Nl && Nl.d !== (rl == null ? void 0 : rl.d) && Xa(void 0, mu, Nl, rl == null ? void 0 : rl.d), rl && !rl.y && (Nl != null && Nl.y))
+      s.clear(), bc.forEach(([mu, Nl]) => {
+        const rl = T(void 0, mu);
+        if (rl && rl.d !== (Nl == null ? void 0 : Nl.d) && Xa(void 0, mu, rl, Nl == null ? void 0 : Nl.d), Nl && !Nl.y && (rl != null && rl.y))
           return;
         const Vu = o.get(mu);
         Vu == null || Vu.l.forEach((ad) => ad());
       });
     }
   }, ot = (mc) => {
-    y(mc).forEach((mu, rl) => {
-      const Nl = n.get(rl);
-      (!Nl || mu.r > Nl.r || mu.y !== Nl.y || mu.r === Nl.r && mu.d !== Nl.d) && (n.set(rl, mu), mu.d !== (Nl == null ? void 0 : Nl.d) && Xa(mc, rl, mu, Nl == null ? void 0 : Nl.d));
+    y(mc).forEach((mu, Nl) => {
+      const rl = n.get(Nl);
+      (!rl || mu.r > rl.r || mu.y !== rl.y || mu.r === rl.r && mu.d !== rl.d) && (n.set(Nl, mu), mu.d !== (rl == null ? void 0 : rl.d) && Xa(mc, Nl, mu, rl == null ? void 0 : rl.d));
     });
   }, da = (mc, bc) => {
     bc && ot(bc), zt(void 0);
   }, Va = (mc, bc, mu) => {
-    const Nl = bt(mu, mc).l;
-    return Nl.add(bc), () => {
-      Nl.delete(bc), Qi(mu, mc);
+    const rl = bt(mu, mc).l;
+    return rl.add(bc), () => {
+      rl.delete(bc), Qi(mu, mc);
     };
   }, Fc = (mc, bc) => {
-    for (const [mu, rl] of mc)
-      hasInitialValue(mu) && (Q(bc, mu, rl), qi(bc, mu));
+    for (const [mu, Nl] of mc)
+      hasInitialValue(mu) && (Q(bc, mu, Nl), qi(bc, mu));
     zt(bc);
   };
   return {
@@ -4584,6 +4584,28 @@ function getColor(t) {
 function hue2rgb$1(t, n, o) {
   return o < 0 && (o += 1), o > 1 && (o -= 1), o * 6 < 1 ? t + (n - t) * 6 * o : o * 2 < 1 ? n : o * 3 < 2 ? t + (n - t) * (2 / 3 - o) * 6 : t;
 }
+const lastIdByName = /* @__PURE__ */ new Map();
+function resolvePropertyId(t, n) {
+  var d;
+  const o = t == null ? void 0 : t.properties;
+  if (!o || typeof o != "object")
+    return;
+  if (n in o)
+    return n;
+  const s = (d = t == null ? void 0 : t.metaData) == null ? void 0 : d.propertyNames;
+  if (!s)
+    return;
+  const c = lastIdByName.get(n);
+  if (c !== void 0 && s[c] === n && c in o)
+    return c;
+  for (const h in s)
+    if (s[h] === n && h in o)
+      return lastIdByName.set(n, h), h;
+}
+function readProperty(t, n) {
+  const o = resolvePropertyId(t, n);
+  return o === void 0 || t == null ? void 0 : t.properties[o];
+}
 class Node {
   constructor(n, o, s, c, d) {
     Pf(this, "_type");
@@ -4724,18 +4746,18 @@ class Node {
     let s = this._value, c = o.exec(s);
     for (; c !== null; ) {
       const d = c[0], h = c[1];
-      let p = n == null ? void 0 : n.properties[h];
+      let p = readProperty(n, h);
       typeof p > "u" && (p = ""), s = s.replace(d, p), c = o.exec(s);
     }
     return s;
   }
   _evaluateVariable(n) {
     let o;
-    return n && String(this._value) in n.properties ? o = n.properties[String(this._value)] : String(this._value) === "id" ? o = n == null ? void 0 : n.id : n && String(this._value) === "rootProperties" && (o = n.properties), typeof o > "u" && (o = ""), o;
+    return n && String(this._value) in n.properties ? o = n.properties[String(this._value)] : String(this._value) === "id" ? o = n == null ? void 0 : n.id : n && String(this._value) === "rootProperties" ? o = n.properties : o = readProperty(n, String(this._value)), typeof o > "u" && (o = ""), o;
   }
   _evaluateMemberDot(n) {
-    if (checkFeature(this._left))
-      return n == null ? void 0 : n.properties[this._right.evaluate(n)];
+    if (checkFeature(this._left) || checkRootProperties(this._left, n))
+      return readProperty(n, this._right.evaluate(n));
     const o = this._left.evaluate(n);
     if (typeof o > "u")
       return;
@@ -4743,8 +4765,8 @@ class Node {
     return o[s];
   }
   _evaluateMemberBrackets(n) {
-    if (checkFeature(this._left))
-      return n == null ? void 0 : n.properties[this._right.evaluate(n)];
+    if (checkFeature(this._left) || checkRootProperties(this._left, n))
+      return readProperty(n, this._right.evaluate(n));
     const o = this._left.evaluate(n);
     if (typeof o > "u")
       return;
@@ -4961,6 +4983,9 @@ function cleanseNumberStringInput(t) {
 }
 function checkFeature(t) {
   return t._value === "feature";
+}
+function checkRootProperties(t, n) {
+  return t._type === ExpressionNodeType.VARIABLE && t._value === "rootProperties" && !!(n != null && n.properties) && !("rootProperties" in n.properties);
 }
 function isArray$1(t) {
   return Array.isArray(t);
@@ -8453,18 +8478,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       function h(B, j, Q, tt, we, ue) {
         var bt, yi, Qi = B.file, qi = B.compression, pa = ue !== T.utf8encode, fs = p.transformTo("string", ue(Qi.name)), ya = p.transformTo("string", T.utf8encode(Qi.name)), uc = Qi.comment, rc = p.transformTo("string", ue(uc)), Xa = p.transformTo("string", T.utf8encode(uc)), zt = ya.length !== Qi.name.length, ot = Xa.length !== uc.length, da = "", Va = "", Fc = "", mc = Qi.dir, bc = Qi.date, mu = { crc32: 0, compressedSize: 0, uncompressedSize: 0 };
         j && !Q || (mu.crc32 = B.crc32, mu.compressedSize = B.compressedSize, mu.uncompressedSize = B.uncompressedSize);
-        var rl = 0;
-        j && (rl |= 8), pa || !zt && !ot || (rl |= 2048);
-        var Nl = 0, Vu = 0;
-        mc && (Nl |= 16), we === "UNIX" ? (Vu = 798, Nl |= function(ud, uf) {
-          var ff = ud;
-          return ud || (ff = uf ? 16893 : 33204), (65535 & ff) << 16;
-        }(Qi.unixPermissions, mc)) : (Vu = 20, Nl |= function(ud) {
+        var Nl = 0;
+        j && (Nl |= 8), pa || !zt && !ot || (Nl |= 2048);
+        var rl = 0, Vu = 0;
+        mc && (rl |= 16), we === "UNIX" ? (Vu = 798, rl |= function(ud, lf) {
+          var hf = ud;
+          return ud || (hf = lf ? 16893 : 33204), (65535 & hf) << 16;
+        }(Qi.unixPermissions, mc)) : (Vu = 20, rl |= function(ud) {
           return 63 & (ud || 0);
         }(Qi.dosPermissions)), bt = bc.getUTCHours(), bt <<= 6, bt |= bc.getUTCMinutes(), bt <<= 5, bt |= bc.getUTCSeconds() / 2, yi = bc.getUTCFullYear() - 1980, yi <<= 4, yi |= bc.getUTCMonth() + 1, yi <<= 5, yi |= bc.getUTCDate(), zt && (Va = d(1, 1) + d(L(fs), 4) + ya, da += "up" + d(Va.length, 2) + Va), ot && (Fc = d(1, 1) + d(L(rc), 4) + Xa, da += "uc" + d(Fc.length, 2) + Fc);
         var ad = "";
         return ad += `
-\0`, ad += d(rl, 2), ad += qi.magic, ad += d(bt, 2), ad += d(yi, 2), ad += d(mu.crc32, 4), ad += d(mu.compressedSize, 4), ad += d(mu.uncompressedSize, 4), ad += d(fs.length, 2), ad += d(da.length, 2), { fileRecord: G.LOCAL_FILE_HEADER + ad + fs + da, dirRecord: G.CENTRAL_FILE_HEADER + d(Vu, 2) + ad + d(rc.length, 2) + "\0\0\0\0" + d(Nl, 4) + d(tt, 4) + fs + da + rc };
+\0`, ad += d(Nl, 2), ad += qi.magic, ad += d(bt, 2), ad += d(yi, 2), ad += d(mu.crc32, 4), ad += d(mu.compressedSize, 4), ad += d(mu.uncompressedSize, 4), ad += d(fs.length, 2), ad += d(da.length, 2), { fileRecord: G.LOCAL_FILE_HEADER + ad + fs + da, dirRecord: G.CENTRAL_FILE_HEADER + d(Vu, 2) + ad + d(rc.length, 2) + "\0\0\0\0" + d(rl, 4) + d(tt, 4) + fs + da + rc };
       }
       var p = o("../utils"), y = o("../stream/GenericWorker"), T = o("../utf8"), L = o("../crc32"), G = o("../signature");
       function W(B, j, Q, tt) {
@@ -9837,12 +9862,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         for (var af = hc.length; 0 <= --af; )
           hc[af] = 0;
       }
-      function rl(hc) {
+      function Nl(hc) {
         var af = hc.state, hd = af.pending;
         hd > hc.avail_out && (hd = hc.avail_out), hd !== 0 && (h.arraySet(hc.output, af.pending_buf, af.pending_out, hd, hc.next_out), hc.next_out += hd, af.pending_out += hd, hc.total_out += hd, hc.avail_out -= hd, af.pending -= hd, af.pending === 0 && (af.pending_out = 0));
       }
-      function Nl(hc, af) {
-        p._tr_flush_block(hc, 0 <= hc.block_start ? hc.block_start : -1, hc.strstart - hc.block_start, af), hc.block_start = hc.strstart, rl(hc.strm);
+      function rl(hc, af) {
+        p._tr_flush_block(hc, 0 <= hc.block_start ? hc.block_start : -1, hc.strstart - hc.block_start, af), hc.block_start = hc.strstart, Nl(hc.strm);
       }
       function Vu(hc, af) {
         hc.pending_buf[hc.pending++] = af;
@@ -9868,7 +9893,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         while ((af = pf[af & xf]) > nf && --Zu != 0);
         return cf <= hc.lookahead ? cf : hc.lookahead;
       }
-      function uf(hc) {
+      function lf(hc) {
         var af, hd, rd, Zu, Ad, cf, sf, nf, df, xf, pf = hc.w_size;
         do {
           if (Zu = hc.window_size - hc.lookahead - hc.strstart, hc.strstart >= pf + (pf - rc)) {
@@ -9885,10 +9910,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
               ;
         } while (hc.lookahead < rc && hc.strm.avail_in !== 0);
       }
-      function ff(hc, af) {
+      function hf(hc, af) {
         for (var hd, rd; ; ) {
           if (hc.lookahead < rc) {
-            if (uf(hc), hc.lookahead < rc && af === G)
+            if (lf(hc), hc.lookahead < rc && af === G)
               return ot;
             if (hc.lookahead === 0)
               break;
@@ -9902,15 +9927,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
               hc.strstart += hc.match_length, hc.match_length = 0, hc.ins_h = hc.window[hc.strstart], hc.ins_h = (hc.ins_h << hc.hash_shift ^ hc.window[hc.strstart + 1]) & hc.hash_mask;
           else
             rd = p._tr_tally(hc, 0, hc.window[hc.strstart]), hc.lookahead--, hc.strstart++;
-          if (rd && (Nl(hc, !1), hc.strm.avail_out === 0))
+          if (rd && (rl(hc, !1), hc.strm.avail_out === 0))
             return ot;
         }
-        return hc.insert = hc.strstart < ya - 1 ? hc.strstart : ya - 1, af === W ? (Nl(hc, !0), hc.strm.avail_out === 0 ? Va : Fc) : hc.last_lit && (Nl(hc, !1), hc.strm.avail_out === 0) ? ot : da;
+        return hc.insert = hc.strstart < ya - 1 ? hc.strstart : ya - 1, af === W ? (rl(hc, !0), hc.strm.avail_out === 0 ? Va : Fc) : hc.last_lit && (rl(hc, !1), hc.strm.avail_out === 0) ? ot : da;
       }
       function mf(hc, af) {
         for (var hd, rd, Zu; ; ) {
           if (hc.lookahead < rc) {
-            if (uf(hc), hc.lookahead < rc && af === G)
+            if (lf(hc), hc.lookahead < rc && af === G)
               return ot;
             if (hc.lookahead === 0)
               break;
@@ -9918,17 +9943,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           if (hd = 0, hc.lookahead >= ya && (hc.ins_h = (hc.ins_h << hc.hash_shift ^ hc.window[hc.strstart + ya - 1]) & hc.hash_mask, hd = hc.prev[hc.strstart & hc.w_mask] = hc.head[hc.ins_h], hc.head[hc.ins_h] = hc.strstart), hc.prev_length = hc.match_length, hc.prev_match = hc.match_start, hc.match_length = ya - 1, hd !== 0 && hc.prev_length < hc.max_lazy_match && hc.strstart - hd <= hc.w_size - rc && (hc.match_length = ud(hc, hd), hc.match_length <= 5 && (hc.strategy === 1 || hc.match_length === ya && 4096 < hc.strstart - hc.match_start) && (hc.match_length = ya - 1)), hc.prev_length >= ya && hc.match_length <= hc.prev_length) {
             for (Zu = hc.strstart + hc.lookahead - ya, rd = p._tr_tally(hc, hc.strstart - 1 - hc.prev_match, hc.prev_length - ya), hc.lookahead -= hc.prev_length - 1, hc.prev_length -= 2; ++hc.strstart <= Zu && (hc.ins_h = (hc.ins_h << hc.hash_shift ^ hc.window[hc.strstart + ya - 1]) & hc.hash_mask, hd = hc.prev[hc.strstart & hc.w_mask] = hc.head[hc.ins_h], hc.head[hc.ins_h] = hc.strstart), --hc.prev_length != 0; )
               ;
-            if (hc.match_available = 0, hc.match_length = ya - 1, hc.strstart++, rd && (Nl(hc, !1), hc.strm.avail_out === 0))
+            if (hc.match_available = 0, hc.match_length = ya - 1, hc.strstart++, rd && (rl(hc, !1), hc.strm.avail_out === 0))
               return ot;
           } else if (hc.match_available) {
-            if ((rd = p._tr_tally(hc, 0, hc.window[hc.strstart - 1])) && Nl(hc, !1), hc.strstart++, hc.lookahead--, hc.strm.avail_out === 0)
+            if ((rd = p._tr_tally(hc, 0, hc.window[hc.strstart - 1])) && rl(hc, !1), hc.strstart++, hc.lookahead--, hc.strm.avail_out === 0)
               return ot;
           } else
             hc.match_available = 1, hc.strstart++, hc.lookahead--;
         }
-        return hc.match_available && (rd = p._tr_tally(hc, 0, hc.window[hc.strstart - 1]), hc.match_available = 0), hc.insert = hc.strstart < ya - 1 ? hc.strstart : ya - 1, af === W ? (Nl(hc, !0), hc.strm.avail_out === 0 ? Va : Fc) : hc.last_lit && (Nl(hc, !1), hc.strm.avail_out === 0) ? ot : da;
+        return hc.match_available && (rd = p._tr_tally(hc, 0, hc.window[hc.strstart - 1]), hc.match_available = 0), hc.insert = hc.strstart < ya - 1 ? hc.strstart : ya - 1, af === W ? (rl(hc, !0), hc.strm.avail_out === 0 ? Va : Fc) : hc.last_lit && (rl(hc, !1), hc.strm.avail_out === 0) ? ot : da;
       }
-      function hf(hc, af, hd, rd, Zu) {
+      function ff(hc, af, hd, rd, Zu) {
         this.good_length = hc, this.max_lazy = af, this.nice_length = hd, this.max_chain = rd, this.func = Zu;
       }
       function of() {
@@ -9954,22 +9979,22 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         var sf = new of();
         return (hc.state = sf).strm = hc, sf.wrap = cf, sf.gzhead = null, sf.w_bits = rd, sf.w_size = 1 << sf.w_bits, sf.w_mask = sf.w_size - 1, sf.hash_bits = Zu + 7, sf.hash_size = 1 << sf.hash_bits, sf.hash_mask = sf.hash_size - 1, sf.hash_shift = ~~((sf.hash_bits + ya - 1) / ya), sf.window = new h.Buf8(2 * sf.w_size), sf.head = new h.Buf16(sf.hash_size), sf.prev = new h.Buf16(sf.w_size), sf.lit_bufsize = 1 << Zu + 6, sf.pending_buf_size = 4 * sf.lit_bufsize, sf.pending_buf = new h.Buf8(sf.pending_buf_size), sf.d_buf = 1 * sf.lit_bufsize, sf.l_buf = 3 * sf.lit_bufsize, sf.level = af, sf.strategy = Ad, sf.method = hd, Tf(hc);
       }
-      d = [new hf(0, 0, 0, 0, function(hc, af) {
+      d = [new ff(0, 0, 0, 0, function(hc, af) {
         var hd = 65535;
         for (hd > hc.pending_buf_size - 5 && (hd = hc.pending_buf_size - 5); ; ) {
           if (hc.lookahead <= 1) {
-            if (uf(hc), hc.lookahead === 0 && af === G)
+            if (lf(hc), hc.lookahead === 0 && af === G)
               return ot;
             if (hc.lookahead === 0)
               break;
           }
           hc.strstart += hc.lookahead, hc.lookahead = 0;
           var rd = hc.block_start + hd;
-          if ((hc.strstart === 0 || hc.strstart >= rd) && (hc.lookahead = hc.strstart - rd, hc.strstart = rd, Nl(hc, !1), hc.strm.avail_out === 0) || hc.strstart - hc.block_start >= hc.w_size - rc && (Nl(hc, !1), hc.strm.avail_out === 0))
+          if ((hc.strstart === 0 || hc.strstart >= rd) && (hc.lookahead = hc.strstart - rd, hc.strstart = rd, rl(hc, !1), hc.strm.avail_out === 0) || hc.strstart - hc.block_start >= hc.w_size - rc && (rl(hc, !1), hc.strm.avail_out === 0))
             return ot;
         }
-        return hc.insert = 0, af === W ? (Nl(hc, !0), hc.strm.avail_out === 0 ? Va : Fc) : (hc.strstart > hc.block_start && (Nl(hc, !1), hc.strm.avail_out), ot);
-      }), new hf(4, 4, 8, 4, ff), new hf(4, 5, 16, 8, ff), new hf(4, 6, 32, 32, ff), new hf(4, 4, 16, 16, mf), new hf(8, 16, 32, 32, mf), new hf(8, 16, 128, 128, mf), new hf(8, 32, 128, 256, mf), new hf(32, 128, 258, 1024, mf), new hf(32, 258, 258, 4096, mf)], c.deflateInit = function(hc, af) {
+        return hc.insert = 0, af === W ? (rl(hc, !0), hc.strm.avail_out === 0 ? Va : Fc) : (hc.strstart > hc.block_start && (rl(hc, !1), hc.strm.avail_out), ot);
+      }), new ff(4, 4, 8, 4, hf), new ff(4, 5, 16, 8, hf), new ff(4, 6, 32, 32, hf), new ff(4, 4, 16, 16, mf), new ff(8, 16, 32, 32, mf), new ff(8, 16, 128, 128, mf), new ff(8, 32, 128, 256, mf), new ff(32, 128, 258, 1024, mf), new ff(32, 258, 258, 4096, mf)], c.deflateInit = function(hc, af) {
         return _f(hc, af, ue, 15, 8, 0);
       }, c.deflateInit2 = _f, c.deflateReset = Tf, c.deflateResetKeep = yf, c.deflateSetHeader = function(hc, af) {
         return hc && hc.state ? hc.state.wrap !== 2 ? j : (hc.state.gzhead = af, B) : j;
@@ -9988,7 +10013,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           }
         if (rd.status === 69)
           if (rd.gzhead.extra) {
-            for (Zu = rd.pending; rd.gzindex < (65535 & rd.gzhead.extra.length) && (rd.pending !== rd.pending_buf_size || (rd.gzhead.hcrc && rd.pending > Zu && (hc.adler = T(hc.adler, rd.pending_buf, rd.pending - Zu, Zu)), rl(hc), Zu = rd.pending, rd.pending !== rd.pending_buf_size)); )
+            for (Zu = rd.pending; rd.gzindex < (65535 & rd.gzhead.extra.length) && (rd.pending !== rd.pending_buf_size || (rd.gzhead.hcrc && rd.pending > Zu && (hc.adler = T(hc.adler, rd.pending_buf, rd.pending - Zu, Zu)), Nl(hc), Zu = rd.pending, rd.pending !== rd.pending_buf_size)); )
               Vu(rd, 255 & rd.gzhead.extra[rd.gzindex]), rd.gzindex++;
             rd.gzhead.hcrc && rd.pending > Zu && (hc.adler = T(hc.adler, rd.pending_buf, rd.pending - Zu, Zu)), rd.gzindex === rd.gzhead.extra.length && (rd.gzindex = 0, rd.status = 73);
           } else
@@ -9997,7 +10022,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           if (rd.gzhead.name) {
             Zu = rd.pending;
             do {
-              if (rd.pending === rd.pending_buf_size && (rd.gzhead.hcrc && rd.pending > Zu && (hc.adler = T(hc.adler, rd.pending_buf, rd.pending - Zu, Zu)), rl(hc), Zu = rd.pending, rd.pending === rd.pending_buf_size)) {
+              if (rd.pending === rd.pending_buf_size && (rd.gzhead.hcrc && rd.pending > Zu && (hc.adler = T(hc.adler, rd.pending_buf, rd.pending - Zu, Zu)), Nl(hc), Zu = rd.pending, rd.pending === rd.pending_buf_size)) {
                 Ad = 1;
                 break;
               }
@@ -10010,7 +10035,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           if (rd.gzhead.comment) {
             Zu = rd.pending;
             do {
-              if (rd.pending === rd.pending_buf_size && (rd.gzhead.hcrc && rd.pending > Zu && (hc.adler = T(hc.adler, rd.pending_buf, rd.pending - Zu, Zu)), rl(hc), Zu = rd.pending, rd.pending === rd.pending_buf_size)) {
+              if (rd.pending === rd.pending_buf_size && (rd.gzhead.hcrc && rd.pending > Zu && (hc.adler = T(hc.adler, rd.pending_buf, rd.pending - Zu, Zu)), Nl(hc), Zu = rd.pending, rd.pending === rd.pending_buf_size)) {
                 Ad = 1;
                 break;
               }
@@ -10019,8 +10044,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
             rd.gzhead.hcrc && rd.pending > Zu && (hc.adler = T(hc.adler, rd.pending_buf, rd.pending - Zu, Zu)), Ad === 0 && (rd.status = 103);
           } else
             rd.status = 103;
-        if (rd.status === 103 && (rd.gzhead.hcrc ? (rd.pending + 2 > rd.pending_buf_size && rl(hc), rd.pending + 2 <= rd.pending_buf_size && (Vu(rd, 255 & hc.adler), Vu(rd, hc.adler >> 8 & 255), hc.adler = 0, rd.status = zt)) : rd.status = zt), rd.pending !== 0) {
-          if (rl(hc), hc.avail_out === 0)
+        if (rd.status === 103 && (rd.gzhead.hcrc ? (rd.pending + 2 > rd.pending_buf_size && Nl(hc), rd.pending + 2 <= rd.pending_buf_size && (Vu(rd, 255 & hc.adler), Vu(rd, hc.adler >> 8 & 255), hc.adler = 0, rd.status = zt)) : rd.status = zt), rd.pending !== 0) {
+          if (Nl(hc), hc.avail_out === 0)
             return rd.last_flush = -1, B;
         } else if (hc.avail_in === 0 && bc(af) <= bc(hd) && af !== W)
           return mc(hc, -5);
@@ -10029,19 +10054,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         if (hc.avail_in !== 0 || rd.lookahead !== 0 || af !== G && rd.status !== 666) {
           var sf = rd.strategy === 2 ? function(nf, df) {
             for (var xf; ; ) {
-              if (nf.lookahead === 0 && (uf(nf), nf.lookahead === 0)) {
+              if (nf.lookahead === 0 && (lf(nf), nf.lookahead === 0)) {
                 if (df === G)
                   return ot;
                 break;
               }
-              if (nf.match_length = 0, xf = p._tr_tally(nf, 0, nf.window[nf.strstart]), nf.lookahead--, nf.strstart++, xf && (Nl(nf, !1), nf.strm.avail_out === 0))
+              if (nf.match_length = 0, xf = p._tr_tally(nf, 0, nf.window[nf.strstart]), nf.lookahead--, nf.strstart++, xf && (rl(nf, !1), nf.strm.avail_out === 0))
                 return ot;
             }
-            return nf.insert = 0, df === W ? (Nl(nf, !0), nf.strm.avail_out === 0 ? Va : Fc) : nf.last_lit && (Nl(nf, !1), nf.strm.avail_out === 0) ? ot : da;
+            return nf.insert = 0, df === W ? (rl(nf, !0), nf.strm.avail_out === 0 ? Va : Fc) : nf.last_lit && (rl(nf, !1), nf.strm.avail_out === 0) ? ot : da;
           }(rd, af) : rd.strategy === 3 ? function(nf, df) {
             for (var xf, pf, Ef, If, Af = nf.window; ; ) {
               if (nf.lookahead <= uc) {
-                if (uf(nf), nf.lookahead <= uc && df === G)
+                if (lf(nf), nf.lookahead <= uc && df === G)
                   return ot;
                 if (nf.lookahead === 0)
                   break;
@@ -10053,17 +10078,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                 while (pf === Af[++Ef] && pf === Af[++Ef] && pf === Af[++Ef] && pf === Af[++Ef] && pf === Af[++Ef] && pf === Af[++Ef] && pf === Af[++Ef] && pf === Af[++Ef] && Ef < If);
                 nf.match_length = uc - (If - Ef), nf.match_length > nf.lookahead && (nf.match_length = nf.lookahead);
               }
-              if (nf.match_length >= ya ? (xf = p._tr_tally(nf, 1, nf.match_length - ya), nf.lookahead -= nf.match_length, nf.strstart += nf.match_length, nf.match_length = 0) : (xf = p._tr_tally(nf, 0, nf.window[nf.strstart]), nf.lookahead--, nf.strstart++), xf && (Nl(nf, !1), nf.strm.avail_out === 0))
+              if (nf.match_length >= ya ? (xf = p._tr_tally(nf, 1, nf.match_length - ya), nf.lookahead -= nf.match_length, nf.strstart += nf.match_length, nf.match_length = 0) : (xf = p._tr_tally(nf, 0, nf.window[nf.strstart]), nf.lookahead--, nf.strstart++), xf && (rl(nf, !1), nf.strm.avail_out === 0))
                 return ot;
             }
-            return nf.insert = 0, df === W ? (Nl(nf, !0), nf.strm.avail_out === 0 ? Va : Fc) : nf.last_lit && (Nl(nf, !1), nf.strm.avail_out === 0) ? ot : da;
+            return nf.insert = 0, df === W ? (rl(nf, !0), nf.strm.avail_out === 0 ? Va : Fc) : nf.last_lit && (rl(nf, !1), nf.strm.avail_out === 0) ? ot : da;
           }(rd, af) : d[rd.level].func(rd, af);
           if (sf !== Va && sf !== Fc || (rd.status = 666), sf === ot || sf === Va)
             return hc.avail_out === 0 && (rd.last_flush = -1), B;
-          if (sf === da && (af === 1 ? p._tr_align(rd) : af !== 5 && (p._tr_stored_block(rd, 0, 0, !1), af === 3 && (mu(rd.head), rd.lookahead === 0 && (rd.strstart = 0, rd.block_start = 0, rd.insert = 0))), rl(hc), hc.avail_out === 0))
+          if (sf === da && (af === 1 ? p._tr_align(rd) : af !== 5 && (p._tr_stored_block(rd, 0, 0, !1), af === 3 && (mu(rd.head), rd.lookahead === 0 && (rd.strstart = 0, rd.block_start = 0, rd.insert = 0))), Nl(hc), hc.avail_out === 0))
             return rd.last_flush = -1, B;
         }
-        return af !== W ? B : rd.wrap <= 0 ? 1 : (rd.wrap === 2 ? (Vu(rd, 255 & hc.adler), Vu(rd, hc.adler >> 8 & 255), Vu(rd, hc.adler >> 16 & 255), Vu(rd, hc.adler >> 24 & 255), Vu(rd, 255 & hc.total_in), Vu(rd, hc.total_in >> 8 & 255), Vu(rd, hc.total_in >> 16 & 255), Vu(rd, hc.total_in >> 24 & 255)) : (ad(rd, hc.adler >>> 16), ad(rd, 65535 & hc.adler)), rl(hc), 0 < rd.wrap && (rd.wrap = -rd.wrap), rd.pending !== 0 ? B : 1);
+        return af !== W ? B : rd.wrap <= 0 ? 1 : (rd.wrap === 2 ? (Vu(rd, 255 & hc.adler), Vu(rd, hc.adler >> 8 & 255), Vu(rd, hc.adler >> 16 & 255), Vu(rd, hc.adler >> 24 & 255), Vu(rd, 255 & hc.total_in), Vu(rd, hc.total_in >> 8 & 255), Vu(rd, hc.total_in >> 16 & 255), Vu(rd, hc.total_in >> 24 & 255)) : (ad(rd, hc.adler >>> 16), ad(rd, 65535 & hc.adler)), Nl(hc), 0 < rd.wrap && (rd.wrap = -rd.wrap), rd.pending !== 0 ? B : 1);
       }, c.deflateEnd = function(hc) {
         var af;
         return hc && hc.state ? (af = hc.state.status) !== Xa && af !== 69 && af !== 73 && af !== 91 && af !== 103 && af !== zt && af !== 666 ? mc(hc, j) : (hc.state = null, af === zt ? mc(hc, -3) : B) : j;
@@ -10071,10 +10096,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         var hd, rd, Zu, Ad, cf, sf, nf, df, xf = af.length;
         if (!hc || !hc.state || (Ad = (hd = hc.state).wrap) === 2 || Ad === 1 && hd.status !== Xa || hd.lookahead)
           return j;
-        for (Ad === 1 && (hc.adler = y(hc.adler, af, xf, 0)), hd.wrap = 0, xf >= hd.w_size && (Ad === 0 && (mu(hd.head), hd.strstart = 0, hd.block_start = 0, hd.insert = 0), df = new h.Buf8(hd.w_size), h.arraySet(df, af, xf - hd.w_size, hd.w_size, 0), af = df, xf = hd.w_size), cf = hc.avail_in, sf = hc.next_in, nf = hc.input, hc.avail_in = xf, hc.next_in = 0, hc.input = af, uf(hd); hd.lookahead >= ya; ) {
+        for (Ad === 1 && (hc.adler = y(hc.adler, af, xf, 0)), hd.wrap = 0, xf >= hd.w_size && (Ad === 0 && (mu(hd.head), hd.strstart = 0, hd.block_start = 0, hd.insert = 0), df = new h.Buf8(hd.w_size), h.arraySet(df, af, xf - hd.w_size, hd.w_size, 0), af = df, xf = hd.w_size), cf = hc.avail_in, sf = hc.next_in, nf = hc.input, hc.avail_in = xf, hc.next_in = 0, hc.input = af, lf(hd); hd.lookahead >= ya; ) {
           for (rd = hd.strstart, Zu = hd.lookahead - (ya - 1); hd.ins_h = (hd.ins_h << hd.hash_shift ^ hd.window[rd + ya - 1]) & hd.hash_mask, hd.prev[rd & hd.w_mask] = hd.head[hd.ins_h], hd.head[hd.ins_h] = rd, rd++, --Zu; )
             ;
-          hd.strstart = rd, hd.lookahead = ya - 1, uf(hd);
+          hd.strstart = rd, hd.lookahead = ya - 1, lf(hd);
         }
         return hd.strstart += hd.lookahead, hd.block_start = hd.strstart, hd.insert = hd.lookahead, hd.lookahead = 0, hd.match_length = hd.prev_length = ya - 1, hd.match_available = 0, hc.next_in = sf, hc.input = nf, hc.avail_in = cf, hd.wrap = Ad, B;
       }, c.deflateInfo = "pako deflate (from Nodeca project)";
@@ -10212,10 +10237,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       c.inflateReset = yi, c.inflateReset2 = Qi, c.inflateResetKeep = bt, c.inflateInit = function(Xa) {
         return qi(Xa, 15);
       }, c.inflateInit2 = qi, c.inflate = function(Xa, zt) {
-        var ot, da, Va, Fc, mc, bc, mu, rl, Nl, Vu, ad, ud, uf, ff, mf, hf, of, yf, Tf, _f, hc, af, hd, rd, Zu = 0, Ad = new d.Buf8(4), cf = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+        var ot, da, Va, Fc, mc, bc, mu, Nl, rl, Vu, ad, ud, lf, hf, mf, ff, of, yf, Tf, _f, hc, af, hd, rd, Zu = 0, Ad = new d.Buf8(4), cf = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
         if (!Xa || !Xa.state || !Xa.output || !Xa.input && Xa.avail_in !== 0)
           return B;
-        (ot = Xa.state).mode === 12 && (ot.mode = 13), mc = Xa.next_out, Va = Xa.output, mu = Xa.avail_out, Fc = Xa.next_in, da = Xa.input, bc = Xa.avail_in, rl = ot.hold, Nl = ot.bits, Vu = bc, ad = mu, af = W;
+        (ot = Xa.state).mode === 12 && (ot.mode = 13), mc = Xa.next_out, Va = Xa.output, mu = Xa.avail_out, Fc = Xa.next_in, da = Xa.input, bc = Xa.avail_in, Nl = ot.hold, rl = ot.bits, Vu = bc, ad = mu, af = W;
         e:
           for (; ; )
             switch (ot.mode) {
@@ -10224,38 +10249,38 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                   ot.mode = 13;
                   break;
                 }
-                for (; Nl < 16; ) {
+                for (; rl < 16; ) {
                   if (bc === 0)
                     break e;
-                  bc--, rl += da[Fc++] << Nl, Nl += 8;
+                  bc--, Nl += da[Fc++] << rl, rl += 8;
                 }
-                if (2 & ot.wrap && rl === 35615) {
-                  Ad[ot.check = 0] = 255 & rl, Ad[1] = rl >>> 8 & 255, ot.check = p(ot.check, Ad, 2, 0), Nl = rl = 0, ot.mode = 2;
+                if (2 & ot.wrap && Nl === 35615) {
+                  Ad[ot.check = 0] = 255 & Nl, Ad[1] = Nl >>> 8 & 255, ot.check = p(ot.check, Ad, 2, 0), rl = Nl = 0, ot.mode = 2;
                   break;
                 }
-                if (ot.flags = 0, ot.head && (ot.head.done = !1), !(1 & ot.wrap) || (((255 & rl) << 8) + (rl >> 8)) % 31) {
+                if (ot.flags = 0, ot.head && (ot.head.done = !1), !(1 & ot.wrap) || (((255 & Nl) << 8) + (Nl >> 8)) % 31) {
                   Xa.msg = "incorrect header check", ot.mode = 30;
                   break;
                 }
-                if ((15 & rl) != 8) {
+                if ((15 & Nl) != 8) {
                   Xa.msg = "unknown compression method", ot.mode = 30;
                   break;
                 }
-                if (Nl -= 4, hc = 8 + (15 & (rl >>>= 4)), ot.wbits === 0)
+                if (rl -= 4, hc = 8 + (15 & (Nl >>>= 4)), ot.wbits === 0)
                   ot.wbits = hc;
                 else if (hc > ot.wbits) {
                   Xa.msg = "invalid window size", ot.mode = 30;
                   break;
                 }
-                ot.dmax = 1 << hc, Xa.adler = ot.check = 1, ot.mode = 512 & rl ? 10 : 12, Nl = rl = 0;
+                ot.dmax = 1 << hc, Xa.adler = ot.check = 1, ot.mode = 512 & Nl ? 10 : 12, rl = Nl = 0;
                 break;
               case 2:
-                for (; Nl < 16; ) {
+                for (; rl < 16; ) {
                   if (bc === 0)
                     break e;
-                  bc--, rl += da[Fc++] << Nl, Nl += 8;
+                  bc--, Nl += da[Fc++] << rl, rl += 8;
                 }
-                if (ot.flags = rl, (255 & ot.flags) != 8) {
+                if (ot.flags = Nl, (255 & ot.flags) != 8) {
                   Xa.msg = "unknown compression method", ot.mode = 30;
                   break;
                 }
@@ -10263,29 +10288,29 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                   Xa.msg = "unknown header flags set", ot.mode = 30;
                   break;
                 }
-                ot.head && (ot.head.text = rl >> 8 & 1), 512 & ot.flags && (Ad[0] = 255 & rl, Ad[1] = rl >>> 8 & 255, ot.check = p(ot.check, Ad, 2, 0)), Nl = rl = 0, ot.mode = 3;
+                ot.head && (ot.head.text = Nl >> 8 & 1), 512 & ot.flags && (Ad[0] = 255 & Nl, Ad[1] = Nl >>> 8 & 255, ot.check = p(ot.check, Ad, 2, 0)), rl = Nl = 0, ot.mode = 3;
               case 3:
-                for (; Nl < 32; ) {
+                for (; rl < 32; ) {
                   if (bc === 0)
                     break e;
-                  bc--, rl += da[Fc++] << Nl, Nl += 8;
+                  bc--, Nl += da[Fc++] << rl, rl += 8;
                 }
-                ot.head && (ot.head.time = rl), 512 & ot.flags && (Ad[0] = 255 & rl, Ad[1] = rl >>> 8 & 255, Ad[2] = rl >>> 16 & 255, Ad[3] = rl >>> 24 & 255, ot.check = p(ot.check, Ad, 4, 0)), Nl = rl = 0, ot.mode = 4;
+                ot.head && (ot.head.time = Nl), 512 & ot.flags && (Ad[0] = 255 & Nl, Ad[1] = Nl >>> 8 & 255, Ad[2] = Nl >>> 16 & 255, Ad[3] = Nl >>> 24 & 255, ot.check = p(ot.check, Ad, 4, 0)), rl = Nl = 0, ot.mode = 4;
               case 4:
-                for (; Nl < 16; ) {
+                for (; rl < 16; ) {
                   if (bc === 0)
                     break e;
-                  bc--, rl += da[Fc++] << Nl, Nl += 8;
+                  bc--, Nl += da[Fc++] << rl, rl += 8;
                 }
-                ot.head && (ot.head.xflags = 255 & rl, ot.head.os = rl >> 8), 512 & ot.flags && (Ad[0] = 255 & rl, Ad[1] = rl >>> 8 & 255, ot.check = p(ot.check, Ad, 2, 0)), Nl = rl = 0, ot.mode = 5;
+                ot.head && (ot.head.xflags = 255 & Nl, ot.head.os = Nl >> 8), 512 & ot.flags && (Ad[0] = 255 & Nl, Ad[1] = Nl >>> 8 & 255, ot.check = p(ot.check, Ad, 2, 0)), rl = Nl = 0, ot.mode = 5;
               case 5:
                 if (1024 & ot.flags) {
-                  for (; Nl < 16; ) {
+                  for (; rl < 16; ) {
                     if (bc === 0)
                       break e;
-                    bc--, rl += da[Fc++] << Nl, Nl += 8;
+                    bc--, Nl += da[Fc++] << rl, rl += 8;
                   }
-                  ot.length = rl, ot.head && (ot.head.extra_len = rl), 512 & ot.flags && (Ad[0] = 255 & rl, Ad[1] = rl >>> 8 & 255, ot.check = p(ot.check, Ad, 2, 0)), Nl = rl = 0;
+                  ot.length = Nl, ot.head && (ot.head.extra_len = Nl), 512 & ot.flags && (Ad[0] = 255 & Nl, Ad[1] = Nl >>> 8 & 255, ot.check = p(ot.check, Ad, 2, 0)), rl = Nl = 0;
                 } else
                   ot.head && (ot.head.extra = null);
                 ot.mode = 6;
@@ -10317,51 +10342,51 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                 ot.mode = 9;
               case 9:
                 if (512 & ot.flags) {
-                  for (; Nl < 16; ) {
+                  for (; rl < 16; ) {
                     if (bc === 0)
                       break e;
-                    bc--, rl += da[Fc++] << Nl, Nl += 8;
+                    bc--, Nl += da[Fc++] << rl, rl += 8;
                   }
-                  if (rl !== (65535 & ot.check)) {
+                  if (Nl !== (65535 & ot.check)) {
                     Xa.msg = "header crc mismatch", ot.mode = 30;
                     break;
                   }
-                  Nl = rl = 0;
+                  rl = Nl = 0;
                 }
                 ot.head && (ot.head.hcrc = ot.flags >> 9 & 1, ot.head.done = !0), Xa.adler = ot.check = 0, ot.mode = 12;
                 break;
               case 10:
-                for (; Nl < 32; ) {
+                for (; rl < 32; ) {
                   if (bc === 0)
                     break e;
-                  bc--, rl += da[Fc++] << Nl, Nl += 8;
+                  bc--, Nl += da[Fc++] << rl, rl += 8;
                 }
-                Xa.adler = ot.check = we(rl), Nl = rl = 0, ot.mode = 11;
+                Xa.adler = ot.check = we(Nl), rl = Nl = 0, ot.mode = 11;
               case 11:
                 if (ot.havedict === 0)
-                  return Xa.next_out = mc, Xa.avail_out = mu, Xa.next_in = Fc, Xa.avail_in = bc, ot.hold = rl, ot.bits = Nl, 2;
+                  return Xa.next_out = mc, Xa.avail_out = mu, Xa.next_in = Fc, Xa.avail_in = bc, ot.hold = Nl, ot.bits = rl, 2;
                 Xa.adler = ot.check = 1, ot.mode = 12;
               case 12:
                 if (zt === 5 || zt === 6)
                   break e;
               case 13:
                 if (ot.last) {
-                  rl >>>= 7 & Nl, Nl -= 7 & Nl, ot.mode = 27;
+                  Nl >>>= 7 & rl, rl -= 7 & rl, ot.mode = 27;
                   break;
                 }
-                for (; Nl < 3; ) {
+                for (; rl < 3; ) {
                   if (bc === 0)
                     break e;
-                  bc--, rl += da[Fc++] << Nl, Nl += 8;
+                  bc--, Nl += da[Fc++] << rl, rl += 8;
                 }
-                switch (ot.last = 1 & rl, Nl -= 1, 3 & (rl >>>= 1)) {
+                switch (ot.last = 1 & Nl, rl -= 1, 3 & (Nl >>>= 1)) {
                   case 0:
                     ot.mode = 14;
                     break;
                   case 1:
                     if (uc(ot), ot.mode = 20, zt !== 6)
                       break;
-                    rl >>>= 2, Nl -= 2;
+                    Nl >>>= 2, rl -= 2;
                     break e;
                   case 2:
                     ot.mode = 17;
@@ -10369,19 +10394,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                   case 3:
                     Xa.msg = "invalid block type", ot.mode = 30;
                 }
-                rl >>>= 2, Nl -= 2;
+                Nl >>>= 2, rl -= 2;
                 break;
               case 14:
-                for (rl >>>= 7 & Nl, Nl -= 7 & Nl; Nl < 32; ) {
+                for (Nl >>>= 7 & rl, rl -= 7 & rl; rl < 32; ) {
                   if (bc === 0)
                     break e;
-                  bc--, rl += da[Fc++] << Nl, Nl += 8;
+                  bc--, Nl += da[Fc++] << rl, rl += 8;
                 }
-                if ((65535 & rl) != (rl >>> 16 ^ 65535)) {
+                if ((65535 & Nl) != (Nl >>> 16 ^ 65535)) {
                   Xa.msg = "invalid stored block lengths", ot.mode = 30;
                   break;
                 }
-                if (ot.length = 65535 & rl, Nl = rl = 0, ot.mode = 15, zt === 6)
+                if (ot.length = 65535 & Nl, rl = Nl = 0, ot.mode = 15, zt === 6)
                   break e;
               case 15:
                 ot.mode = 16;
@@ -10395,24 +10420,24 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                 ot.mode = 12;
                 break;
               case 17:
-                for (; Nl < 14; ) {
+                for (; rl < 14; ) {
                   if (bc === 0)
                     break e;
-                  bc--, rl += da[Fc++] << Nl, Nl += 8;
+                  bc--, Nl += da[Fc++] << rl, rl += 8;
                 }
-                if (ot.nlen = 257 + (31 & rl), rl >>>= 5, Nl -= 5, ot.ndist = 1 + (31 & rl), rl >>>= 5, Nl -= 5, ot.ncode = 4 + (15 & rl), rl >>>= 4, Nl -= 4, 286 < ot.nlen || 30 < ot.ndist) {
+                if (ot.nlen = 257 + (31 & Nl), Nl >>>= 5, rl -= 5, ot.ndist = 1 + (31 & Nl), Nl >>>= 5, rl -= 5, ot.ncode = 4 + (15 & Nl), Nl >>>= 4, rl -= 4, 286 < ot.nlen || 30 < ot.ndist) {
                   Xa.msg = "too many length or distance symbols", ot.mode = 30;
                   break;
                 }
                 ot.have = 0, ot.mode = 18;
               case 18:
                 for (; ot.have < ot.ncode; ) {
-                  for (; Nl < 3; ) {
+                  for (; rl < 3; ) {
                     if (bc === 0)
                       break e;
-                    bc--, rl += da[Fc++] << Nl, Nl += 8;
+                    bc--, Nl += da[Fc++] << rl, rl += 8;
                   }
-                  ot.lens[cf[ot.have++]] = 7 & rl, rl >>>= 3, Nl -= 3;
+                  ot.lens[cf[ot.have++]] = 7 & Nl, Nl >>>= 3, rl -= 3;
                 }
                 for (; ot.have < 19; )
                   ot.lens[cf[ot.have++]] = 0;
@@ -10423,39 +10448,39 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                 ot.have = 0, ot.mode = 19;
               case 19:
                 for (; ot.have < ot.nlen + ot.ndist; ) {
-                  for (; hf = (Zu = ot.lencode[rl & (1 << ot.lenbits) - 1]) >>> 16 & 255, of = 65535 & Zu, !((mf = Zu >>> 24) <= Nl); ) {
+                  for (; ff = (Zu = ot.lencode[Nl & (1 << ot.lenbits) - 1]) >>> 16 & 255, of = 65535 & Zu, !((mf = Zu >>> 24) <= rl); ) {
                     if (bc === 0)
                       break e;
-                    bc--, rl += da[Fc++] << Nl, Nl += 8;
+                    bc--, Nl += da[Fc++] << rl, rl += 8;
                   }
                   if (of < 16)
-                    rl >>>= mf, Nl -= mf, ot.lens[ot.have++] = of;
+                    Nl >>>= mf, rl -= mf, ot.lens[ot.have++] = of;
                   else {
                     if (of === 16) {
-                      for (rd = mf + 2; Nl < rd; ) {
+                      for (rd = mf + 2; rl < rd; ) {
                         if (bc === 0)
                           break e;
-                        bc--, rl += da[Fc++] << Nl, Nl += 8;
+                        bc--, Nl += da[Fc++] << rl, rl += 8;
                       }
-                      if (rl >>>= mf, Nl -= mf, ot.have === 0) {
+                      if (Nl >>>= mf, rl -= mf, ot.have === 0) {
                         Xa.msg = "invalid bit length repeat", ot.mode = 30;
                         break;
                       }
-                      hc = ot.lens[ot.have - 1], ud = 3 + (3 & rl), rl >>>= 2, Nl -= 2;
+                      hc = ot.lens[ot.have - 1], ud = 3 + (3 & Nl), Nl >>>= 2, rl -= 2;
                     } else if (of === 17) {
-                      for (rd = mf + 3; Nl < rd; ) {
+                      for (rd = mf + 3; rl < rd; ) {
                         if (bc === 0)
                           break e;
-                        bc--, rl += da[Fc++] << Nl, Nl += 8;
+                        bc--, Nl += da[Fc++] << rl, rl += 8;
                       }
-                      Nl -= mf, hc = 0, ud = 3 + (7 & (rl >>>= mf)), rl >>>= 3, Nl -= 3;
+                      rl -= mf, hc = 0, ud = 3 + (7 & (Nl >>>= mf)), Nl >>>= 3, rl -= 3;
                     } else {
-                      for (rd = mf + 7; Nl < rd; ) {
+                      for (rd = mf + 7; rl < rd; ) {
                         if (bc === 0)
                           break e;
-                        bc--, rl += da[Fc++] << Nl, Nl += 8;
+                        bc--, Nl += da[Fc++] << rl, rl += 8;
                       }
-                      Nl -= mf, hc = 0, ud = 11 + (127 & (rl >>>= mf)), rl >>>= 7, Nl -= 7;
+                      rl -= mf, hc = 0, ud = 11 + (127 & (Nl >>>= mf)), Nl >>>= 7, rl -= 7;
                     }
                     if (ot.have + ud > ot.nlen + ot.ndist) {
                       Xa.msg = "invalid bit length repeat", ot.mode = 30;
@@ -10485,72 +10510,72 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                 ot.mode = 21;
               case 21:
                 if (6 <= bc && 258 <= mu) {
-                  Xa.next_out = mc, Xa.avail_out = mu, Xa.next_in = Fc, Xa.avail_in = bc, ot.hold = rl, ot.bits = Nl, y(Xa, ad), mc = Xa.next_out, Va = Xa.output, mu = Xa.avail_out, Fc = Xa.next_in, da = Xa.input, bc = Xa.avail_in, rl = ot.hold, Nl = ot.bits, ot.mode === 12 && (ot.back = -1);
+                  Xa.next_out = mc, Xa.avail_out = mu, Xa.next_in = Fc, Xa.avail_in = bc, ot.hold = Nl, ot.bits = rl, y(Xa, ad), mc = Xa.next_out, Va = Xa.output, mu = Xa.avail_out, Fc = Xa.next_in, da = Xa.input, bc = Xa.avail_in, Nl = ot.hold, rl = ot.bits, ot.mode === 12 && (ot.back = -1);
                   break;
                 }
-                for (ot.back = 0; hf = (Zu = ot.lencode[rl & (1 << ot.lenbits) - 1]) >>> 16 & 255, of = 65535 & Zu, !((mf = Zu >>> 24) <= Nl); ) {
+                for (ot.back = 0; ff = (Zu = ot.lencode[Nl & (1 << ot.lenbits) - 1]) >>> 16 & 255, of = 65535 & Zu, !((mf = Zu >>> 24) <= rl); ) {
                   if (bc === 0)
                     break e;
-                  bc--, rl += da[Fc++] << Nl, Nl += 8;
+                  bc--, Nl += da[Fc++] << rl, rl += 8;
                 }
-                if (hf && !(240 & hf)) {
-                  for (yf = mf, Tf = hf, _f = of; hf = (Zu = ot.lencode[_f + ((rl & (1 << yf + Tf) - 1) >> yf)]) >>> 16 & 255, of = 65535 & Zu, !(yf + (mf = Zu >>> 24) <= Nl); ) {
+                if (ff && !(240 & ff)) {
+                  for (yf = mf, Tf = ff, _f = of; ff = (Zu = ot.lencode[_f + ((Nl & (1 << yf + Tf) - 1) >> yf)]) >>> 16 & 255, of = 65535 & Zu, !(yf + (mf = Zu >>> 24) <= rl); ) {
                     if (bc === 0)
                       break e;
-                    bc--, rl += da[Fc++] << Nl, Nl += 8;
+                    bc--, Nl += da[Fc++] << rl, rl += 8;
                   }
-                  rl >>>= yf, Nl -= yf, ot.back += yf;
+                  Nl >>>= yf, rl -= yf, ot.back += yf;
                 }
-                if (rl >>>= mf, Nl -= mf, ot.back += mf, ot.length = of, hf === 0) {
+                if (Nl >>>= mf, rl -= mf, ot.back += mf, ot.length = of, ff === 0) {
                   ot.mode = 26;
                   break;
                 }
-                if (32 & hf) {
+                if (32 & ff) {
                   ot.back = -1, ot.mode = 12;
                   break;
                 }
-                if (64 & hf) {
+                if (64 & ff) {
                   Xa.msg = "invalid literal/length code", ot.mode = 30;
                   break;
                 }
-                ot.extra = 15 & hf, ot.mode = 22;
+                ot.extra = 15 & ff, ot.mode = 22;
               case 22:
                 if (ot.extra) {
-                  for (rd = ot.extra; Nl < rd; ) {
+                  for (rd = ot.extra; rl < rd; ) {
                     if (bc === 0)
                       break e;
-                    bc--, rl += da[Fc++] << Nl, Nl += 8;
+                    bc--, Nl += da[Fc++] << rl, rl += 8;
                   }
-                  ot.length += rl & (1 << ot.extra) - 1, rl >>>= ot.extra, Nl -= ot.extra, ot.back += ot.extra;
+                  ot.length += Nl & (1 << ot.extra) - 1, Nl >>>= ot.extra, rl -= ot.extra, ot.back += ot.extra;
                 }
                 ot.was = ot.length, ot.mode = 23;
               case 23:
-                for (; hf = (Zu = ot.distcode[rl & (1 << ot.distbits) - 1]) >>> 16 & 255, of = 65535 & Zu, !((mf = Zu >>> 24) <= Nl); ) {
+                for (; ff = (Zu = ot.distcode[Nl & (1 << ot.distbits) - 1]) >>> 16 & 255, of = 65535 & Zu, !((mf = Zu >>> 24) <= rl); ) {
                   if (bc === 0)
                     break e;
-                  bc--, rl += da[Fc++] << Nl, Nl += 8;
+                  bc--, Nl += da[Fc++] << rl, rl += 8;
                 }
-                if (!(240 & hf)) {
-                  for (yf = mf, Tf = hf, _f = of; hf = (Zu = ot.distcode[_f + ((rl & (1 << yf + Tf) - 1) >> yf)]) >>> 16 & 255, of = 65535 & Zu, !(yf + (mf = Zu >>> 24) <= Nl); ) {
+                if (!(240 & ff)) {
+                  for (yf = mf, Tf = ff, _f = of; ff = (Zu = ot.distcode[_f + ((Nl & (1 << yf + Tf) - 1) >> yf)]) >>> 16 & 255, of = 65535 & Zu, !(yf + (mf = Zu >>> 24) <= rl); ) {
                     if (bc === 0)
                       break e;
-                    bc--, rl += da[Fc++] << Nl, Nl += 8;
+                    bc--, Nl += da[Fc++] << rl, rl += 8;
                   }
-                  rl >>>= yf, Nl -= yf, ot.back += yf;
+                  Nl >>>= yf, rl -= yf, ot.back += yf;
                 }
-                if (rl >>>= mf, Nl -= mf, ot.back += mf, 64 & hf) {
+                if (Nl >>>= mf, rl -= mf, ot.back += mf, 64 & ff) {
                   Xa.msg = "invalid distance code", ot.mode = 30;
                   break;
                 }
-                ot.offset = of, ot.extra = 15 & hf, ot.mode = 24;
+                ot.offset = of, ot.extra = 15 & ff, ot.mode = 24;
               case 24:
                 if (ot.extra) {
-                  for (rd = ot.extra; Nl < rd; ) {
+                  for (rd = ot.extra; rl < rd; ) {
                     if (bc === 0)
                       break e;
-                    bc--, rl += da[Fc++] << Nl, Nl += 8;
+                    bc--, Nl += da[Fc++] << rl, rl += 8;
                   }
-                  ot.offset += rl & (1 << ot.extra) - 1, rl >>>= ot.extra, Nl -= ot.extra, ot.back += ot.extra;
+                  ot.offset += Nl & (1 << ot.extra) - 1, Nl >>>= ot.extra, rl -= ot.extra, ot.back += ot.extra;
                 }
                 if (ot.offset > ot.dmax) {
                   Xa.msg = "invalid distance too far back", ot.mode = 30;
@@ -10565,10 +10590,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                     Xa.msg = "invalid distance too far back", ot.mode = 30;
                     break;
                   }
-                  uf = ud > ot.wnext ? (ud -= ot.wnext, ot.wsize - ud) : ot.wnext - ud, ud > ot.length && (ud = ot.length), ff = ot.window;
+                  lf = ud > ot.wnext ? (ud -= ot.wnext, ot.wsize - ud) : ot.wnext - ud, ud > ot.length && (ud = ot.length), hf = ot.window;
                 } else
-                  ff = Va, uf = mc - ot.offset, ud = ot.length;
-                for (mu < ud && (ud = mu), mu -= ud, ot.length -= ud; Va[mc++] = ff[uf++], --ud; )
+                  hf = Va, lf = mc - ot.offset, ud = ot.length;
+                for (mu < ud && (ud = mu), mu -= ud, ot.length -= ud; Va[mc++] = hf[lf++], --ud; )
                   ;
                 ot.length === 0 && (ot.mode = 21);
                 break;
@@ -10579,30 +10604,30 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                 break;
               case 27:
                 if (ot.wrap) {
-                  for (; Nl < 32; ) {
+                  for (; rl < 32; ) {
                     if (bc === 0)
                       break e;
-                    bc--, rl |= da[Fc++] << Nl, Nl += 8;
+                    bc--, Nl |= da[Fc++] << rl, rl += 8;
                   }
-                  if (ad -= mu, Xa.total_out += ad, ot.total += ad, ad && (Xa.adler = ot.check = ot.flags ? p(ot.check, Va, ad, mc - ad) : h(ot.check, Va, ad, mc - ad)), ad = mu, (ot.flags ? rl : we(rl)) !== ot.check) {
+                  if (ad -= mu, Xa.total_out += ad, ot.total += ad, ad && (Xa.adler = ot.check = ot.flags ? p(ot.check, Va, ad, mc - ad) : h(ot.check, Va, ad, mc - ad)), ad = mu, (ot.flags ? Nl : we(Nl)) !== ot.check) {
                     Xa.msg = "incorrect data check", ot.mode = 30;
                     break;
                   }
-                  Nl = rl = 0;
+                  rl = Nl = 0;
                 }
                 ot.mode = 28;
               case 28:
                 if (ot.wrap && ot.flags) {
-                  for (; Nl < 32; ) {
+                  for (; rl < 32; ) {
                     if (bc === 0)
                       break e;
-                    bc--, rl += da[Fc++] << Nl, Nl += 8;
+                    bc--, Nl += da[Fc++] << rl, rl += 8;
                   }
-                  if (rl !== (4294967295 & ot.total)) {
+                  if (Nl !== (4294967295 & ot.total)) {
                     Xa.msg = "incorrect length check", ot.mode = 30;
                     break;
                   }
-                  Nl = rl = 0;
+                  rl = Nl = 0;
                 }
                 ot.mode = 29;
               case 29:
@@ -10617,7 +10642,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
               default:
                 return B;
             }
-        return Xa.next_out = mc, Xa.avail_out = mu, Xa.next_in = Fc, Xa.avail_in = bc, ot.hold = rl, ot.bits = Nl, (ot.wsize || ad !== Xa.avail_out && ot.mode < 30 && (ot.mode < 27 || zt !== 4)) && rc(Xa, Xa.output, Xa.next_out, ad - Xa.avail_out) ? (ot.mode = 31, -4) : (Vu -= Xa.avail_in, ad -= Xa.avail_out, Xa.total_in += Vu, Xa.total_out += ad, ot.total += ad, ot.wrap && ad && (Xa.adler = ot.check = ot.flags ? p(ot.check, Va, ad, Xa.next_out - ad) : h(ot.check, Va, ad, Xa.next_out - ad)), Xa.data_type = ot.bits + (ot.last ? 64 : 0) + (ot.mode === 12 ? 128 : 0) + (ot.mode === 20 || ot.mode === 15 ? 256 : 0), (Vu == 0 && ad === 0 || zt === 4) && af === W && (af = -5), af);
+        return Xa.next_out = mc, Xa.avail_out = mu, Xa.next_in = Fc, Xa.avail_in = bc, ot.hold = Nl, ot.bits = rl, (ot.wsize || ad !== Xa.avail_out && ot.mode < 30 && (ot.mode < 27 || zt !== 4)) && rc(Xa, Xa.output, Xa.next_out, ad - Xa.avail_out) ? (ot.mode = 31, -4) : (Vu -= Xa.avail_in, ad -= Xa.avail_out, Xa.total_in += Vu, Xa.total_out += ad, ot.total += ad, ot.wrap && ad && (Xa.adler = ot.check = ot.flags ? p(ot.check, Va, ad, Xa.next_out - ad) : h(ot.check, Va, ad, Xa.next_out - ad)), Xa.data_type = ot.bits + (ot.last ? 64 : 0) + (ot.mode === 12 ? 128 : 0) + (ot.mode === 20 || ot.mode === 15 ? 256 : 0), (Vu == 0 && ad === 0 || zt === 4) && af === W && (af = -5), af);
       }, c.inflateEnd = function(Xa) {
         if (!Xa || !Xa.state)
           return B;
@@ -10633,7 +10658,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }, { "../utils/common": 41, "./adler32": 43, "./crc32": 45, "./inffast": 48, "./inftrees": 50 }], 50: [function(o, s, c) {
       var d = o("../utils/common"), h = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258, 0, 0], p = [16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20, 21, 21, 21, 21, 16, 72, 78], y = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577, 0, 0], T = [16, 16, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 64, 64];
       s.exports = function(L, G, W, B, j, Q, tt, we) {
-        var ue, bt, yi, Qi, qi, pa, fs, ya, uc, rc = we.bits, Xa = 0, zt = 0, ot = 0, da = 0, Va = 0, Fc = 0, mc = 0, bc = 0, mu = 0, rl = 0, Nl = null, Vu = 0, ad = new d.Buf16(16), ud = new d.Buf16(16), uf = null, ff = 0;
+        var ue, bt, yi, Qi, qi, pa, fs, ya, uc, rc = we.bits, Xa = 0, zt = 0, ot = 0, da = 0, Va = 0, Fc = 0, mc = 0, bc = 0, mu = 0, Nl = 0, rl = null, Vu = 0, ad = new d.Buf16(16), ud = new d.Buf16(16), lf = null, hf = 0;
         for (Xa = 0; Xa <= 15; Xa++)
           ad[Xa] = 0;
         for (zt = 0; zt < B; zt++)
@@ -10653,27 +10678,27 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           ud[Xa + 1] = ud[Xa] + ad[Xa];
         for (zt = 0; zt < B; zt++)
           G[W + zt] !== 0 && (tt[ud[G[W + zt]]++] = zt);
-        if (pa = L === 0 ? (Nl = uf = tt, 19) : L === 1 ? (Nl = h, Vu -= 257, uf = p, ff -= 257, 256) : (Nl = y, uf = T, -1), Xa = ot, qi = Q, mc = zt = rl = 0, yi = -1, Qi = (mu = 1 << (Fc = Va)) - 1, L === 1 && 852 < mu || L === 2 && 592 < mu)
+        if (pa = L === 0 ? (rl = lf = tt, 19) : L === 1 ? (rl = h, Vu -= 257, lf = p, hf -= 257, 256) : (rl = y, lf = T, -1), Xa = ot, qi = Q, mc = zt = Nl = 0, yi = -1, Qi = (mu = 1 << (Fc = Va)) - 1, L === 1 && 852 < mu || L === 2 && 592 < mu)
           return 1;
         for (; ; ) {
-          for (fs = Xa - mc, uc = tt[zt] < pa ? (ya = 0, tt[zt]) : tt[zt] > pa ? (ya = uf[ff + tt[zt]], Nl[Vu + tt[zt]]) : (ya = 96, 0), ue = 1 << Xa - mc, ot = bt = 1 << Fc; j[qi + (rl >> mc) + (bt -= ue)] = fs << 24 | ya << 16 | uc | 0, bt !== 0; )
+          for (fs = Xa - mc, uc = tt[zt] < pa ? (ya = 0, tt[zt]) : tt[zt] > pa ? (ya = lf[hf + tt[zt]], rl[Vu + tt[zt]]) : (ya = 96, 0), ue = 1 << Xa - mc, ot = bt = 1 << Fc; j[qi + (Nl >> mc) + (bt -= ue)] = fs << 24 | ya << 16 | uc | 0, bt !== 0; )
             ;
-          for (ue = 1 << Xa - 1; rl & ue; )
+          for (ue = 1 << Xa - 1; Nl & ue; )
             ue >>= 1;
-          if (ue !== 0 ? (rl &= ue - 1, rl += ue) : rl = 0, zt++, --ad[Xa] == 0) {
+          if (ue !== 0 ? (Nl &= ue - 1, Nl += ue) : Nl = 0, zt++, --ad[Xa] == 0) {
             if (Xa === da)
               break;
             Xa = G[W + tt[zt]];
           }
-          if (Va < Xa && (rl & Qi) !== yi) {
+          if (Va < Xa && (Nl & Qi) !== yi) {
             for (mc === 0 && (mc = Va), qi += ot, bc = 1 << (Fc = Xa - mc); Fc + mc < da && !((bc -= ad[Fc + mc]) <= 0); )
               Fc++, bc <<= 1;
             if (mu += 1 << Fc, L === 1 && 852 < mu || L === 2 && 592 < mu)
               return 1;
-            j[yi = rl & Qi] = Va << 24 | Fc << 16 | qi - Q | 0;
+            j[yi = Nl & Qi] = Va << 24 | Fc << 16 | qi - Q | 0;
           }
         }
-        return rl !== 0 && (j[qi + rl] = Xa - mc << 24 | 64 << 16 | 0), we.bits = Va, 0;
+        return Nl !== 0 && (j[qi + Nl] = Xa - mc << 24 | 64 << 16 | 0), we.bits = Va, 0;
       };
     }, { "../utils/common": 41 }], 51: [function(o, s, c) {
       s.exports = { 2: "need dictionary", 1: "stream end", 0: "", "-1": "file error", "-2": "stream error", "-3": "data error", "-4": "insufficient memory", "-5": "buffer error", "-6": "incompatible version" };
@@ -10697,10 +10722,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       function mu(Zu, Ad, cf, sf, nf) {
         this.static_tree = Zu, this.extra_bits = Ad, this.extra_base = cf, this.elems = sf, this.max_length = nf, this.has_stree = Zu && Zu.length;
       }
-      function rl(Zu, Ad) {
+      function Nl(Zu, Ad) {
         this.dyn_tree = Zu, this.max_code = 0, this.stat_desc = Ad;
       }
-      function Nl(Zu) {
+      function rl(Zu) {
         return Zu < 256 ? zt[Zu] : zt[256 + (Zu >>> 7)];
       }
       function Vu(Zu, Ad) {
@@ -10712,18 +10737,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       function ud(Zu, Ad, cf) {
         ad(Zu, cf[2 * Ad], cf[2 * Ad + 1]);
       }
-      function uf(Zu, Ad) {
+      function lf(Zu, Ad) {
         for (var cf = 0; cf |= 1 & Zu, Zu >>>= 1, cf <<= 1, 0 < --Ad; )
           ;
         return cf >>> 1;
       }
-      function ff(Zu, Ad, cf) {
+      function hf(Zu, Ad, cf) {
         var sf, nf, df = new Array(tt + 1), xf = 0;
         for (sf = 1; sf <= tt; sf++)
           df[sf] = xf = xf + cf[sf - 1] << 1;
         for (nf = 0; nf <= Ad; nf++) {
           var pf = Zu[2 * nf + 1];
-          pf !== 0 && (Zu[2 * nf] = uf(df[pf]++, pf));
+          pf !== 0 && (Zu[2 * nf] = lf(df[pf]++, pf));
         }
       }
       function mf(Zu) {
@@ -10736,7 +10761,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           Zu.bl_tree[2 * Ad] = 0;
         Zu.dyn_ltree[2 * bt] = 1, Zu.opt_len = Zu.static_len = 0, Zu.last_lit = Zu.matches = 0;
       }
-      function hf(Zu) {
+      function ff(Zu) {
         8 < Zu.bi_valid ? Vu(Zu, Zu.bi_buf) : 0 < Zu.bi_valid && (Zu.pending_buf[Zu.pending++] = Zu.bi_buf), Zu.bi_buf = 0, Zu.bi_valid = 0;
       }
       function of(Zu, Ad, cf, sf) {
@@ -10751,7 +10776,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       function Tf(Zu, Ad, cf) {
         var sf, nf, df, xf, pf = 0;
         if (Zu.last_lit !== 0)
-          for (; sf = Zu.pending_buf[Zu.d_buf + 2 * pf] << 8 | Zu.pending_buf[Zu.d_buf + 2 * pf + 1], nf = Zu.pending_buf[Zu.l_buf + pf], pf++, sf === 0 ? ud(Zu, nf, Ad) : (ud(Zu, (df = ot[nf]) + G + 1, Ad), (xf = pa[df]) !== 0 && ad(Zu, nf -= da[df], xf), ud(Zu, df = Nl(--sf), cf), (xf = fs[df]) !== 0 && ad(Zu, sf -= bc[df], xf)), pf < Zu.last_lit; )
+          for (; sf = Zu.pending_buf[Zu.d_buf + 2 * pf] << 8 | Zu.pending_buf[Zu.d_buf + 2 * pf + 1], nf = Zu.pending_buf[Zu.l_buf + pf], pf++, sf === 0 ? ud(Zu, nf, Ad) : (ud(Zu, (df = ot[nf]) + G + 1, Ad), (xf = pa[df]) !== 0 && ad(Zu, nf -= da[df], xf), ud(Zu, df = rl(--sf), cf), (xf = fs[df]) !== 0 && ad(Zu, sf -= bc[df], xf)), pf < Zu.last_lit; )
             ;
         ud(Zu, bt, Ad);
       }
@@ -10781,7 +10806,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
               for (Rf = Af.bl_count[kf]; Rf !== 0; )
                 Uf < (jf = Af.heap[--Sf]) || (Wf[2 * jf + 1] !== kf && (Af.opt_len += (kf - Wf[2 * jf + 1]) * Wf[2 * jf], Wf[2 * jf + 1] = kf), Rf--);
           }
-        }(Zu, Ad), ff(df, If, Zu.bl_count);
+        }(Zu, Ad), hf(df, If, Zu.bl_count);
       }
       function hc(Zu, Ad, cf) {
         var sf, nf, df = -1, xf = Ad[1], pf = 0, Ef = 7, If = 4;
@@ -10804,7 +10829,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       var hd = !1;
       function rd(Zu, Ad, cf, sf) {
         ad(Zu, (T << 1) + (sf ? 1 : 0), 3), function(nf, df, xf, pf) {
-          hf(nf), Vu(nf, xf), Vu(nf, ~xf), d.arraySet(nf.pending_buf, nf.window, df, xf, nf.pending), nf.pending += xf;
+          ff(nf), Vu(nf, xf), Vu(nf, ~xf), d.arraySet(nf.pending_buf, nf.window, df, xf, nf.pending), nf.pending += xf;
         }(Zu, Ad, cf);
       }
       c._tr_init = function(Zu) {
@@ -10829,10 +10854,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
             rc[2 * Ad + 1] = 7, Ad++, xf[7]++;
           for (; Ad <= 287; )
             rc[2 * Ad + 1] = 8, Ad++, xf[8]++;
-          for (ff(rc, W + 1, xf), Ad = 0; Ad < B; Ad++)
-            Xa[2 * Ad + 1] = 5, Xa[2 * Ad] = uf(Ad, 5);
+          for (hf(rc, W + 1, xf), Ad = 0; Ad < B; Ad++)
+            Xa[2 * Ad + 1] = 5, Xa[2 * Ad] = lf(Ad, 5);
           Va = new mu(rc, pa, G + 1, W, tt), Fc = new mu(Xa, fs, 0, B, tt), mc = new mu(new Array(0), ya, 0, j, ue);
-        }(), hd = !0), Zu.l_desc = new rl(Zu.dyn_ltree, Va), Zu.d_desc = new rl(Zu.dyn_dtree, Fc), Zu.bl_desc = new rl(Zu.bl_tree, mc), Zu.bi_buf = 0, Zu.bi_valid = 0, mf(Zu);
+        }(), hd = !0), Zu.l_desc = new Nl(Zu.dyn_ltree, Va), Zu.d_desc = new Nl(Zu.dyn_dtree, Fc), Zu.bl_desc = new Nl(Zu.bl_tree, mc), Zu.bi_buf = 0, Zu.bi_valid = 0, mf(Zu);
       }, c._tr_stored_block = rd, c._tr_flush_block = function(Zu, Ad, cf, sf) {
         var nf, df, xf = 0;
         0 < Zu.level ? (Zu.strm.data_type === 2 && (Zu.strm.data_type = function(pf) {
@@ -10856,9 +10881,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           for (ad(pf, Ef - 257, 5), ad(pf, If - 1, 5), ad(pf, Af - 4, 4), Yf = 0; Yf < Af; Yf++)
             ad(pf, pf.bl_tree[2 * uc[Yf] + 1], 3);
           af(pf, pf.dyn_ltree, Ef - 1), af(pf, pf.dyn_dtree, If - 1);
-        }(Zu, Zu.l_desc.max_code + 1, Zu.d_desc.max_code + 1, xf + 1), Tf(Zu, Zu.dyn_ltree, Zu.dyn_dtree)), mf(Zu), sf && hf(Zu);
+        }(Zu, Zu.l_desc.max_code + 1, Zu.d_desc.max_code + 1, xf + 1), Tf(Zu, Zu.dyn_ltree, Zu.dyn_dtree)), mf(Zu), sf && ff(Zu);
       }, c._tr_tally = function(Zu, Ad, cf) {
-        return Zu.pending_buf[Zu.d_buf + 2 * Zu.last_lit] = Ad >>> 8 & 255, Zu.pending_buf[Zu.d_buf + 2 * Zu.last_lit + 1] = 255 & Ad, Zu.pending_buf[Zu.l_buf + Zu.last_lit] = 255 & cf, Zu.last_lit++, Ad === 0 ? Zu.dyn_ltree[2 * cf]++ : (Zu.matches++, Ad--, Zu.dyn_ltree[2 * (ot[cf] + G + 1)]++, Zu.dyn_dtree[2 * Nl(Ad)]++), Zu.last_lit === Zu.lit_bufsize - 1;
+        return Zu.pending_buf[Zu.d_buf + 2 * Zu.last_lit] = Ad >>> 8 & 255, Zu.pending_buf[Zu.d_buf + 2 * Zu.last_lit + 1] = 255 & Ad, Zu.pending_buf[Zu.l_buf + Zu.last_lit] = 255 & cf, Zu.last_lit++, Ad === 0 ? Zu.dyn_ltree[2 * cf]++ : (Zu.matches++, Ad--, Zu.dyn_ltree[2 * (ot[cf] + G + 1)]++, Zu.dyn_dtree[2 * rl(Ad)]++), Zu.last_lit === Zu.lit_bufsize - 1;
       }, c._tr_align = function(Zu) {
         ad(Zu, 2, 3), ud(Zu, bt, rc), function(Ad) {
           Ad.bi_valid === 16 ? (Vu(Ad, Ad.bi_buf), Ad.bi_buf = 0, Ad.bi_valid = 0) : 8 <= Ad.bi_valid && (Ad.pending_buf[Ad.pending++] = 255 & Ad.bi_buf, Ad.bi_buf >>= 8, Ad.bi_valid -= 8);
@@ -14898,13 +14923,13 @@ function useHooks$a({
       da(hd, { _updateStyle: ((rd == null ? void 0 : rd._updateStyle) ?? -1) + 1 });
     },
     [da]
-  ), { select: Fc, selectFeature: mc, selectFeatures: bc, selectedLayer: mu, selectedFeature: rl } = useSelection({
+  ), { select: Fc, selectFeature: mc, selectFeatures: bc, selectedLayer: mu, selectedFeature: Nl } = useSelection({
     initialSelectedLayer: s,
     getLazyLayer: ya,
     onLayerSelect: d,
     updateStyle: Va,
     engineRef: h
-  }), Nl = useCallback(
+  }), rl = useCallback(
     (...hd) => {
       hd.find((cf) => cf === (s == null ? void 0 : s.layerId)) && Fc(), bt((cf) => {
         const sf = [], nf = filterLayers(cf, (df) => hd.includes(df.id) ? (sf.push(df), !0) : !1);
@@ -14927,7 +14952,7 @@ function useHooks$a({
   ), ud = useCallback(
     (hd) => typeof hd == "object" && Object.getPrototypeOf(hd) === pa,
     [pa]
-  ), uf = useCallback(() => [...we() ?? [], ...yi.current].map((hd) => ya(hd.id)).filter((hd) => !!hd), [ya, we]), ff = useCallback(
+  ), lf = useCallback(() => [...we() ?? [], ...yi.current].map((hd) => ya(hd.id)).filter((hd) => !!hd), [ya, we]), hf = useCallback(
     (hd) => walkLayers([...we() ?? [], ...yi.current], (rd, Zu, Ad) => {
       const cf = ya(rd.id);
       if (cf)
@@ -14939,18 +14964,18 @@ function useHooks$a({
     }),
     [ya, we]
   ), mf = useCallback(
-    (hd) => ff((...rd) => hd(...rd) ? rd[0] : void 0),
-    [ff]
-  ), hf = useCallback(
+    (hd) => hf((...rd) => hd(...rd) ? rd[0] : void 0),
+    [hf]
+  ), ff = useCallback(
     (hd) => {
       const rd = [];
-      return ff((...Zu) => {
+      return hf((...Zu) => {
         hd(...Zu) && rd.push(Zu[0]);
       }), rd;
     },
-    [ff]
+    [hf]
   ), of = useCallback(
-    (...hd) => hf(
+    (...hd) => ff(
       (rd) => {
         var Zu;
         return !!((Zu = rd.tags) != null && Zu.some(
@@ -14961,9 +14986,9 @@ function useHooks$a({
         ));
       }
     ),
-    [hf]
+    [ff]
   ), yf = useCallback(
-    (...hd) => hf(
+    (...hd) => ff(
       (rd) => {
         var Zu;
         return !!((Zu = rd.tags) != null && Zu.some(
@@ -14974,7 +14999,7 @@ function useHooks$a({
         ));
       }
     ),
-    [hf]
+    [ff]
   ), Tf = useCallback(
     (...hd) => {
       for (const rd of hd)
@@ -14996,15 +15021,15 @@ function useHooks$a({
       addAll: Xa,
       replace: zt,
       override: da,
-      deleteLayer: Nl,
+      deleteLayer: rl,
       findByIds: uc,
       isLayer: Vu,
       isComputedLayer: ud,
       isTempLayer: ad,
-      layers: uf,
-      walk: ff,
+      layers: lf,
+      walk: hf,
       find: mf,
-      findAll: hf,
+      findAll: ff,
       findByTags: of,
       findByTagLabels: yf,
       hide: Tf,
@@ -15013,7 +15038,7 @@ function useHooks$a({
       selectFeature: mc,
       selectFeatures: bc,
       selectedLayer: mu,
-      selectedFeature: rl,
+      selectedFeature: Nl,
       overriddenLayers: hc
     }),
     [
@@ -15022,15 +15047,15 @@ function useHooks$a({
       Xa,
       zt,
       da,
-      Nl,
+      rl,
       uc,
       Vu,
       ud,
       ad,
-      uf,
-      ff,
-      mf,
+      lf,
       hf,
+      mf,
+      ff,
       of,
       yf,
       Tf,
@@ -15039,7 +15064,7 @@ function useHooks$a({
       mc,
       bc,
       mu,
-      rl,
+      Nl,
       hc
     ]
   ), useEffect(() => {
@@ -18114,16 +18139,16 @@ var NULL_EVENT = "", STATE_IDENTIFIER = "#", WILDCARD = "*", EMPTY_OBJECT = {}, 
       }));
       if (!W && (!mu || d.name === NULL_EVENT))
         return Fc;
-      var rl = Fc;
+      var Nl = Fc;
       if (!j)
-        for (mu && (rl = this.resolveRaisedTransition(rl, {
+        for (mu && (Nl = this.resolveRaisedTransition(Nl, {
           type: nullEvent
         }, d, c)); zt.length; ) {
-          var Nl = zt.shift();
-          rl = this.resolveRaisedTransition(rl, Nl._event, d, c);
+          var rl = zt.shift();
+          Nl = this.resolveRaisedTransition(Nl, rl._event, d, c);
         }
-      var Vu = rl.changed || (bc ? !!rl.actions.length || mc || typeof bc.value != typeof rl.value || !stateValuesEqual(rl.value, bc.value) : void 0);
-      return rl.changed = Vu, rl.history = bc, rl;
+      var Vu = Nl.changed || (bc ? !!Nl.actions.length || mc || typeof bc.value != typeof Nl.value || !stateValuesEqual(Nl.value, bc.value) : void 0);
+      return Nl.changed = Vu, Nl.history = bc, Nl;
     }, t.prototype.getStateNode = function(n) {
       if (isStateId(n))
         return this.machine.getStateNodeById(n);
@@ -19357,7 +19382,7 @@ const usePluginSketchLayer = ({
     ]
   ), fs = useCallback(
     (Vu) => {
-      var ad, ud, uf, ff, mf, hf, of, yf, Tf, _f;
+      var ad, ud, lf, hf, mf, ff, of, yf, Tf, _f;
       if (!(o || Vu.lng === void 0 || Vu.lat === void 0 || Vu.height === void 0 || Vu.x === void 0 || Vu.y === void 0 || !n.current)) {
         if (L.current = [Vu.lng, Vu.lat, Vu.height], t.matches("drawing")) {
           invariant$1(t.context.type != null), invariant$1(t.context.controlPoints != null);
@@ -19372,14 +19397,14 @@ const usePluginSketchLayer = ({
         } else if (t.matches("extruding")) {
           invariant$1((G == null ? void 0 : G.controlPoints) != null);
           let hc;
-          if (t.context.type !== "extrudedRectangle" ? hc = (uf = n.current) == null ? void 0 : uf.getExtrudedHeight(
+          if (t.context.type !== "extrudedRectangle" ? hc = (lf = n.current) == null ? void 0 : lf.getExtrudedHeight(
             G == null ? void 0 : G.controlPoints[((ud = G == null ? void 0 : G.controlPoints) == null ? void 0 : ud.length) - 1],
             [Vu.x, Vu.y]
-          ) : t.context.originalControlPoint && (hc = (ff = n.current) == null ? void 0 : ff.getExtrudedHeight(
+          ) : t.context.originalControlPoint && (hc = (hf = n.current) == null ? void 0 : hf.getExtrudedHeight(
             t.context.originalControlPoint,
             [Vu.x, Vu.y]
           )), hc != null && (j(hc), t.context.controlPoints)) {
-            const af = (hf = n.current) == null ? void 0 : hf.getExtrudedPoint(
+            const af = (ff = n.current) == null ? void 0 : ff.getExtrudedPoint(
               G == null ? void 0 : G.controlPoints[((mf = G == null ? void 0 : G.controlPoints) == null ? void 0 : mf.length) - 1],
               hc
             );
@@ -19450,15 +19475,15 @@ const usePluginSketchLayer = ({
     ]
   ), ya = useCallback(
     (Vu) => {
-      var ad, ud, uf, ff, mf;
+      var ad, ud, lf, hf, mf;
       if (!(o || Vu.lng === void 0 || Vu.lat === void 0 || Vu.height === void 0 || Vu.x === void 0 || Vu.y === void 0 || !n.current) && (movingStatus.some(t.matches) && (p({
         type: "RELEASE",
         controlPoints: t.context.controlPoints ?? [],
         catchedControlPointIndex: -1,
         catchedExtrudedPoint: !1
       }), y(
-        (hf) => hf ? {
-          type: hf.type,
+        (ff) => ff ? {
+          type: ff.type,
           controlPoints: t.context.controlPoints ?? []
         } : null
       )), !(((ad = t.context.controlPoints) == null ? void 0 : ad.length) === 1 && t.context.lastPointerPosition != null && t.context.type !== "marker" && ((ud = n.current) != null && ud.equalsEpsilon2d(
@@ -19468,13 +19493,13 @@ const usePluginSketchLayer = ({
         5
       ))))) {
         if (t.matches("drawing")) {
-          const hf = (uf = n.current) == null ? void 0 : uf.toXYZ(Vu.lng, Vu.lat, Vu.height);
-          if (hf == null)
+          const ff = (lf = n.current) == null ? void 0 : lf.toXYZ(Vu.lng, Vu.lat, Vu.height);
+          if (ff == null)
             return;
           if (t.context.type === "marker") {
             T.current = {
               type: t.context.type,
-              controlPoints: [hf]
+              controlPoints: [ff]
             };
             const of = we();
             if (T.current = null, of == null)
@@ -19483,8 +19508,8 @@ const usePluginSketchLayer = ({
             return;
           }
           if (hasDuplicate(
-            (ff = n.current) == null ? void 0 : ff.equalsEpsilon3d,
-            hf,
+            (hf = n.current) == null ? void 0 : hf.equalsEpsilon3d,
+            ff,
             t.context.controlPoints
           ))
             return;
@@ -19500,14 +19525,14 @@ const usePluginSketchLayer = ({
             p({
               type: "NEXT",
               pointerPosition: [Vu.x, Vu.y],
-              controlPoint: hf
+              controlPoint: ff
             });
           }
         } else if (t.matches("extruding")) {
-          const hf = we();
-          if (hf == null)
+          const ff = we();
+          if (ff == null)
             return;
-          ue(hf), p({ type: "CREATE" }), y(null);
+          ue(ff), p({ type: "CREATE" }), y(null);
         }
       }
     },
@@ -19606,14 +19631,14 @@ const usePluginSketchLayer = ({
       (ad = da.current) == null || ad.call(da, Vu);
     },
     [da]
-  ), rl = useCallback(() => {
+  ), Nl = useCallback(() => {
     var Vu;
     (Vu = Va.current) == null || Vu.call(Va);
-  }, [Va]), Nl = useRef(!1);
+  }, [Va]), rl = useRef(!1);
   return useEffect(() => {
-    var Vu, ad, ud, uf, ff;
-    Nl.current || !n.current || (Nl.current = !0, (Vu = n.current) == null || Vu.onMouseDown(Fc), (ad = n.current) == null || ad.onMouseMove(mc), (ud = n.current) == null || ud.onMouseUp(bc), (uf = n.current) == null || uf.onDoubleClick(mu), (ff = n.current) == null || ff.onRightClick(rl));
-  }, [n, Fc, mc, bc, mu, rl]), {};
+    var Vu, ad, ud, lf, hf;
+    rl.current || !n.current || (rl.current = !0, (Vu = n.current) == null || Vu.onMouseDown(Fc), (ad = n.current) == null || ad.onMouseMove(mc), (ud = n.current) == null || ud.onMouseUp(bc), (lf = n.current) == null || lf.onDoubleClick(mu), (hf = n.current) == null || hf.onRightClick(Nl));
+  }, [n, Fc, mc, bc, mu, Nl]), {};
 };
 function hasDuplicate(t, n, o) {
   return (o == null ? void 0 : o.some((s) => t(n, s, 0, 1e-7))) === !0;
@@ -19777,7 +19802,7 @@ function useHooks$9({
       ...rf,
       appearance: merge(cloneDeep(Cf.appearance), rf.appearance)
     }));
-  }, []), [zt, ot] = useState(null), [da, Va] = useState(0), [Fc, mc] = useState(), [bc, mu] = useState(), [rl, Nl] = useState(), [Vu, ad] = useState(), ud = useRef(null), uf = useRef(), ff = useMemo(() => we.matches("editing"), [we]), mf = useCallback(() => {
+  }, []), [zt, ot] = useState(null), [da, Va] = useState(0), [Fc, mc] = useState(), [bc, mu] = useState(), [Nl, rl] = useState(), [Vu, ad] = useState(), ud = useRef(null), lf = useRef(), hf = useMemo(() => we.matches("editing"), [we]), mf = useCallback(() => {
     var Vf;
     const rf = bt === "marker" ? ud.current : zt;
     if (rf == null)
@@ -19789,7 +19814,7 @@ function useHooks$9({
       positions: rf.controlPoints,
       extrudedHeight: da
     });
-  }, [da, zt, ud, bt, n]), hf = useCallback(() => {
+  }, [da, zt, ud, bt, n]), ff = useCallback(() => {
     var Cf;
     if (zt == null || !(c != null && c.id))
       return null;
@@ -19824,7 +19849,7 @@ function useHooks$9({
         Cf,
         da
       );
-      Nl(Vf);
+      rl(Vf);
     },
     [n, da]
   ), {
@@ -19853,7 +19878,7 @@ function useHooks$9({
     onLayerSelect: B
   }), cf = useCallback(
     (rf) => {
-      var Vf, Zf, Kf, ip, dp, hp, mp, gp, $c, tf, lf, bf, Of, Ff, Mf;
+      var Vf, Zf, Kf, ip, dp, hp, mp, gp, $c, tf, uf, bf, Of, Ff, Mf;
       if (Q == null || Q(rf), !we.matches("idle") || !rf)
         return;
       const Cf = (Zf = (Vf = rf == null ? void 0 : rf.feature) == null ? void 0 : Vf.properties) == null ? void 0 : Zf.type;
@@ -19875,7 +19900,7 @@ function useHooks$9({
         controlPoints: (gp = (mp = rf == null ? void 0 : rf.feature) == null ? void 0 : mp.properties) == null ? void 0 : gp.positions
       }), (tf = ($c = rf == null ? void 0 : rf.feature) == null ? void 0 : $c.properties) != null && tf.extrudedHeight && (Va(rf.feature.properties.extrudedHeight), mc(
         (Mf = n.current) == null ? void 0 : Mf.getExtrudedPoint(
-          (Ff = (lf = rf == null ? void 0 : rf.feature) == null ? void 0 : lf.properties) == null ? void 0 : Ff.positions[((Of = (bf = rf == null ? void 0 : rf.feature) == null ? void 0 : bf.properties) == null ? void 0 : Of.positions.length) - 1],
+          (Ff = (uf = rf == null ? void 0 : rf.feature) == null ? void 0 : uf.properties) == null ? void 0 : Ff.positions[((Of = (bf = rf == null ? void 0 : rf.feature) == null ? void 0 : bf.properties) == null ? void 0 : Of.positions.length) - 1],
           rf.feature.properties.extrudedHeight
         )
       ));
@@ -19888,7 +19913,7 @@ function useHooks$9({
     [Q, ue, of]
   ), nf = useCallback(() => {
     if (j) {
-      const rf = hf();
+      const rf = ff();
       rf && Zu({ ...rf, id: rf.properties.id });
     }
     ue({ type: "EXIT_EDIT" }), of(void 0), Q == null || Q(void 0);
@@ -19897,7 +19922,7 @@ function useHooks$9({
     ue,
     of,
     Zu,
-    hf,
+    ff,
     Q
   ]), df = useCallback(
     (rf, Cf) => {
@@ -19916,7 +19941,7 @@ function useHooks$9({
     send: ue,
     setGeometryOptions: ot,
     markerGeometryRef: ud,
-    pointerLocationRef: uf,
+    pointerLocationRef: lf,
     geometryOptions: zt,
     updateGeometryOptions: of,
     extrudedHeight: da,
@@ -19927,7 +19952,7 @@ function useHooks$9({
     handleFeatureCreate: rd,
     applyEdit: nf,
     cancelEdit: sf,
-    isEditing: ff,
+    isEditing: hf,
     sketchOptions: uc
   }), useWindowEvent("keydown", (rf) => {
     var Cf, Vf, Zf;
@@ -19939,7 +19964,7 @@ function useHooks$9({
           return;
         if (rf.key === "Escape") {
           ue({ type: "CANCEL" });
-          const Kf = uf.current != null ? (Cf = n.current) == null ? void 0 : Cf.toXYZ(...uf.current) : void 0;
+          const Kf = lf.current != null ? (Cf = n.current) == null ? void 0 : Cf.toXYZ(...lf.current) : void 0;
           of(Kf);
         } else if (rf.key === "Delete" && we.matches("idle") && (c != null && c.id)) {
           const Kf = (Vf = o.current) == null ? void 0 : Vf.selectedLayer();
@@ -19963,8 +19988,8 @@ function useHooks$9({
     var rf;
     (j || bt) && If.current !== "sketch" && ((rf = pf.current) == null || rf.call(pf, "sketch"));
   }, [bt, j]);
-  const Af = useRef(ff);
-  Af.current = ff;
+  const Af = useRef(hf);
+  Af.current = hf;
   const Yf = useRef(sf);
   Yf.current = sf, useEffect(() => {
     var rf, Cf;
@@ -20102,16 +20127,16 @@ function useHooks$9({
     rf.code === "Space" && ap.current && (d == null || d("sketch"), ap.current = !1);
   }), [d]), useEffect(() => {
     var rf;
-    ff || (rf = pf.current) == null || rf.call(pf, "default");
-  }, [ff]), {
+    hf || (rf = pf.current) == null || rf.call(pf, "default");
+  }, [hf]), {
     state: we,
-    isEditing: ff,
+    isEditing: hf,
     catchedControlPointIndex: Gf,
     catchedExtrudedPoint: Wf,
     extrudedHeight: da,
     extrudedPoint: Fc,
     centroidBasePoint: bc,
-    centroidExtrudedPoint: rl,
+    centroidExtrudedPoint: Nl,
     geometryOptions: zt,
     color: uc.color,
     disableShadow: uc.disableShadow,
@@ -20259,16 +20284,16 @@ function Gt$1() {
     var we = t.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
     function ue($c) {
       {
-        for (var tf = arguments.length, lf = new Array(tf > 1 ? tf - 1 : 0), bf = 1; bf < tf; bf++)
-          lf[bf - 1] = arguments[bf];
-        bt("error", $c, lf);
+        for (var tf = arguments.length, uf = new Array(tf > 1 ? tf - 1 : 0), bf = 1; bf < tf; bf++)
+          uf[bf - 1] = arguments[bf];
+        bt("error", $c, uf);
       }
     }
-    function bt($c, tf, lf) {
+    function bt($c, tf, uf) {
       {
         var bf = we.ReactDebugCurrentFrame, Of = bf.getStackAddendum();
-        Of !== "" && (tf += "%s", lf = lf.concat([Of]));
-        var Ff = lf.map(function(Mf) {
+        Of !== "" && (tf += "%s", uf = uf.concat([Of]));
+        var Ff = uf.map(function(Mf) {
           return String(Mf);
         });
         Ff.unshift("Warning: " + tf), Function.prototype.apply.call(console[$c], console, Ff);
@@ -20283,12 +20308,12 @@ function Gt$1() {
       // with.
       $c.$$typeof === ya || $c.getModuleId !== void 0));
     }
-    function rc($c, tf, lf) {
+    function rc($c, tf, uf) {
       var bf = $c.displayName;
       if (bf)
         return bf;
       var Of = tf.displayName || tf.name || "";
-      return Of !== "" ? lf + "(" + Of + ")" : lf;
+      return Of !== "" ? uf + "(" + Of + ")" : uf;
     }
     function Xa($c) {
       return $c.displayName || "Context";
@@ -20320,8 +20345,8 @@ function Gt$1() {
             var tf = $c;
             return Xa(tf) + ".Consumer";
           case h:
-            var lf = $c;
-            return Xa(lf._context) + ".Provider";
+            var uf = $c;
+            return Xa(uf._context) + ".Provider";
           case y:
             return rc($c, $c.render, "ForwardRef");
           case G:
@@ -20338,14 +20363,14 @@ function Gt$1() {
         }
       return null;
     }
-    var ot = Object.assign, da = 0, Va, Fc, mc, bc, mu, rl, Nl;
+    var ot = Object.assign, da = 0, Va, Fc, mc, bc, mu, Nl, rl;
     function Vu() {
     }
     Vu.__reactDisabledLog = !0;
     function ad() {
       {
         if (da === 0) {
-          Va = console.log, Fc = console.info, mc = console.warn, bc = console.error, mu = console.group, rl = console.groupCollapsed, Nl = console.groupEnd;
+          Va = console.log, Fc = console.info, mc = console.warn, bc = console.error, mu = console.group, Nl = console.groupCollapsed, rl = console.groupEnd;
           var $c = {
             configurable: !0,
             enumerable: !0,
@@ -20390,49 +20415,49 @@ function Gt$1() {
               value: mu
             }),
             groupCollapsed: ot({}, $c, {
-              value: rl
+              value: Nl
             }),
             groupEnd: ot({}, $c, {
-              value: Nl
+              value: rl
             })
           });
         }
         da < 0 && ue("disabledDepth fell below zero. This is a bug in React. Please file an issue.");
       }
     }
-    var uf = we.ReactCurrentDispatcher, ff;
-    function mf($c, tf, lf) {
+    var lf = we.ReactCurrentDispatcher, hf;
+    function mf($c, tf, uf) {
       {
-        if (ff === void 0)
+        if (hf === void 0)
           try {
             throw Error();
           } catch (Of) {
             var bf = Of.stack.trim().match(/\n( *(at )?)/);
-            ff = bf && bf[1] || "";
+            hf = bf && bf[1] || "";
           }
         return `
-` + ff + $c;
+` + hf + $c;
       }
     }
-    var hf = !1, of;
+    var ff = !1, of;
     {
       var yf = typeof WeakMap == "function" ? WeakMap : Map;
       of = new yf();
     }
     function Tf($c, tf) {
-      if (!$c || hf)
+      if (!$c || ff)
         return "";
       {
-        var lf = of.get($c);
-        if (lf !== void 0)
-          return lf;
+        var uf = of.get($c);
+        if (uf !== void 0)
+          return uf;
       }
       var bf;
-      hf = !0;
+      ff = !0;
       var Of = Error.prepareStackTrace;
       Error.prepareStackTrace = void 0;
       var Ff;
-      Ff = uf.current, uf.current = null, ad();
+      Ff = lf.current, lf.current = null, ad();
       try {
         if (tf) {
           var Mf = function() {
@@ -20485,19 +20510,19 @@ function Gt$1() {
             }
         }
       } finally {
-        hf = !1, uf.current = Ff, ud(), Error.prepareStackTrace = Of;
+        ff = !1, lf.current = Ff, ud(), Error.prepareStackTrace = Of;
       }
       var Cp = $c ? $c.displayName || $c.name : "", lp = Cp ? mf(Cp) : "";
       return typeof $c == "function" && of.set($c, lp), lp;
     }
-    function _f($c, tf, lf) {
+    function _f($c, tf, uf) {
       return Tf($c, !1);
     }
     function hc($c) {
       var tf = $c.prototype;
       return !!(tf && tf.isReactComponent);
     }
-    function af($c, tf, lf) {
+    function af($c, tf, uf) {
       if ($c == null)
         return "";
       if (typeof $c == "function")
@@ -20515,11 +20540,11 @@ function Gt$1() {
           case y:
             return _f($c.render);
           case G:
-            return af($c.type, tf, lf);
+            return af($c.type, tf, uf);
           case W: {
             var bf = $c, Of = bf._payload, Ff = bf._init;
             try {
-              return af(Ff(Of), tf, lf);
+              return af(Ff(Of), tf, uf);
             } catch {
             }
           }
@@ -20529,12 +20554,12 @@ function Gt$1() {
     var hd = Object.prototype.hasOwnProperty, rd = {}, Zu = we.ReactDebugCurrentFrame;
     function Ad($c) {
       if ($c) {
-        var tf = $c._owner, lf = af($c.type, $c._source, tf ? tf.type : null);
-        Zu.setExtraStackFrame(lf);
+        var tf = $c._owner, uf = af($c.type, $c._source, tf ? tf.type : null);
+        Zu.setExtraStackFrame(uf);
       } else
         Zu.setExtraStackFrame(null);
     }
-    function cf($c, tf, lf, bf, Of) {
+    function cf($c, tf, uf, bf, Of) {
       {
         var Ff = Function.call.bind(hd);
         for (var Mf in $c)
@@ -20542,14 +20567,14 @@ function Gt$1() {
             var Lf = void 0;
             try {
               if (typeof $c[Mf] != "function") {
-                var Nf = Error((bf || "React class") + ": " + lf + " type `" + Mf + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof $c[Mf] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`.");
+                var Nf = Error((bf || "React class") + ": " + uf + " type `" + Mf + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof $c[Mf] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`.");
                 throw Nf.name = "Invariant Violation", Nf;
               }
-              Lf = $c[Mf](tf, Mf, bf, lf, null, "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED");
+              Lf = $c[Mf](tf, Mf, bf, uf, null, "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED");
             } catch (Df) {
               Lf = Df;
             }
-            Lf && !(Lf instanceof Error) && (Ad(Of), ue("%s: type specification of %s `%s` is invalid; the type checker function must return `null` or an `Error` but returned a %s. You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument).", bf || "React class", lf, Mf, typeof Lf), Ad(null)), Lf instanceof Error && !(Lf.message in rd) && (rd[Lf.message] = !0, Ad(Of), ue("Failed %s type: %s", lf, Lf.message), Ad(null));
+            Lf && !(Lf instanceof Error) && (Ad(Of), ue("%s: type specification of %s `%s` is invalid; the type checker function must return `null` or an `Error` but returned a %s. You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument).", bf || "React class", uf, Mf, typeof Lf), Ad(null)), Lf instanceof Error && !(Lf.message in rd) && (rd[Lf.message] = !0, Ad(Of), ue("Failed %s type: %s", uf, Lf.message), Ad(null));
           }
       }
     }
@@ -20559,8 +20584,8 @@ function Gt$1() {
     }
     function df($c) {
       {
-        var tf = typeof Symbol == "function" && Symbol.toStringTag, lf = tf && $c[Symbol.toStringTag] || $c.constructor.name || "Object";
-        return lf;
+        var tf = typeof Symbol == "function" && Symbol.toStringTag, uf = tf && $c[Symbol.toStringTag] || $c.constructor.name || "Object";
+        return uf;
       }
     }
     function xf($c) {
@@ -20604,34 +20629,34 @@ function Gt$1() {
     }
     function vf($c, tf) {
       {
-        var lf = function() {
+        var uf = function() {
           Yf || (Yf = !0, ue("%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://reactjs.org/link/special-props)", tf));
         };
-        lf.isReactWarning = !0, Object.defineProperty($c, "key", {
-          get: lf,
+        uf.isReactWarning = !0, Object.defineProperty($c, "key", {
+          get: uf,
           configurable: !0
         });
       }
     }
     function Gf($c, tf) {
       {
-        var lf = function() {
+        var uf = function() {
           Sf || (Sf = !0, ue("%s: `ref` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://reactjs.org/link/special-props)", tf));
         };
-        lf.isReactWarning = !0, Object.defineProperty($c, "ref", {
-          get: lf,
+        uf.isReactWarning = !0, Object.defineProperty($c, "ref", {
+          get: uf,
           configurable: !0
         });
       }
     }
-    var Wf = function($c, tf, lf, bf, Of, Ff, Mf) {
+    var Wf = function($c, tf, uf, bf, Of, Ff, Mf) {
       var Lf = {
         // This tag allows us to uniquely identify this as a React Element
         $$typeof: n,
         // Built-in properties that belong on the element
         type: $c,
         key: tf,
-        ref: lf,
+        ref: uf,
         props: Mf,
         // Record the component responsible for creating this element.
         _owner: Ff
@@ -20653,10 +20678,10 @@ function Gt$1() {
         value: Of
       }), Object.freeze && (Object.freeze(Lf.props), Object.freeze(Lf)), Lf;
     };
-    function Uf($c, tf, lf, bf, Of) {
+    function Uf($c, tf, uf, bf, Of) {
       {
         var Ff, Mf = {}, Lf = null, Nf = null;
-        lf !== void 0 && (Ef(lf), Lf = "" + lf), jf(tf) && (Ef(tf.key), Lf = "" + tf.key), Rf(tf) && (Nf = tf.ref, kf(tf, Of));
+        uf !== void 0 && (Ef(uf), Lf = "" + uf), jf(tf) && (Ef(tf.key), Lf = "" + tf.key), Rf(tf) && (Nf = tf.ref, kf(tf, Of));
         for (Ff in tf)
           hd.call(tf, Ff) && !Af.hasOwnProperty(Ff) && (Mf[Ff] = tf[Ff]);
         if ($c && $c.defaultProps) {
@@ -20674,8 +20699,8 @@ function Gt$1() {
     var qf = we.ReactCurrentOwner, tp = we.ReactDebugCurrentFrame;
     function Hf($c) {
       if ($c) {
-        var tf = $c._owner, lf = af($c.type, $c._source, tf ? tf.type : null);
-        tp.setExtraStackFrame(lf);
+        var tf = $c._owner, uf = af($c.type, $c._source, tf ? tf.type : null);
+        tp.setExtraStackFrame(uf);
       } else
         tp.setExtraStackFrame(null);
     }
@@ -20704,10 +20729,10 @@ Check the render method of \`` + $c + "`.";
       {
         var tf = rp();
         if (!tf) {
-          var lf = typeof $c == "string" ? $c : $c.displayName || $c.name;
-          lf && (tf = `
+          var uf = typeof $c == "string" ? $c : $c.displayName || $c.name;
+          uf && (tf = `
 
-Check the top-level render call using <` + lf + ">.");
+Check the top-level render call using <` + uf + ">.");
         }
         return tf;
       }
@@ -20717,12 +20742,12 @@ Check the top-level render call using <` + lf + ">.");
         if (!$c._store || $c._store.validated || $c.key != null)
           return;
         $c._store.validated = !0;
-        var lf = rf(tf);
-        if (wf[lf])
+        var uf = rf(tf);
+        if (wf[uf])
           return;
-        wf[lf] = !0;
+        wf[uf] = !0;
         var bf = "";
-        $c && $c._owner && $c._owner !== qf.current && (bf = " It was passed a child from " + zt($c._owner.type) + "."), Hf($c), ue('Each child in a list should have a unique "key" prop.%s%s See https://reactjs.org/link/warning-keys for more information.', lf, bf), Hf(null);
+        $c && $c._owner && $c._owner !== qf.current && (bf = " It was passed a child from " + zt($c._owner.type) + "."), Hf($c), ue('Each child in a list should have a unique "key" prop.%s%s See https://reactjs.org/link/warning-keys for more information.', uf, bf), Hf(null);
       }
     }
     function Vf($c, tf) {
@@ -20730,8 +20755,8 @@ Check the top-level render call using <` + lf + ">.");
         if (typeof $c != "object")
           return;
         if (nf($c))
-          for (var lf = 0; lf < $c.length; lf++) {
-            var bf = $c[lf];
+          for (var uf = 0; uf < $c.length; uf++) {
+            var bf = $c[uf];
             ep(bf) && Cf(bf, tf);
           }
         else if (ep($c))
@@ -20749,18 +20774,18 @@ Check the top-level render call using <` + lf + ">.");
         var tf = $c.type;
         if (tf == null || typeof tf == "string")
           return;
-        var lf;
+        var uf;
         if (typeof tf == "function")
-          lf = tf.propTypes;
+          uf = tf.propTypes;
         else if (typeof tf == "object" && (tf.$$typeof === y || // Note: Memo only checks outer props here.
         // Inner props are checked in the reconciler.
         tf.$$typeof === G))
-          lf = tf.propTypes;
+          uf = tf.propTypes;
         else
           return;
-        if (lf) {
+        if (uf) {
           var bf = zt(tf);
-          cf(lf, $c.props, "prop", bf, $c);
+          cf(uf, $c.props, "prop", bf, $c);
         } else if (tf.PropTypes !== void 0 && !np) {
           np = !0;
           var Of = zt(tf);
@@ -20771,8 +20796,8 @@ Check the top-level render call using <` + lf + ">.");
     }
     function Kf($c) {
       {
-        for (var tf = Object.keys($c.props), lf = 0; lf < tf.length; lf++) {
-          var bf = tf[lf];
+        for (var tf = Object.keys($c.props), uf = 0; uf < tf.length; uf++) {
+          var bf = tf[uf];
           if (bf !== "children" && bf !== "key") {
             Hf($c), ue("Invalid prop `%s` supplied to `React.Fragment`. React.Fragment can only have `key` and `children` props.", bf), Hf(null);
             break;
@@ -20781,7 +20806,7 @@ Check the top-level render call using <` + lf + ">.");
         $c.ref !== null && (Hf($c), ue("Invalid attribute `ref` supplied to `React.Fragment`."), Hf(null));
       }
     }
-    function ip($c, tf, lf, bf, Of, Ff) {
+    function ip($c, tf, uf, bf, Of, Ff) {
       {
         var Mf = uc($c);
         if (!Mf) {
@@ -20792,7 +20817,7 @@ Check the top-level render call using <` + lf + ">.");
           var Df;
           $c === null ? Df = "null" : nf($c) ? Df = "array" : $c !== void 0 && $c.$$typeof === n ? (Df = "<" + (zt($c.type) || "Unknown") + " />", Lf = " Did you accidentally export a JSX literal instead of a component?") : Df = typeof $c, ue("React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: %s.%s", Df, Lf);
         }
-        var Bf = Uf($c, tf, lf, Of, Ff);
+        var Bf = Uf($c, tf, uf, Of, Ff);
         if (Bf == null)
           return Bf;
         if (Mf) {
@@ -20811,11 +20836,11 @@ Check the top-level render call using <` + lf + ">.");
         return $c === s ? Kf(Bf) : Zf(Bf), Bf;
       }
     }
-    function dp($c, tf, lf) {
-      return ip($c, tf, lf, !0);
+    function dp($c, tf, uf) {
+      return ip($c, tf, uf, !0);
     }
-    function hp($c, tf, lf) {
-      return ip($c, tf, lf, !1);
+    function hp($c, tf, uf) {
+      return ip($c, tf, uf, !1);
     }
     var mp = hp, gp = dp;
     pe$1.Fragment = s, pe$1.jsx = mp, pe$1.jsxs = gp;
@@ -20983,22 +21008,22 @@ const Wt$1 = ({
         return;
       const Fc = B.current, mc = Object.keys(da), bc = Object.keys(h || []), mu = mc.concat(
         Object.keys(ue.current).filter((Vu) => !mc.includes(Vu))
-      ).filter((Vu) => ue.current[Vu] !== da[Vu]).map((Vu) => [Vu, ue.current[Vu], da[Vu]]), rl = [];
+      ).filter((Vu) => ue.current[Vu] !== da[Vu]).map((Vu) => [Vu, ue.current[Vu], da[Vu]]), Nl = [];
       for (const [Vu, ad, ud] of mu)
         if (d != null && d.includes(Vu))
-          rl.push(Vu);
+          Nl.push(Vu);
         else if (ve$1(bc, Vu)) {
-          const uf = h == null ? void 0 : h[Vu], ff = Fc[uf];
-          ff instanceof Event$2 && (typeof ad > "u" ? (ff.addEventListener(ud), tt.current[uf] = ud) : typeof ud > "u" ? (ff.removeEventListener(ad), delete tt.current[uf]) : (ff.removeEventListener(ad), ff.addEventListener(ud)));
+          const lf = h == null ? void 0 : h[Vu], hf = Fc[lf];
+          hf instanceof Event$2 && (typeof ad > "u" ? (hf.addEventListener(ud), tt.current[lf] = ud) : typeof ud > "u" ? (hf.removeEventListener(ad), delete tt.current[lf]) : (hf.removeEventListener(ad), hf.addEventListener(ud)));
         } else
           Vu !== "children" && !Ie$1.includes(Vu) && !(p != null && p.includes(Vu)) && (Fc[Vu] = ud);
-      const Nl = L ? (Va = Q.current) == null ? void 0 : Va[ce$1] : fs;
-      if (T && Nl && B.current && Nl.setEvents(L ? null : B.current, da), c && Qi.current) {
+      const rl = L ? (Va = Q.current) == null ? void 0 : Va[ce$1] : fs;
+      if (T && rl && B.current && rl.setEvents(L ? null : B.current, da), c && Qi.current) {
         const Vu = c(B.current, da, ue.current, j);
         J$1(Vu) && await Vu;
       }
-      ue.current = da, we.current = da, Qi.current && rl.length > 0 && (process.env.NODE_ENV !== "production" && console.warn(
-        `Warning: <${t}> is recreated because following read-only props have been updated: ${rl.join(
+      ue.current = da, we.current = da, Qi.current && Nl.length > 0 && (process.env.NODE_ENV !== "production" && console.warn(
+        `Warning: <${t}> is recreated because following read-only props have been updated: ${Nl.join(
           ", "
         )}`
       ), zt(), await ot(), ya.current = Xa());
@@ -21016,10 +21041,10 @@ const Wt$1 = ({
       if (B.current && h) {
         const bc = B.current;
         for (const mu of Object.keys(we.current)) {
-          const rl = h[mu];
-          if (rl) {
-            const Nl = we.current[mu], Vu = bc[rl];
-            Nl && Vu instanceof Event$2 && Vu.addEventListener(Nl);
+          const Nl = h[mu];
+          if (Nl) {
+            const rl = we.current[mu], Vu = bc[Nl];
+            rl && Vu instanceof Event$2 && Vu.addEventListener(rl);
           }
         }
       }
@@ -25553,7 +25578,7 @@ const getRectangeParamsFromSpace = (t) => {
   }, [d, n]), ot = useCallback(
     async (of) => {
       var yf, Tf, _f, hc;
-      if (p !== "idle" && !hf.current) {
+      if (p !== "idle" && !ff.current) {
         if (p === "coordinate") {
           if (!B || of.lat === void 0 || of.lng === void 0 || of.lat > SPATIALID_LATITUDE_RANGE.max || of.lat < SPATIALID_LATITUDE_RANGE.min)
             return;
@@ -25616,7 +25641,7 @@ const getRectangeParamsFromSpace = (t) => {
           };
           pa.dataOnly || L((rd) => rd ? [...rd, af] : [af]), zt();
           const hd = getSpaceData(af.space);
-          ff.current.forEach((rd) => rd(hd));
+          hf.current.forEach((rd) => rd(hd));
         }
       }
     },
@@ -25634,7 +25659,7 @@ const getRectangeParamsFromSpace = (t) => {
   ), da = useCallback(
     (of) => {
       var yf;
-      if (p !== "idle" && !hf.current) {
+      if (p !== "idle" && !ff.current) {
         if (p === "coordinate") {
           if (of.lat === void 0 || of.lng === void 0 || of.lat > SPATIALID_LATITUDE_RANGE.max || of.lat < SPATIALID_LATITUDE_RANGE.min)
             return;
@@ -25693,26 +25718,26 @@ const getRectangeParamsFromSpace = (t) => {
   bc.current = ot;
   const mu = useCallback((of) => {
     bc.current(of);
-  }, []), rl = useRef(da);
-  rl.current = da;
-  const Nl = useCallback((of) => {
-    rl.current(of);
+  }, []), Nl = useRef(da);
+  Nl.current = da;
+  const rl = useCallback((of) => {
+    Nl.current(of);
   }, []), Vu = useRef(Fc);
   Vu.current = Fc;
   const ad = useCallback(() => {
     Vu.current();
   }, []);
   useEffect(() => {
-    mc.current || !n.current || (mc.current = !0, n.current.onMouseUp(mu), n.current.onMouseMove(Nl), n.current.onRightClick(ad));
-  }, [n, mu, Nl, ad]);
+    mc.current || !n.current || (mc.current = !0, n.current.onMouseUp(mu), n.current.onMouseMove(rl), n.current.onRightClick(ad));
+  }, [n, mu, rl, ad]);
   const ud = useRef(p);
   ud.current = p;
-  const uf = useRef(zt);
-  uf.current = zt, useEffect(() => {
-    hf.current || c !== "spatialId" && ud.current !== "idle" && uf.current();
+  const lf = useRef(zt);
+  lf.current = zt, useEffect(() => {
+    ff.current || c !== "spatialId" && ud.current !== "idle" && lf.current();
   }, [c]);
-  const ff = useRef([]), mf = useCallback((of) => {
-    ff.current.push(of);
+  const hf = useRef([]), mf = useCallback((of) => {
+    hf.current.push(of);
   }, []);
   useImperativeHandle(
     t,
@@ -25723,16 +25748,16 @@ const getRectangeParamsFromSpace = (t) => {
     }),
     [rc, mf, zt]
   );
-  const hf = useRef(!1);
+  const ff = useRef(!1);
   return useEffect(() => {
     const of = (yf) => {
-      yf.code === "Space" && ud.current !== "idle" && (hf.current = !0, d == null || d("move"));
+      yf.code === "Space" && ud.current !== "idle" && (ff.current = !0, d == null || d("move"));
     };
     return window.addEventListener("keydown", of), () => {
       window.removeEventListener("keydown", of);
     };
   }, [d]), useEffect(() => window.addEventListener("keyup", (of) => {
-    of.code === "Space" && hf.current && (hf.current = !1, d == null || d("spatialId"));
+    of.code === "Space" && ff.current && (ff.current = !1, d == null || d("spatialId"));
   }), [d]), useEffect(() => {
     h == null || h();
   }, [h]), {
@@ -25888,7 +25913,7 @@ function MapFn({
   onAPIReady: qi,
   ...pa
 }, fs) {
-  var mf, hf, of, yf;
+  var mf, ff, of, yf;
   const ya = n ? t == null ? void 0 : t[n] : void 0, uc = ya == null ? void 0 : ya.component, {
     engineRef: rc,
     layersRef: Xa,
@@ -25900,8 +25925,8 @@ function MapFn({
     handleLayerSelect: mc,
     handleEngineLayerSelect: bc,
     sketchEditingFeature: mu,
-    setSketchEditingFeature: rl,
-    handleEngineMount: Nl,
+    setSketchEditingFeature: Nl,
+    handleEngineMount: rl,
     handleLayersMount: Vu,
     handleSketchMount: ad,
     handleSpatialIdMount: ud
@@ -25911,27 +25936,27 @@ function MapFn({
     onLayerSelect: G,
     onMount: Qi,
     onAPIReady: qi
-  }), uf = useMemo(
+  }), lf = useMemo(
     () => ({
       layerId: Va.layerId,
       featureId: Va.featureId
     }),
     [Va.layerId, Va.featureId]
-  ), ff = useMemo(() => Va.reason, [Va.reason]);
+  ), hf = useMemo(() => Va.reason, [Va.reason]);
   return uc ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
     uc,
     {
       ref: rc,
       isBuilt: o,
       isEditable: s,
-      selectedLayerId: uf,
-      layerSelectionReason: ff,
+      selectedLayerId: lf,
+      layerSelectionReason: hf,
       layersRef: Xa,
       requestingRenderMode: Fc,
       timelineManagerRef: y,
       onLayerSelect: bc,
       featureFlags: yi,
-      onMount: Nl,
+      onMount: rl,
       ...pa,
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -25976,7 +26001,7 @@ function MapFn({
             onSketchFeatureDelete: ue,
             onSketchPluginFeatureDelete: bt,
             sketchEditingFeature: mu,
-            onSketchEditFeature: rl,
+            onSketchEditFeature: Nl,
             onMount: ad
           }
         ),
@@ -25987,7 +26012,7 @@ function MapFn({
             engineRef: rc,
             geoidRef: da,
             interactionMode: T,
-            terrainEnabled: !!((hf = (mf = pa.property) == null ? void 0 : mf.terrain) != null && hf.enabled),
+            terrainEnabled: !!((ff = (mf = pa.property) == null ? void 0 : mf.terrain) != null && ff.enabled),
             overrideInteractionMode: W,
             onMount: ud
           }
@@ -26648,14 +26673,14 @@ function Globe({
     }),
     [t == null ? void 0 : t.terrain]
   ), c = useMemo(() => {
-    var ot, da, Va, Fc, mc, bc, mu, rl, Nl;
+    var ot, da, Va, Fc, mc, bc, mu, Nl, rl;
     const Xa = {
       terrain: s == null ? void 0 : s.enabled,
       terrainType: s == null ? void 0 : s.type,
       normal: s == null ? void 0 : s.normal,
       ionAccessToken: ((Va = (da = (ot = t == null ? void 0 : t.assets) == null ? void 0 : ot.cesium) == null ? void 0 : da.terrain) == null ? void 0 : Va.ionAccessToken) || n,
       ionAsset: (bc = (mc = (Fc = t == null ? void 0 : t.assets) == null ? void 0 : Fc.cesium) == null ? void 0 : mc.terrain) == null ? void 0 : bc.ionAsset,
-      ionUrl: (Nl = (rl = (mu = t == null ? void 0 : t.assets) == null ? void 0 : mu.cesium) == null ? void 0 : rl.terrain) == null ? void 0 : Nl.ionUrl
+      ionUrl: (rl = (Nl = (mu = t == null ? void 0 : t.assets) == null ? void 0 : mu.cesium) == null ? void 0 : Nl.terrain) == null ? void 0 : rl.ionUrl
     }, zt = Xa.terrain ? terrainProviders[Xa.terrainType || "cesium"] : void 0;
     return (typeof zt == "function" ? zt(Xa) : zt) ?? defaultTerrainProvider;
   }, [
@@ -28896,8 +28921,8 @@ Matrix4.getRotation = function(t, n) {
 };
 Matrix4.multiply = function(t, n, o) {
   Check.typeOf.object("left", t), Check.typeOf.object("right", n), Check.typeOf.object("result", o);
-  const s = t[0], c = t[1], d = t[2], h = t[3], p = t[4], y = t[5], T = t[6], L = t[7], G = t[8], W = t[9], B = t[10], j = t[11], Q = t[12], tt = t[13], we = t[14], ue = t[15], bt = n[0], yi = n[1], Qi = n[2], qi = n[3], pa = n[4], fs = n[5], ya = n[6], uc = n[7], rc = n[8], Xa = n[9], zt = n[10], ot = n[11], da = n[12], Va = n[13], Fc = n[14], mc = n[15], bc = s * bt + p * yi + G * Qi + Q * qi, mu = c * bt + y * yi + W * Qi + tt * qi, rl = d * bt + T * yi + B * Qi + we * qi, Nl = h * bt + L * yi + j * Qi + ue * qi, Vu = s * pa + p * fs + G * ya + Q * uc, ad = c * pa + y * fs + W * ya + tt * uc, ud = d * pa + T * fs + B * ya + we * uc, uf = h * pa + L * fs + j * ya + ue * uc, ff = s * rc + p * Xa + G * zt + Q * ot, mf = c * rc + y * Xa + W * zt + tt * ot, hf = d * rc + T * Xa + B * zt + we * ot, of = h * rc + L * Xa + j * zt + ue * ot, yf = s * da + p * Va + G * Fc + Q * mc, Tf = c * da + y * Va + W * Fc + tt * mc, _f = d * da + T * Va + B * Fc + we * mc, hc = h * da + L * Va + j * Fc + ue * mc;
-  return o[0] = bc, o[1] = mu, o[2] = rl, o[3] = Nl, o[4] = Vu, o[5] = ad, o[6] = ud, o[7] = uf, o[8] = ff, o[9] = mf, o[10] = hf, o[11] = of, o[12] = yf, o[13] = Tf, o[14] = _f, o[15] = hc, o;
+  const s = t[0], c = t[1], d = t[2], h = t[3], p = t[4], y = t[5], T = t[6], L = t[7], G = t[8], W = t[9], B = t[10], j = t[11], Q = t[12], tt = t[13], we = t[14], ue = t[15], bt = n[0], yi = n[1], Qi = n[2], qi = n[3], pa = n[4], fs = n[5], ya = n[6], uc = n[7], rc = n[8], Xa = n[9], zt = n[10], ot = n[11], da = n[12], Va = n[13], Fc = n[14], mc = n[15], bc = s * bt + p * yi + G * Qi + Q * qi, mu = c * bt + y * yi + W * Qi + tt * qi, Nl = d * bt + T * yi + B * Qi + we * qi, rl = h * bt + L * yi + j * Qi + ue * qi, Vu = s * pa + p * fs + G * ya + Q * uc, ad = c * pa + y * fs + W * ya + tt * uc, ud = d * pa + T * fs + B * ya + we * uc, lf = h * pa + L * fs + j * ya + ue * uc, hf = s * rc + p * Xa + G * zt + Q * ot, mf = c * rc + y * Xa + W * zt + tt * ot, ff = d * rc + T * Xa + B * zt + we * ot, of = h * rc + L * Xa + j * zt + ue * ot, yf = s * da + p * Va + G * Fc + Q * mc, Tf = c * da + y * Va + W * Fc + tt * mc, _f = d * da + T * Va + B * Fc + we * mc, hc = h * da + L * Va + j * Fc + ue * mc;
+  return o[0] = bc, o[1] = mu, o[2] = Nl, o[3] = rl, o[4] = Vu, o[5] = ad, o[6] = ud, o[7] = lf, o[8] = hf, o[9] = mf, o[10] = ff, o[11] = of, o[12] = yf, o[13] = Tf, o[14] = _f, o[15] = hc, o;
 };
 Matrix4.add = function(t, n, o) {
   return Check.typeOf.object("left", t), Check.typeOf.object("right", n), Check.typeOf.object("result", o), o[0] = t[0] + n[0], o[1] = t[1] + n[1], o[2] = t[2] + n[2], o[3] = t[3] + n[3], o[4] = t[4] + n[4], o[5] = t[5] + n[5], o[6] = t[6] + n[6], o[7] = t[7] + n[7], o[8] = t[8] + n[8], o[9] = t[9] + n[9], o[10] = t[10] + n[10], o[11] = t[11] + n[11], o[12] = t[12] + n[12], o[13] = t[13] + n[13], o[14] = t[14] + n[14], o[15] = t[15] + n[15], o;
@@ -28907,8 +28932,8 @@ Matrix4.subtract = function(t, n, o) {
 };
 Matrix4.multiplyTransformation = function(t, n, o) {
   Check.typeOf.object("left", t), Check.typeOf.object("right", n), Check.typeOf.object("result", o);
-  const s = t[0], c = t[1], d = t[2], h = t[4], p = t[5], y = t[6], T = t[8], L = t[9], G = t[10], W = t[12], B = t[13], j = t[14], Q = n[0], tt = n[1], we = n[2], ue = n[4], bt = n[5], yi = n[6], Qi = n[8], qi = n[9], pa = n[10], fs = n[12], ya = n[13], uc = n[14], rc = s * Q + h * tt + T * we, Xa = c * Q + p * tt + L * we, zt = d * Q + y * tt + G * we, ot = s * ue + h * bt + T * yi, da = c * ue + p * bt + L * yi, Va = d * ue + y * bt + G * yi, Fc = s * Qi + h * qi + T * pa, mc = c * Qi + p * qi + L * pa, bc = d * Qi + y * qi + G * pa, mu = s * fs + h * ya + T * uc + W, rl = c * fs + p * ya + L * uc + B, Nl = d * fs + y * ya + G * uc + j;
-  return o[0] = rc, o[1] = Xa, o[2] = zt, o[3] = 0, o[4] = ot, o[5] = da, o[6] = Va, o[7] = 0, o[8] = Fc, o[9] = mc, o[10] = bc, o[11] = 0, o[12] = mu, o[13] = rl, o[14] = Nl, o[15] = 1, o;
+  const s = t[0], c = t[1], d = t[2], h = t[4], p = t[5], y = t[6], T = t[8], L = t[9], G = t[10], W = t[12], B = t[13], j = t[14], Q = n[0], tt = n[1], we = n[2], ue = n[4], bt = n[5], yi = n[6], Qi = n[8], qi = n[9], pa = n[10], fs = n[12], ya = n[13], uc = n[14], rc = s * Q + h * tt + T * we, Xa = c * Q + p * tt + L * we, zt = d * Q + y * tt + G * we, ot = s * ue + h * bt + T * yi, da = c * ue + p * bt + L * yi, Va = d * ue + y * bt + G * yi, Fc = s * Qi + h * qi + T * pa, mc = c * Qi + p * qi + L * pa, bc = d * Qi + y * qi + G * pa, mu = s * fs + h * ya + T * uc + W, Nl = c * fs + p * ya + L * uc + B, rl = d * fs + y * ya + G * uc + j;
+  return o[0] = rc, o[1] = Xa, o[2] = zt, o[3] = 0, o[4] = ot, o[5] = da, o[6] = Va, o[7] = 0, o[8] = Fc, o[9] = mc, o[10] = bc, o[11] = 0, o[12] = mu, o[13] = Nl, o[14] = rl, o[15] = 1, o;
 };
 Matrix4.multiplyByMatrix3 = function(t, n, o) {
   Check.typeOf.object("matrix", t), Check.typeOf.object("rotation", n), Check.typeOf.object("result", o);
@@ -28977,9 +29002,9 @@ Matrix4.inverse = function(t, n) {
   Check.typeOf.object("matrix", t), Check.typeOf.object("result", n);
   const o = t[0], s = t[4], c = t[8], d = t[12], h = t[1], p = t[5], y = t[9], T = t[13], L = t[2], G = t[6], W = t[10], B = t[14], j = t[3], Q = t[7], tt = t[11], we = t[15];
   let ue = W * we, bt = B * tt, yi = G * we, Qi = B * Q, qi = G * tt, pa = W * Q, fs = L * we, ya = B * j, uc = L * tt, rc = W * j, Xa = L * Q, zt = G * j;
-  const ot = ue * p + Qi * y + qi * T - (bt * p + yi * y + pa * T), da = bt * h + fs * y + rc * T - (ue * h + ya * y + uc * T), Va = yi * h + ya * p + Xa * T - (Qi * h + fs * p + zt * T), Fc = pa * h + uc * p + zt * y - (qi * h + rc * p + Xa * y), mc = bt * s + yi * c + pa * d - (ue * s + Qi * c + qi * d), bc = ue * o + ya * c + uc * d - (bt * o + fs * c + rc * d), mu = Qi * o + fs * s + zt * d - (yi * o + ya * s + Xa * d), rl = qi * o + rc * s + Xa * c - (pa * o + uc * s + zt * c);
+  const ot = ue * p + Qi * y + qi * T - (bt * p + yi * y + pa * T), da = bt * h + fs * y + rc * T - (ue * h + ya * y + uc * T), Va = yi * h + ya * p + Xa * T - (Qi * h + fs * p + zt * T), Fc = pa * h + uc * p + zt * y - (qi * h + rc * p + Xa * y), mc = bt * s + yi * c + pa * d - (ue * s + Qi * c + qi * d), bc = ue * o + ya * c + uc * d - (bt * o + fs * c + rc * d), mu = Qi * o + fs * s + zt * d - (yi * o + ya * s + Xa * d), Nl = qi * o + rc * s + Xa * c - (pa * o + uc * s + zt * c);
   ue = c * T, bt = d * y, yi = s * T, Qi = d * p, qi = s * y, pa = c * p, fs = o * T, ya = d * h, uc = o * y, rc = c * h, Xa = o * p, zt = s * h;
-  const Nl = ue * Q + Qi * tt + qi * we - (bt * Q + yi * tt + pa * we), Vu = bt * j + fs * tt + rc * we - (ue * j + ya * tt + uc * we), ad = yi * j + ya * Q + Xa * we - (Qi * j + fs * Q + zt * we), ud = pa * j + uc * Q + zt * tt - (qi * j + rc * Q + Xa * tt), uf = yi * W + pa * B + bt * G - (qi * B + ue * G + Qi * W), ff = uc * B + ue * L + ya * W - (fs * W + rc * B + bt * L), mf = fs * G + zt * B + Qi * L - (Xa * B + yi * L + ya * G), hf = Xa * W + qi * L + rc * G - (uc * G + zt * W + pa * L);
+  const rl = ue * Q + Qi * tt + qi * we - (bt * Q + yi * tt + pa * we), Vu = bt * j + fs * tt + rc * we - (ue * j + ya * tt + uc * we), ad = yi * j + ya * Q + Xa * we - (Qi * j + fs * Q + zt * we), ud = pa * j + uc * Q + zt * tt - (qi * j + rc * Q + Xa * tt), lf = yi * W + pa * B + bt * G - (qi * B + ue * G + Qi * W), hf = uc * B + ue * L + ya * W - (fs * W + rc * B + bt * L), mf = fs * G + zt * B + Qi * L - (Xa * B + yi * L + ya * G), ff = Xa * W + qi * L + rc * G - (uc * G + zt * W + pa * L);
   let of = o * ot + s * da + c * Va + d * Fc;
   if (Math.abs(of) < CesiumMath.EPSILON21) {
     if (Matrix3.equalsEpsilon(
@@ -28995,7 +29020,7 @@ Matrix4.inverse = function(t, n) {
       "matrix is not invertible because its determinate is zero."
     );
   }
-  return of = 1 / of, n[0] = ot * of, n[1] = da * of, n[2] = Va * of, n[3] = Fc * of, n[4] = mc * of, n[5] = bc * of, n[6] = mu * of, n[7] = rl * of, n[8] = Nl * of, n[9] = Vu * of, n[10] = ad * of, n[11] = ud * of, n[12] = uf * of, n[13] = ff * of, n[14] = mf * of, n[15] = hf * of, n;
+  return of = 1 / of, n[0] = ot * of, n[1] = da * of, n[2] = Va * of, n[3] = Fc * of, n[4] = mc * of, n[5] = bc * of, n[6] = mu * of, n[7] = Nl * of, n[8] = rl * of, n[9] = Vu * of, n[10] = ad * of, n[11] = ud * of, n[12] = lf * of, n[13] = hf * of, n[14] = mf * of, n[15] = ff * of, n;
 };
 Matrix4.inverseTransformation = function(t, n) {
   Check.typeOf.object("matrix", t), Check.typeOf.object("result", n);
@@ -29678,78 +29703,78 @@ function requirePunycode() {
       function fs(mu) {
         throw new RangeError(bt[mu]);
       }
-      function ya(mu, rl) {
-        for (var Nl = mu.length, Vu = []; Nl--; )
-          Vu[Nl] = rl(mu[Nl]);
+      function ya(mu, Nl) {
+        for (var rl = mu.length, Vu = []; rl--; )
+          Vu[rl] = Nl(mu[rl]);
         return Vu;
       }
-      function uc(mu, rl) {
-        var Nl = mu.split("@"), Vu = "";
-        Nl.length > 1 && (Vu = Nl[0] + "@", mu = Nl[1]), mu = mu.replace(ue, ".");
-        var ad = mu.split("."), ud = ya(ad, rl).join(".");
+      function uc(mu, Nl) {
+        var rl = mu.split("@"), Vu = "";
+        rl.length > 1 && (Vu = rl[0] + "@", mu = rl[1]), mu = mu.replace(ue, ".");
+        var ad = mu.split("."), ud = ya(ad, Nl).join(".");
         return Vu + ud;
       }
       function rc(mu) {
-        for (var rl = [], Nl = 0, Vu = mu.length, ad, ud; Nl < Vu; )
-          ad = mu.charCodeAt(Nl++), ad >= 55296 && ad <= 56319 && Nl < Vu ? (ud = mu.charCodeAt(Nl++), (ud & 64512) == 56320 ? rl.push(((ad & 1023) << 10) + (ud & 1023) + 65536) : (rl.push(ad), Nl--)) : rl.push(ad);
-        return rl;
+        for (var Nl = [], rl = 0, Vu = mu.length, ad, ud; rl < Vu; )
+          ad = mu.charCodeAt(rl++), ad >= 55296 && ad <= 56319 && rl < Vu ? (ud = mu.charCodeAt(rl++), (ud & 64512) == 56320 ? Nl.push(((ad & 1023) << 10) + (ud & 1023) + 65536) : (Nl.push(ad), rl--)) : Nl.push(ad);
+        return Nl;
       }
       function Xa(mu) {
-        return ya(mu, function(rl) {
-          var Nl = "";
-          return rl > 65535 && (rl -= 65536, Nl += qi(rl >>> 10 & 1023 | 55296), rl = 56320 | rl & 1023), Nl += qi(rl), Nl;
+        return ya(mu, function(Nl) {
+          var rl = "";
+          return Nl > 65535 && (Nl -= 65536, rl += qi(Nl >>> 10 & 1023 | 55296), Nl = 56320 | Nl & 1023), rl += qi(Nl), rl;
         }).join("");
       }
       function zt(mu) {
         return mu - 48 < 10 ? mu - 22 : mu - 65 < 26 ? mu - 65 : mu - 97 < 26 ? mu - 97 : y;
       }
-      function ot(mu, rl) {
-        return mu + 22 + 75 * (mu < 26) - ((rl != 0) << 5);
+      function ot(mu, Nl) {
+        return mu + 22 + 75 * (mu < 26) - ((Nl != 0) << 5);
       }
-      function da(mu, rl, Nl) {
+      function da(mu, Nl, rl) {
         var Vu = 0;
-        for (mu = Nl ? Qi(mu / W) : mu >> 1, mu += Qi(mu / rl); mu > yi * L >> 1; Vu += y)
+        for (mu = rl ? Qi(mu / W) : mu >> 1, mu += Qi(mu / Nl); mu > yi * L >> 1; Vu += y)
           mu = Qi(mu / yi);
         return Qi(Vu + (yi + 1) * mu / (mu + G));
       }
       function Va(mu) {
-        var rl = [], Nl = mu.length, Vu, ad = 0, ud = j, uf = B, ff, mf, hf, of, yf, Tf, _f, hc, af;
-        for (ff = mu.lastIndexOf(Q), ff < 0 && (ff = 0), mf = 0; mf < ff; ++mf)
-          mu.charCodeAt(mf) >= 128 && fs("not-basic"), rl.push(mu.charCodeAt(mf));
-        for (hf = ff > 0 ? ff + 1 : 0; hf < Nl; ) {
-          for (of = ad, yf = 1, Tf = y; hf >= Nl && fs("invalid-input"), _f = zt(mu.charCodeAt(hf++)), (_f >= y || _f > Qi((p - ad) / yf)) && fs("overflow"), ad += _f * yf, hc = Tf <= uf ? T : Tf >= uf + L ? L : Tf - uf, !(_f < hc); Tf += y)
+        var Nl = [], rl = mu.length, Vu, ad = 0, ud = j, lf = B, hf, mf, ff, of, yf, Tf, _f, hc, af;
+        for (hf = mu.lastIndexOf(Q), hf < 0 && (hf = 0), mf = 0; mf < hf; ++mf)
+          mu.charCodeAt(mf) >= 128 && fs("not-basic"), Nl.push(mu.charCodeAt(mf));
+        for (ff = hf > 0 ? hf + 1 : 0; ff < rl; ) {
+          for (of = ad, yf = 1, Tf = y; ff >= rl && fs("invalid-input"), _f = zt(mu.charCodeAt(ff++)), (_f >= y || _f > Qi((p - ad) / yf)) && fs("overflow"), ad += _f * yf, hc = Tf <= lf ? T : Tf >= lf + L ? L : Tf - lf, !(_f < hc); Tf += y)
             af = y - hc, yf > Qi(p / af) && fs("overflow"), yf *= af;
-          Vu = rl.length + 1, uf = da(ad - of, Vu, of == 0), Qi(ad / Vu) > p - ud && fs("overflow"), ud += Qi(ad / Vu), ad %= Vu, rl.splice(ad++, 0, ud);
+          Vu = Nl.length + 1, lf = da(ad - of, Vu, of == 0), Qi(ad / Vu) > p - ud && fs("overflow"), ud += Qi(ad / Vu), ad %= Vu, Nl.splice(ad++, 0, ud);
         }
-        return Xa(rl);
+        return Xa(Nl);
       }
       function Fc(mu) {
-        var rl, Nl, Vu, ad, ud, uf, ff, mf, hf, of, yf, Tf = [], _f, hc, af, hd;
-        for (mu = rc(mu), _f = mu.length, rl = j, Nl = 0, ud = B, uf = 0; uf < _f; ++uf)
-          yf = mu[uf], yf < 128 && Tf.push(qi(yf));
+        var Nl, rl, Vu, ad, ud, lf, hf, mf, ff, of, yf, Tf = [], _f, hc, af, hd;
+        for (mu = rc(mu), _f = mu.length, Nl = j, rl = 0, ud = B, lf = 0; lf < _f; ++lf)
+          yf = mu[lf], yf < 128 && Tf.push(qi(yf));
         for (Vu = ad = Tf.length, ad && Tf.push(Q); Vu < _f; ) {
-          for (ff = p, uf = 0; uf < _f; ++uf)
-            yf = mu[uf], yf >= rl && yf < ff && (ff = yf);
-          for (hc = Vu + 1, ff - rl > Qi((p - Nl) / hc) && fs("overflow"), Nl += (ff - rl) * hc, rl = ff, uf = 0; uf < _f; ++uf)
-            if (yf = mu[uf], yf < rl && ++Nl > p && fs("overflow"), yf == rl) {
-              for (mf = Nl, hf = y; of = hf <= ud ? T : hf >= ud + L ? L : hf - ud, !(mf < of); hf += y)
+          for (hf = p, lf = 0; lf < _f; ++lf)
+            yf = mu[lf], yf >= Nl && yf < hf && (hf = yf);
+          for (hc = Vu + 1, hf - Nl > Qi((p - rl) / hc) && fs("overflow"), rl += (hf - Nl) * hc, Nl = hf, lf = 0; lf < _f; ++lf)
+            if (yf = mu[lf], yf < Nl && ++rl > p && fs("overflow"), yf == Nl) {
+              for (mf = rl, ff = y; of = ff <= ud ? T : ff >= ud + L ? L : ff - ud, !(mf < of); ff += y)
                 hd = mf - of, af = y - of, Tf.push(
                   qi(ot(of + hd % af, 0))
                 ), mf = Qi(hd / af);
-              Tf.push(qi(ot(mf, 0))), ud = da(Nl, hc, Vu == ad), Nl = 0, ++Vu;
+              Tf.push(qi(ot(mf, 0))), ud = da(rl, hc, Vu == ad), rl = 0, ++Vu;
             }
-          ++Nl, ++rl;
+          ++rl, ++Nl;
         }
         return Tf.join("");
       }
       function mc(mu) {
-        return uc(mu, function(rl) {
-          return tt.test(rl) ? Va(rl.slice(4).toLowerCase()) : rl;
+        return uc(mu, function(Nl) {
+          return tt.test(Nl) ? Va(Nl.slice(4).toLowerCase()) : Nl;
         });
       }
       function bc(mu) {
-        return uc(mu, function(rl) {
-          return we.test(rl) ? "xn--" + Fc(rl) : rl;
+        return uc(mu, function(Nl) {
+          return we.test(Nl) ? "xn--" + Fc(Nl) : Nl;
         });
       }
       if (h = {
@@ -30329,8 +30354,8 @@ function requireSecondLevelDomains() {
     var qi = function(zt, ot, da) {
       return function(Va) {
         var Fc;
-        da ? Fc = function(rl) {
-          return h[ot](h[da](rl));
+        da ? Fc = function(Nl) {
+          return h[ot](h[da](Nl));
         } : Fc = h[ot];
         for (var mc = (Va + "").split(zt), bc = 0, mu = mc.length; bc < mu; bc++)
           mc[bc] = Fc(mc[bc]);
@@ -30364,8 +30389,8 @@ function requireSecondLevelDomains() {
         return {};
       if (zt = zt.replace(/&+/g, "&").replace(/^\?*&*|&+$/g, ""), !zt)
         return {};
-      for (var da = {}, Va = zt.split("&"), Fc = Va.length, mc, bc, mu, rl = 0; rl < Fc; rl++)
-        mc = Va[rl].split("="), bc = h.decodeQuery(mc.shift(), ot), mu = mc.length ? h.decodeQuery(mc.join("="), ot) : null, bc !== "__proto__" && (T.call(da, bc) ? ((typeof da[bc] == "string" || da[bc] === null) && (da[bc] = [da[bc]]), da[bc].push(mu)) : da[bc] = mu);
+      for (var da = {}, Va = zt.split("&"), Fc = Va.length, mc, bc, mu, Nl = 0; Nl < Fc; Nl++)
+        mc = Va[Nl].split("="), bc = h.decodeQuery(mc.shift(), ot), mu = mc.length ? h.decodeQuery(mc.join("="), ot) : null, bc !== "__proto__" && (T.call(da, bc) ? ((typeof da[bc] == "string" || da[bc] === null) && (da[bc] = [da[bc]]), da[bc].push(mu)) : da[bc] = mu);
       return da;
     }, h.build = function(zt) {
       var ot = "", da = !1;
@@ -30492,30 +30517,30 @@ function requireSecondLevelDomains() {
       da || (da = {});
       var Va = da.start || h.findUri.start, Fc = da.end || h.findUri.end, mc = da.trim || h.findUri.trim, bc = da.parens || h.findUri.parens, mu = /[a-z0-9-]=["']?$/i;
       for (Va.lastIndex = 0; ; ) {
-        var rl = Va.exec(zt);
-        if (!rl)
+        var Nl = Va.exec(zt);
+        if (!Nl)
           break;
-        var Nl = rl.index;
+        var rl = Nl.index;
         if (da.ignoreHtml) {
-          var Vu = zt.slice(Math.max(Nl - 3, 0), Nl);
+          var Vu = zt.slice(Math.max(rl - 3, 0), rl);
           if (Vu && mu.test(Vu))
             continue;
         }
-        for (var ad = Nl + zt.slice(Nl).search(Fc), ud = zt.slice(Nl, ad), uf = -1; ; ) {
-          var ff = bc.exec(ud);
-          if (!ff)
+        for (var ad = rl + zt.slice(rl).search(Fc), ud = zt.slice(rl, ad), lf = -1; ; ) {
+          var hf = bc.exec(ud);
+          if (!hf)
             break;
-          var mf = ff.index + ff[0].length;
-          uf = Math.max(uf, mf);
+          var mf = hf.index + hf[0].length;
+          lf = Math.max(lf, mf);
         }
-        if (uf > -1 ? ud = ud.slice(0, uf) + ud.slice(uf).replace(mc, "") : ud = ud.replace(mc, ""), !(ud.length <= rl[0].length) && !(da.ignore && da.ignore.test(ud))) {
-          ad = Nl + ud.length;
-          var hf = ot(ud, Nl, ad, zt);
-          if (hf === void 0) {
+        if (lf > -1 ? ud = ud.slice(0, lf) + ud.slice(lf).replace(mc, "") : ud = ud.replace(mc, ""), !(ud.length <= Nl[0].length) && !(da.ignore && da.ignore.test(ud))) {
+          ad = rl + ud.length;
+          var ff = ot(ud, rl, ad, zt);
+          if (ff === void 0) {
             Va.lastIndex = ad;
             continue;
           }
-          hf = String(hf), zt = zt.slice(0, Nl) + hf + zt.slice(ad), Va.lastIndex = Nl + hf.length;
+          ff = String(ff), zt = zt.slice(0, rl) + ff + zt.slice(ad), Va.lastIndex = rl + ff.length;
         }
       }
       return Va.lastIndex = 0, zt;
@@ -30594,12 +30619,12 @@ function requireSecondLevelDomains() {
         throw new TypeError("invalid input");
       return this.build(!ot), this;
     }, y.is = function(zt) {
-      var ot = !1, da = !1, Va = !1, Fc = !1, mc = !1, bc = !1, mu = !1, rl = !this._parts.urn;
-      switch (this._parts.hostname && (rl = !1, da = h.ip4_expression.test(this._parts.hostname), Va = h.ip6_expression.test(this._parts.hostname), ot = da || Va, Fc = !ot, mc = Fc && s && s.has(this._parts.hostname), bc = Fc && h.idn_expression.test(this._parts.hostname), mu = Fc && h.punycode_expression.test(this._parts.hostname)), zt.toLowerCase()) {
+      var ot = !1, da = !1, Va = !1, Fc = !1, mc = !1, bc = !1, mu = !1, Nl = !this._parts.urn;
+      switch (this._parts.hostname && (Nl = !1, da = h.ip4_expression.test(this._parts.hostname), Va = h.ip6_expression.test(this._parts.hostname), ot = da || Va, Fc = !ot, mc = Fc && s && s.has(this._parts.hostname), bc = Fc && h.idn_expression.test(this._parts.hostname), mu = Fc && h.punycode_expression.test(this._parts.hostname)), zt.toLowerCase()) {
         case "relative":
-          return rl;
+          return Nl;
         case "absolute":
-          return !rl;
+          return !Nl;
         case "domain":
         case "name":
           return Fc;
@@ -30802,7 +30827,7 @@ function requireSecondLevelDomains() {
       if (zt === null || bc[zt] === void 0)
         if (W(ot)) {
           bc = [];
-          for (var mu = 0, rl = ot.length; mu < rl; mu++)
+          for (var mu = 0, Nl = ot.length; mu < Nl; mu++)
             !ot[mu].length && (!bc.length || !bc[bc.length - 1].length) || (bc.length && !bc[bc.length - 1].length && bc.pop(), bc.push(tt(ot[mu])));
         } else
           (ot || typeof ot == "string") && (ot = tt(ot), bc[bc.length - 1] === "" ? bc[bc.length - 1] = ot : bc.push(ot));
@@ -30944,23 +30969,23 @@ function requireSecondLevelDomains() {
       var mu = Va.path.substring(Fc.length).replace(/[^\/]*$/, "").replace(/.*?\//g, "../");
       return da.path = mu + da.path.substring(Fc.length) || "./", ot.build();
     }, y.equals = function(zt) {
-      var ot = this.clone(), da = new h(zt), Va = {}, Fc = {}, mc = {}, bc, mu, rl;
+      var ot = this.clone(), da = new h(zt), Va = {}, Fc = {}, mc = {}, bc, mu, Nl;
       if (ot.normalize(), da.normalize(), ot.toString() === da.toString())
         return !0;
       if (bc = ot.query(), mu = da.query(), ot.query(""), da.query(""), ot.toString() !== da.toString() || bc.length !== mu.length)
         return !1;
       Va = h.parseQuery(bc, this._parts.escapeQuerySpace), Fc = h.parseQuery(mu, this._parts.escapeQuerySpace);
-      for (rl in Va)
-        if (T.call(Va, rl)) {
-          if (W(Va[rl])) {
-            if (!Q(Va[rl], Fc[rl]))
+      for (Nl in Va)
+        if (T.call(Va, Nl)) {
+          if (W(Va[Nl])) {
+            if (!Q(Va[Nl], Fc[Nl]))
               return !1;
-          } else if (Va[rl] !== Fc[rl])
+          } else if (Va[Nl] !== Fc[Nl])
             return !1;
-          mc[rl] = !0;
+          mc[Nl] = !0;
         }
-      for (rl in Fc)
-        if (T.call(Fc, rl) && !mc[rl])
+      for (Nl in Fc)
+        if (T.call(Fc, Nl) && !mc[Nl])
           return !1;
       return !0;
     }, y.preventInvalidHostname = function(zt) {
@@ -34856,12 +34881,12 @@ function computeRealRoots(t, n, o, s) {
   const c = t, d = n / 3, h = o / 3, p = s, y = c * h, T = d * p, L = d * d, G = h * h, W = c * h - L, B = c * p - d * h, j = d * p - G, Q = 4 * W * j - B * B;
   let tt, we;
   if (Q < 0) {
-    let rl, Nl, Vu;
-    L * T >= y * G ? (rl = c, Nl = W, Vu = -2 * d * W + c * B) : (rl = p, Nl = j, Vu = -p * B + 2 * h * j);
-    const ud = -(Vu < 0 ? -1 : 1) * Math.abs(rl) * Math.sqrt(-Q);
+    let Nl, rl, Vu;
+    L * T >= y * G ? (Nl = c, rl = W, Vu = -2 * d * W + c * B) : (Nl = p, rl = j, Vu = -p * B + 2 * h * j);
+    const ud = -(Vu < 0 ? -1 : 1) * Math.abs(Nl) * Math.sqrt(-Q);
     we = -Vu + ud;
-    const uf = we / 2, ff = uf < 0 ? -Math.pow(-uf, 1 / 3) : Math.pow(uf, 1 / 3), mf = we === ud ? -ff : -Nl / ff;
-    return tt = Nl <= 0 ? ff + mf : -Vu / (ff * ff + mf * mf + Nl), L * T >= y * G ? [(tt - d) / c] : [-p / (tt + h)];
+    const lf = we / 2, hf = lf < 0 ? -Math.pow(-lf, 1 / 3) : Math.pow(lf, 1 / 3), mf = we === ud ? -hf : -rl / hf;
+    return tt = rl <= 0 ? hf + mf : -Vu / (hf * hf + mf * mf + rl), L * T >= y * G ? [(tt - d) / c] : [-p / (tt + h)];
   }
   const ue = W, bt = -2 * d * W + c * B, yi = j, Qi = -p * B + 2 * h * j, qi = Math.sqrt(Q), pa = Math.sqrt(3) / 2;
   let fs = Math.abs(Math.atan2(c * qi, -bt) / 3);
@@ -35824,10 +35849,10 @@ OrientedBoundingBox.fromRectangle = function(t, n, o, s, c) {
       da,
       scratchPerimeterCartesianSW
     );
-    const rl = s.cartographicToCartesian(
+    const Nl = s.cartographicToCartesian(
       Va,
       scratchPerimeterCartesianSC
-    ), Nl = ya.projectPointToNearestOnPlane(
+    ), rl = ya.projectPointToNearestOnPlane(
       Fc,
       scratchPerimeterProjectedNC
     ), Vu = ya.projectPointToNearestOnPlane(
@@ -35839,15 +35864,15 @@ OrientedBoundingBox.fromRectangle = function(t, n, o, s, c) {
     ), ud = ya.projectPointToNearestOnPlane(
       mu,
       scratchPerimeterProjectedSW
-    ), uf = ya.projectPointToNearestOnPlane(
-      rl,
+    ), lf = ya.projectPointToNearestOnPlane(
+      Nl,
       scratchPerimeterProjectedSC
     );
     return d = Math.min(
       Vu.x,
       ad.x,
       ud.x
-    ), h = -d, y = Math.max(Vu.y, Nl.y), p = Math.min(ud.y, uf.y), zt.height = da.height = n, mc = s.cartographicToCartesian(
+    ), h = -d, y = Math.max(Vu.y, rl.y), p = Math.min(ud.y, lf.y), zt.height = da.height = n, mc = s.cartographicToCartesian(
       zt,
       scratchPerimeterCartesianNW
     ), mu = s.cartographicToCartesian(
@@ -38218,10 +38243,10 @@ Tipsify.tipsify = function(t) {
     return -1;
   }
   function h(rc, Xa, zt, ot, da, Va, Fc) {
-    let mc = -1, bc, mu = -1, rl = 0;
-    for (; rl < zt.length; ) {
-      const Nl = zt[rl];
-      ot[Nl].numLiveTriangles && (bc = 0, da - ot[Nl].timeStamp + 2 * ot[Nl].numLiveTriangles <= Xa && (bc = da - ot[Nl].timeStamp), (bc > mu || mu === -1) && (mu = bc, mc = Nl)), ++rl;
+    let mc = -1, bc, mu = -1, Nl = 0;
+    for (; Nl < zt.length; ) {
+      const rl = zt[Nl];
+      ot[rl].numLiveTriangles && (bc = 0, da - ot[rl].timeStamp + 2 * ot[rl].numLiveTriangles <= Xa && (bc = da - ot[rl].timeStamp), (bc > mu || mu === -1) && (mu = bc, mc = rl)), ++Nl;
     }
     return mc === -1 ? d(ot, Va, rc, Fc) : mc;
   }
@@ -40541,10 +40566,10 @@ function vincentyInverseFormula(t, n, o, s, c, d, h) {
     ya = Math.sqrt(
       B * B * qi * qi + mu * mu
     ), fs = we + Q * Qi, pa = Math.atan2(ya, fs);
-    let rl;
-    ya === 0 ? (rl = 0, uc = 1) : (rl = Q * qi / ya, uc = 1 - rl * rl), yi = bt, rc = fs - 2 * we / uc, isFinite(rc) || (rc = 0), bt = y + computeDeltaLambda(
+    let Nl;
+    ya === 0 ? (Nl = 0, uc = 1) : (Nl = Q * qi / ya, uc = 1 - Nl * Nl), yi = bt, rc = fs - 2 * we / uc, isFinite(rc) || (rc = 0), bt = y + computeDeltaLambda(
       p,
-      rl,
+      Nl,
       uc,
       pa,
       ya,
@@ -41151,11 +41176,11 @@ GroundPolylineGeometry.createGeometry = function(t) {
   ), defined(ue) && !Cartesian3.equalsEpsilon(ue, B, CesiumMath.EPSILON7) && !Cartesian3.equalsEpsilon(ue, j, CesiumMath.EPSILON7) && Qi.push(Cartesian3.clone(ue)))));
   let qi = Qi.length, pa = new Array(qi);
   for (L = 0; L < qi; L++) {
-    const Nl = Cartographic.fromCartesian(
+    const rl = Cartographic.fromCartesian(
       Qi[L],
       s
     );
-    Nl.height = 0, pa[L] = Nl;
+    rl.height = 0, pa[L] = rl;
   }
   if (pa = arrayRemoveDuplicates(
     pa,
@@ -41201,14 +41226,14 @@ GroundPolylineGeometry.createGeometry = function(t) {
     fs
   ), L = 1; L < qi - 1; ++L) {
     Xa = Cartesian3.clone(zt, Xa), zt = Cartesian3.clone(da, zt);
-    const Nl = pa[L];
-    getPosition$1(s, Nl, y, ot), getPosition$1(s, pa[L + 1], p, da), computeVertexMiterNormal(
+    const rl = pa[L];
+    getPosition$1(s, rl, y, ot), getPosition$1(s, pa[L + 1], p, da), computeVertexMiterNormal(
       Xa,
       zt,
       ot,
       da,
       Va
-    ), T = ya.length, Cartesian3.pack(Va, ya, T), Cartesian3.pack(zt, uc, T), Cartesian3.pack(ot, rc, T), fs.push(Nl.latitude), fs.push(Nl.longitude), interpolateSegment(
+    ), T = ya.length, Cartesian3.pack(Va, ya, T), Cartesian3.pack(zt, uc, T), Cartesian3.pack(ot, rc, T), fs.push(rl.latitude), fs.push(rl.longitude), interpolateSegment(
       pa[L],
       pa[L + 1],
       p,
@@ -41222,22 +41247,22 @@ GroundPolylineGeometry.createGeometry = function(t) {
       fs
     );
   }
-  const mu = pa[qi - 1], rl = pa[qi - 2];
+  const mu = pa[qi - 1], Nl = pa[qi - 2];
   if (zt = getPosition$1(
     s,
     mu,
     p,
     zt
   ), ot = getPosition$1(s, mu, y, ot), o) {
-    const Nl = pa[0];
+    const rl = pa[0];
     Xa = getPosition$1(
       s,
-      rl,
+      Nl,
       p,
       Xa
     ), da = getPosition$1(
       s,
-      Nl,
+      rl,
       p,
       da
     ), Va = computeVertexMiterNormal(
@@ -41249,7 +41274,7 @@ GroundPolylineGeometry.createGeometry = function(t) {
     );
   } else
     Va = computeRightNormal(
-      rl,
+      Nl,
       mu,
       y,
       s,
@@ -41462,7 +41487,7 @@ function generateGeometryAttributes(t, n, o, s, c, d, h) {
     ), Va += Cartesian3.distance(zt, ot), y += 3;
   let Fc;
   y = 3;
-  let mc = 0, bc = 0, mu = 0, rl = 0, Nl = !1, Vu = Cartesian3.unpack(
+  let mc = 0, bc = 0, mu = 0, Nl = 0, rl = !1, Vu = Cartesian3.unpack(
     o,
     0,
     segmentEndBottomScratch
@@ -41482,14 +41507,14 @@ function generateGeometryAttributes(t, n, o, s, c, d, h) {
       ud
     ));
   }
-  let uf = 0, ff = 0, mf = 0;
+  let lf = 0, hf = 0, mf = 0;
   for (p = 0; p < L; p++) {
     const _f = Cartesian3.clone(Vu, segmentStartBottomScratch), hc = Cartesian3.clone(ad, segmentStartTopScratch);
     let af = Cartesian3.clone(
       ud,
       segmentStartNormalScratch
     );
-    Nl && (af = Cartesian3.negate(
+    rl && (af = Cartesian3.negate(
       af,
       af
     )), Vu = Cartesian3.unpack(
@@ -41500,7 +41525,7 @@ function generateGeometryAttributes(t, n, o, s, c, d, h) {
       c,
       y,
       segmentEndNormalScratch
-    ), Nl = breakMiter(ud, _f, Vu, ad), rc.latitude = d[mc], rc.longitude = d[mc + 1], Xa.latitude = d[mc + 2], Xa.longitude = d[mc + 3];
+    ), rl = breakMiter(ud, _f, Vu, ad), rc.latitude = d[mc], rc.longitude = d[mc + 1], Xa.latitude = d[mc + 2], Xa.longitude = d[mc + 3];
     let hd, rd, Zu, Ad;
     if (h) {
       const rf = nudgeCartographic(rc, Xa);
@@ -41562,7 +41587,7 @@ function generateGeometryAttributes(t, n, o, s, c, d, h) {
       endPlaneNormalScratch
     );
     Af = Cartesian3.normalize(Af, Af);
-    const Yf = cf / Va, Sf = uf / Va;
+    const Yf = cf / Va, Sf = lf / Va;
     let Rf = 0, jf, kf, vf, Gf = 0, Wf = 0;
     if (h) {
       Rf = Cartesian3.distance(hd, rd), jf = EncodedCartesian3.fromCartesian(
@@ -41574,10 +41599,10 @@ function generateGeometryAttributes(t, n, o, s, c, d, h) {
         forwardOffset2DScratch
       ), vf = Cartesian3.normalize(kf, right2DScratch);
       const rf = vf.x;
-      vf.x = vf.y, vf.y = -rf, Gf = Rf / uc, Wf = ff / uc;
+      vf.x = vf.y, vf.y = -rf, Gf = Rf / uc, Wf = hf / uc;
     }
     for (Fc = 0; Fc < 8; Fc++) {
-      const rf = rl + Fc * 4, Cf = bc + Fc * 2, Vf = rf + 3, Zf = Fc < 4 ? 1 : -1, Kf = Fc === 2 || Fc === 3 || Fc === 6 || Fc === 7 ? 1 : -1;
+      const rf = Nl + Fc * 4, Cf = bc + Fc * 2, Vf = rf + 3, Zf = Fc < 4 ? 1 : -1, Kf = Fc === 2 || Fc === 3 || Fc === 6 || Fc === 7 ? 1 : -1;
       Cartesian3.pack(sf.high, tt, rf), tt[Vf] = nf.x, Cartesian3.pack(sf.low, we, rf), we[Vf] = nf.y, Cartesian3.pack(
         Ef,
         ue,
@@ -41641,14 +41666,14 @@ function generateGeometryAttributes(t, n, o, s, c, d, h) {
       qf,
       Q,
       mu + 15
-    ), Cartesian3.pack(Hf, Q, mu + 18), Cartesian3.pack(tp, Q, mu + 21), mc += 2, y += 3, bc += 16, mu += 24, rl += 32, uf += cf, ff += Rf;
+    ), Cartesian3.pack(Hf, Q, mu + 18), Cartesian3.pack(tp, Q, mu + 21), mc += 2, y += 3, bc += 16, mu += 24, Nl += 32, lf += cf, hf += Rf;
   }
   y = 0;
-  let hf = 0;
+  let ff = 0;
   for (p = 0; p < L; p++) {
     for (Fc = 0; Fc < REFERENCE_INDICES_LENGTH; Fc++)
-      j[y + Fc] = REFERENCE_INDICES[Fc] + hf;
-    hf += 8, y += REFERENCE_INDICES_LENGTH;
+      j[y + Fc] = REFERENCE_INDICES[Fc] + ff;
+    ff += 8, y += REFERENCE_INDICES_LENGTH;
   }
   const of = scratchBoundingSpheres;
   BoundingSphere.fromVertices(
@@ -63649,11 +63674,11 @@ var __create = Object.create, __defProp$1 = Object.defineProperty, __getOwnPropD
     }
     function rc(ot, da, Va) {
       for (var Fc = "", mc = da; mc < Va; ) {
-        var bc = ot[mc], mu = null, rl = bc > 239 ? 4 : bc > 223 ? 3 : bc > 191 ? 2 : 1;
-        if (mc + rl > Va)
+        var bc = ot[mc], mu = null, Nl = bc > 239 ? 4 : bc > 223 ? 3 : bc > 191 ? 2 : 1;
+        if (mc + Nl > Va)
           break;
-        var Nl, Vu, ad;
-        rl === 1 ? bc < 128 && (mu = bc) : rl === 2 ? (Nl = ot[mc + 1], (Nl & 192) === 128 && (mu = (bc & 31) << 6 | Nl & 63, mu <= 127 && (mu = null))) : rl === 3 ? (Nl = ot[mc + 1], Vu = ot[mc + 2], (Nl & 192) === 128 && (Vu & 192) === 128 && (mu = (bc & 15) << 12 | (Nl & 63) << 6 | Vu & 63, (mu <= 2047 || mu >= 55296 && mu <= 57343) && (mu = null))) : rl === 4 && (Nl = ot[mc + 1], Vu = ot[mc + 2], ad = ot[mc + 3], (Nl & 192) === 128 && (Vu & 192) === 128 && (ad & 192) === 128 && (mu = (bc & 15) << 18 | (Nl & 63) << 12 | (Vu & 63) << 6 | ad & 63, (mu <= 65535 || mu >= 1114112) && (mu = null))), mu === null ? (mu = 65533, rl = 1) : mu > 65535 && (mu -= 65536, Fc += String.fromCharCode(mu >>> 10 & 1023 | 55296), mu = 56320 | mu & 1023), Fc += String.fromCharCode(mu), mc += rl;
+        var rl, Vu, ad;
+        Nl === 1 ? bc < 128 && (mu = bc) : Nl === 2 ? (rl = ot[mc + 1], (rl & 192) === 128 && (mu = (bc & 31) << 6 | rl & 63, mu <= 127 && (mu = null))) : Nl === 3 ? (rl = ot[mc + 1], Vu = ot[mc + 2], (rl & 192) === 128 && (Vu & 192) === 128 && (mu = (bc & 15) << 12 | (rl & 63) << 6 | Vu & 63, (mu <= 2047 || mu >= 55296 && mu <= 57343) && (mu = null))) : Nl === 4 && (rl = ot[mc + 1], Vu = ot[mc + 2], ad = ot[mc + 3], (rl & 192) === 128 && (Vu & 192) === 128 && (ad & 192) === 128 && (mu = (bc & 15) << 18 | (rl & 63) << 12 | (Vu & 63) << 6 | ad & 63, (mu <= 65535 || mu >= 1114112) && (mu = null))), mu === null ? (mu = 65533, Nl = 1) : mu > 65535 && (mu -= 65536, Fc += String.fromCharCode(mu >>> 10 & 1023 | 55296), mu = 56320 | mu & 1023), Fc += String.fromCharCode(mu), mc += Nl;
       }
       return Fc;
     }
@@ -63692,14 +63717,14 @@ var __create = Object.create, __defProp$1 = Object.defineProperty, __getOwnPropD
               var zt = rc - uc + 1, ot = ya - uc + 1, da = Math.log(zt), Va = 0.5 * Math.exp(2 * da / 3), Fc = 0.5 * Math.sqrt(da * Va * (zt - Va) / zt) * (ot - zt / 2 < 0 ? -1 : 1), mc = Math.max(uc, Math.floor(ya - ot * Va / zt + Fc)), bc = Math.min(rc, Math.floor(ya + (zt - ot) * Va / zt + Fc));
               pa(fs, ya, mc, bc, Xa);
             }
-            var mu = fs[ya], rl = uc, Nl = rc;
-            for (s(fs, uc, ya), Xa(fs[rc], mu) > 0 && s(fs, uc, rc); rl < Nl; ) {
-              for (s(fs, rl, Nl), rl++, Nl--; Xa(fs[rl], mu) < 0; )
-                rl++;
-              for (; Xa(fs[Nl], mu) > 0; )
-                Nl--;
+            var mu = fs[ya], Nl = uc, rl = rc;
+            for (s(fs, uc, ya), Xa(fs[rc], mu) > 0 && s(fs, uc, rc); Nl < rl; ) {
+              for (s(fs, Nl, rl), Nl++, rl--; Xa(fs[Nl], mu) < 0; )
+                Nl++;
+              for (; Xa(fs[rl], mu) > 0; )
+                rl--;
             }
-            Xa(fs[uc], mu) === 0 ? s(fs, uc, Nl) : s(fs, ++Nl, rc), Nl <= ya && (uc = Nl + 1), ya <= Nl && (rc = Nl - 1);
+            Xa(fs[uc], mu) === 0 ? s(fs, uc, rl) : s(fs, ++rl, rc), rl <= ya && (uc = rl + 1), ya <= rl && (rc = rl - 1);
           }
         })(ue, bt, yi || 0, Qi || ue.length - 1, qi || c);
       }
@@ -65468,14 +65493,14 @@ function simplepolygon(t) {
     );
   var c = o.length, d = isects(
     t,
-    function(ad, ud, uf, ff, mf, hf, of, yf, Tf, _f, hc, af) {
+    function(ad, ud, lf, hf, mf, ff, of, yf, Tf, _f, hc, af) {
       return [
         ad,
         ud,
-        uf,
-        ff,
-        mf,
+        lf,
         hf,
+        mf,
+        ff,
         of,
         yf,
         Tf,
@@ -65494,7 +65519,7 @@ function simplepolygon(t) {
         })
       );
     var bc = featureCollection$2(pa);
-    return mu(), rl(), bc;
+    return mu(), Nl(), bc;
   }
   for (var p = [], y = [], ue = 0; ue < n; ue++) {
     p.push([]);
@@ -65541,8 +65566,8 @@ function simplepolygon(t) {
     );
   for (var L = y.length, ue = 0; ue < p.length; ue++)
     for (var T = 0; T < p[ue].length; T++)
-      p[ue][T].sort(function(ud, uf) {
-        return ud.param < uf.param ? -1 : 1;
+      p[ue][T].sort(function(ud, lf) {
+        return ud.param < lf.param ? -1 : 1;
       });
   for (var G = [], ue = 0; ue < L; ue++)
     G.push({
@@ -65653,33 +65678,33 @@ function simplepolygon(t) {
     );
   }
   var bc = featureCollection$2(pa);
-  mu(), rl();
+  mu(), Nl();
   function mu() {
     for (var Vu = [], ad = 0; ad < bc.features.length; ad++)
       bc.features[ad].properties.parent == -1 && Vu.push(ad);
     if (Vu.length > 1)
       for (var ad = 0; ad < Vu.length; ad++) {
-        for (var ud = -1, uf = 1 / 0, ff = 0; ff < bc.features.length; ff++)
-          Vu[ad] != ff && booleanPointInPolygon(
+        for (var ud = -1, lf = 1 / 0, hf = 0; hf < bc.features.length; hf++)
+          Vu[ad] != hf && booleanPointInPolygon(
             bc.features[Vu[ad]].geometry.coordinates[0][0],
-            bc.features[ff],
+            bc.features[hf],
             { ignoreBoundary: !0 }
-          ) && area(bc.features[ff]) < uf && (ud = ff);
+          ) && area(bc.features[hf]) < lf && (ud = hf);
         bc.features[Vu[ad]].properties.parent = ud;
       }
   }
-  function rl() {
+  function Nl() {
     for (var Vu = 0; Vu < bc.features.length; Vu++)
       if (bc.features[Vu].properties.parent == -1) {
         var ad = bc.features[Vu].properties.winding;
-        bc.features[Vu].properties.netWinding = ad, Nl(Vu, ad);
+        bc.features[Vu].properties.netWinding = ad, rl(Vu, ad);
       }
   }
-  function Nl(Vu, ad) {
+  function rl(Vu, ad) {
     for (var ud = 0; ud < bc.features.length; ud++)
       if (bc.features[ud].properties.parent == Vu) {
-        var uf = ad + bc.features[ud].properties.winding;
-        bc.features[ud].properties.netWinding = uf, Nl(ud, uf);
+        var lf = ad + bc.features[ud].properties.winding;
+        bc.features[ud].properties.netWinding = lf, rl(ud, lf);
       }
   }
   return bc;
@@ -67471,7 +67496,21 @@ const convertEntityProperties = (t, n) => {
   const o = (s = n.description) == null ? void 0 : s.getValue(t);
   if (typeof o == "string")
     return o;
-}, convertCesium3DTileFeatureProperties = (t) => Object.fromEntries(t.getPropertyIds().map((n) => [n, t.getProperty(n)])), convertObjToComputedFeature = (t, n) => {
+}, convertCesium3DTileFeatureProperties = (t) => Object.fromEntries(t.getPropertyIds().map((n) => [n, t.getProperty(n)])), metaDataByMetadataClass = /* @__PURE__ */ new WeakMap(), convertCesium3DTileFeatureMetaData = (t) => {
+  var h, p, y;
+  const n = (y = (p = (h = t.content) == null ? void 0 : h.batchTable) == null ? void 0 : p._propertyTable) == null ? void 0 : y.class, o = n == null ? void 0 : n.properties;
+  if (!o || typeof o != "object")
+    return;
+  const s = metaDataByMetadataClass.get(n);
+  if (s !== void 0)
+    return s ?? void 0;
+  const c = Object.fromEntries(
+    Object.entries(o).flatMap(
+      ([T, L]) => typeof (L == null ? void 0 : L.name) == "string" && L.name ? [[T, L.name]] : []
+    )
+  ), d = Object.keys(c).length ? { propertyNames: c } : null;
+  return metaDataByMetadataClass.set(n, d), d ?? void 0;
+}, convertObjToComputedFeature = (t, n) => {
   if (n instanceof Cesium3DTileFeature || n instanceof Cesium3DTilePointFeature) {
     const o = getTag(n);
     return [
@@ -67479,7 +67518,8 @@ const convertEntityProperties = (t, n) => {
       (o == null ? void 0 : o.computedFeature) ?? {
         type: "computedFeature",
         id: (o == null ? void 0 : o.featureId) ?? "",
-        properties: convertCesium3DTileFeatureProperties(n)
+        properties: convertCesium3DTileFeatureProperties(n),
+        metaData: convertCesium3DTileFeatureMetaData(n)
       }
     ];
   }
@@ -67633,16 +67673,16 @@ const useHooks$6 = ({
     },
     [c]
   ), zt = useRef(), ot = useCallback(
-    (Vu, { position: ad, oppositePosition: ud, pointLocal: uf, index: ff, layerId: mf }) => {
+    (Vu, { position: ad, oppositePosition: ud, pointLocal: lf, index: hf, layerId: mf }) => {
       var Af;
-      if (rc.current !== ff || !ad || !ud || !uf || !c)
+      if (rc.current !== hf || !ad || !ud || !lf || !c)
         return;
-      const hf = Vu.startPosition;
+      const ff = Vu.startPosition;
       if (zt.current === void 0) {
-        zt.current = new Cartesian2$1(hf.x, hf.y);
+        zt.current = new Cartesian2$1(ff.x, ff.y);
         return;
       }
-      const of = new Cartesian2$1(hf.x, hf.y), yf = Cartesian3$1.subtract(ad, ud, new Cartesian3$1()), Tf = Cartesian3$1.magnitude(yf), _f = Cartesian3$1.normalize(yf, new Cartesian3$1()), { scaleAmount: hc, pixelLengthAfterScaling: af } = computeMouseMoveAmount(
+      const of = new Cartesian2$1(ff.x, ff.y), yf = Cartesian3$1.subtract(ad, ud, new Cartesian3$1()), Tf = Cartesian3$1.magnitude(yf), _f = Cartesian3$1.normalize(yf, new Cartesian3$1()), { scaleAmount: hc, pixelLengthAfterScaling: af } = computeMouseMoveAmount(
         c.scene,
         {
           startPosition: zt.current,
@@ -67653,7 +67693,7 @@ const useHooks$6 = ({
         Tf
       );
       zt.current = of.clone();
-      const hd = Cartesian3$1.normalize(uf, new Cartesian3$1()), rd = Math.abs(Cartesian3$1.dot(new Cartesian3$1(1, 0, 0), hd)), Zu = Math.abs(Cartesian3$1.dot(new Cartesian3$1(0, 1, 0), hd)), Ad = Math.abs(Cartesian3$1.dot(new Cartesian3$1(0, 0, 1), hd)), cf = rd && Zu && Ad;
+      const hd = Cartesian3$1.normalize(lf, new Cartesian3$1()), rd = Math.abs(Cartesian3$1.dot(new Cartesian3$1(1, 0, 0), hd)), Zu = Math.abs(Cartesian3$1.dot(new Cartesian3$1(0, 1, 0), hd)), Ad = Math.abs(Cartesian3$1.dot(new Cartesian3$1(0, 0, 1), hd)), cf = rd && Zu && Ad;
       if (hc < 0 && (hd.x && hd.y && hd.y ? af / Math.sqrt(2) : af) < 20)
         return;
       const sf = Cartesian3$1.multiplyByScalar(
@@ -67721,17 +67761,17 @@ const useHooks$6 = ({
       var hc;
       if (Va.current !== ad)
         return;
-      const uf = Vu.startPosition;
+      const lf = Vu.startPosition;
       if (mc.current === void 0) {
-        mc.current = uf.x;
+        mc.current = lf.x;
         return;
       }
-      const ff = uf.x - mc.current;
-      mc.current = uf.x;
-      const mf = 0.05, hf = new HeadingPitchRoll$1(0, 0, 0);
-      hf.heading = -ff * mf, hf.pitch = 0, hf.roll = 0;
+      const hf = lf.x - mc.current;
+      mc.current = lf.x;
+      const mf = 0.05, ff = new HeadingPitchRoll$1(0, 0, 0);
+      ff.heading = -hf * mf, ff.pitch = 0, ff.roll = 0;
       const of = new Quaternion$1();
-      Quaternion$1.multiply(Qi.rotation, Quaternion$1.fromHeadingPitchRoll(hf), of);
+      Quaternion$1.multiply(Qi.rotation, Quaternion$1.fromHeadingPitchRoll(ff), of);
       const { heading: yf, pitch: Tf, roll: _f } = HeadingPitchRoll$1.fromQuaternion(of);
       s == null || s({
         layerId: ud,
@@ -67756,7 +67796,7 @@ const useHooks$6 = ({
   useEffect(() => {
     document.body.style.cursor = we || "default";
   }, [we]);
-  const rl = useMemo(() => toTimeInterval(o == null ? void 0 : o.interval), [o == null ? void 0 : o.interval]), Nl = useMemo(
+  const Nl = useMemo(() => toTimeInterval(o == null ? void 0 : o.interval), [o == null ? void 0 : o.interval]), rl = useMemo(
     () => toDistanceDisplayCondition(t == null ? void 0 : t.near, t == null ? void 0 : t.far),
     [t == null ? void 0 : t.near, t == null ? void 0 : t.far]
   );
@@ -67764,8 +67804,8 @@ const useHooks$6 = ({
     style: ya,
     trs: Qi,
     scalePointStyle: uc,
-    availability: rl,
-    distanceDisplayCondition: Nl,
+    availability: Nl,
+    distanceDisplayCondition: rl,
     handlePointMouseDown: Xa,
     handlePointMouseMove: ot,
     handlePointMouseUp: da,
@@ -71668,17 +71708,17 @@ function Marker({ property: t, id: n, isVisible: o, geometry: s, layer: c, featu
     imageShadowPositionY: mc,
     eyeOffset: bc,
     pixelOffset: mu,
-    heightReference: rl,
-    hideIndicator: Nl
+    heightReference: Nl,
+    hideIndicator: rl
   } = t ?? {}, { useTransition: Vu, translate: ad } = (c == null ? void 0 : c.transition) ?? {}, ud = useMemo(
     () => ad ? Cartesian3$1.fromDegrees(...ad) : void 0,
     [ad]
-  ), uf = useRef(ud);
-  uf.current = ud;
-  const ff = useMemo(
-    () => Vu ? new CallbackProperty$1(() => uf.current, !1) : void 0,
+  ), lf = useRef(ud);
+  lf.current = ud;
+  const hf = useMemo(
+    () => Vu ? new CallbackProperty$1(() => lf.current, !1) : void 0,
     [Vu]
-  ), mf = useMemo(() => h ? Cartesian3$1.fromDegrees(h[0], h[1], h[2]) : void 0, [h]), hf = useMemo(() => T && h && typeof h[2] == "number" ? [
+  ), mf = useMemo(() => h ? Cartesian3$1.fromDegrees(h[0], h[1], h[2]) : void 0, [h]), ff = useMemo(() => T && h && typeof h[2] == "number" ? [
     Cartesian3$1.fromDegrees(h[0], h[1], h[2]),
     Cartesian3$1.fromDegrees(h[0], h[1], 0)
   ] : void 0, [h, T]), of = !G || G === "image", [yf, Tf, _f] = useIcon({
@@ -71734,7 +71774,7 @@ function Marker({ property: t, id: n, isVisible: o, geometry: s, layer: c, featu
   return useEffect(() => {
     p == null || p();
   }), !mf || !o || !y ? null : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-    hf && /* @__PURE__ */ jsxRuntimeExports.jsx(
+    ff && /* @__PURE__ */ jsxRuntimeExports.jsx(
       EntityExt,
       {
         layerId: c == null ? void 0 : c.id,
@@ -71742,11 +71782,11 @@ function Marker({ property: t, id: n, isVisible: o, geometry: s, layer: c, featu
         unselectable: !0,
         properties: d == null ? void 0 : d.properties,
         availability: Ef,
-        hideIndicator: Nl,
+        hideIndicator: rl,
         children: /* @__PURE__ */ jsxRuntimeExports.jsx(
           ua$1,
           {
-            positions: hf,
+            positions: ff,
             material: rd,
             width: 0.5,
             distanceDisplayCondition: If
@@ -71758,14 +71798,14 @@ function Marker({ property: t, id: n, isVisible: o, geometry: s, layer: c, featu
       EntityExt,
       {
         id: n,
-        position: Vu ? ff : ud ?? mf,
+        position: Vu ? hf : ud ?? mf,
         layerId: c == null ? void 0 : c.id,
         featureId: d == null ? void 0 : d.id,
         ref: Zu,
         draggable: !0,
         properties: d == null ? void 0 : d.properties,
         availability: Ef,
-        hideIndicator: Nl,
+        hideIndicator: rl,
         children: [
           G === "point" ? /* @__PURE__ */ jsxRuntimeExports.jsx(
             oa$1,
@@ -71774,7 +71814,7 @@ function Marker({ property: t, id: n, isVisible: o, geometry: s, layer: c, featu
               color: sf,
               outlineColor: nf,
               outlineWidth: j,
-              heightReference: heightReference(rl),
+              heightReference: heightReference(Nl),
               distanceDisplayCondition: If
             }
           ) : /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -71784,7 +71824,7 @@ function Marker({ property: t, id: n, isVisible: o, geometry: s, layer: c, featu
               color: cf,
               horizontalOrigin: ho$1(uc),
               verticalOrigin: vo$1(rc),
-              heightReference: heightReference(rl),
+              heightReference: heightReference(Nl),
               distanceDisplayCondition: If,
               sizeInMeters: ya,
               pixelOffset: hc,
@@ -71803,7 +71843,7 @@ function Marker({ property: t, id: n, isVisible: o, geometry: s, layer: c, featu
               showBackground: bt,
               backgroundColor: xf,
               backgroundPadding: pf,
-              heightReference: heightReference(rl),
+              heightReference: heightReference(Nl),
               distanceDisplayCondition: If
             }
           )
@@ -71904,7 +71944,7 @@ function Model({
   layer: d,
   feature: h
 }) {
-  var ff, mf, hf, of, yf, Tf;
+  var hf, mf, ff, of, yf, Tf;
   const p = extractSimpleLayerData(d), y = (p == null ? void 0 : p.type) === "gltf", T = useMemo(
     () => (c == null ? void 0 : c.type) === "Point" ? c.coordinates : o != null && o.location ? [o.location.lng, o.location.lat, o.height ?? 0] : void 0,
     [c == null ? void 0 : c.coordinates, c == null ? void 0 : c.type, o == null ? void 0 : o.height, o == null ? void 0 : o.location]
@@ -71943,7 +71983,7 @@ function Model({
       )
     ),
     [zt, Q, tt, L, we]
-  ), mc = useMemo(() => pa ? toColor(fs) : void 0, [pa, fs]), bc = useMemo(() => toColor(uc), [uc]), mu = useMemo(() => toColor(Xa), [Xa]), rl = useMemo(() => toTimeInterval(h == null ? void 0 : h.interval), [h == null ? void 0 : h.interval]), Nl = useMemo(
+  ), mc = useMemo(() => pa ? toColor(fs) : void 0, [pa, fs]), bc = useMemo(() => toColor(uc), [uc]), mu = useMemo(() => toColor(Xa), [Xa]), Nl = useMemo(() => toTimeInterval(h == null ? void 0 : h.interval), [h == null ? void 0 : h.interval]), rl = useMemo(
     () => toDistanceDisplayCondition(o == null ? void 0 : o.near, o == null ? void 0 : o.far),
     [o == null ? void 0 : o.near, o == null ? void 0 : o.far]
   ), Vu = useMemo(() => {
@@ -71960,19 +72000,19 @@ function Model({
     o == null ? void 0 : o.specularEnvironmentMaps,
     o == null ? void 0 : o.sphericalHarmonicCoefficients,
     o == null ? void 0 : o.imageBasedLightIntensity,
-    (mf = (ff = s == null ? void 0 : s.scene) == null ? void 0 : ff.imageBasedLighting) == null ? void 0 : mf.specularEnvironmentMaps,
-    (of = (hf = s == null ? void 0 : s.scene) == null ? void 0 : hf.imageBasedLighting) == null ? void 0 : of.sphericalHarmonicCoefficients,
+    (mf = (hf = s == null ? void 0 : s.scene) == null ? void 0 : hf.imageBasedLighting) == null ? void 0 : mf.specularEnvironmentMaps,
+    (of = (ff = s == null ? void 0 : s.scene) == null ? void 0 : ff.imageBasedLighting) == null ? void 0 : of.sphericalHarmonicCoefficients,
     (Tf = (yf = s == null ? void 0 : s.scene) == null ? void 0 : yf.imageBasedLighting) == null ? void 0 : Tf.intensity
-  ]), { viewer: ad } = $e$1(), { requestRender: ud } = useContext(), uf = useRef(!1);
+  ]), { viewer: ad } = $e$1(), { requestRender: ud } = useContext(), lf = useRef(!1);
   return useSceneEvent("postRender", () => {
     const _f = ad == null ? void 0 : ad.scene.primitives, hc = (_f == null ? void 0 : _f.length) ?? 0;
-    if (!(!uf.current || !Vu))
+    if (!(!lf.current || !Vu))
       for (let af = 0; af < hc; af++) {
         const hd = _f == null ? void 0 : _f.get(af);
-        hd instanceof Model$1 && hd.id && hd.id.id === t && (hd.imageBasedLighting = Vu, uf.current = !1, ud == null || ud());
+        hd instanceof Model$1 && hd.id && hd.id.id === t && (hd.imageBasedLighting = Vu, lf.current = !1, ud == null || ud());
       }
   }), useEffect(() => {
-    Vu && (uf.current = !0);
+    Vu && (lf.current = !0);
   }, [Vu]), useEffect(() => {
     ud == null || ud();
   }), (y ? h : !h) || !n || !G || !Va ? null : /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -71985,7 +72025,7 @@ function Model({
       featureId: h == null ? void 0 : h.id,
       draggable: !0,
       properties: h == null ? void 0 : h.properties,
-      availability: rl,
+      availability: Nl,
       children: /* @__PURE__ */ jsxRuntimeExports.jsx(
         Qs$1,
         {
@@ -72003,7 +72043,7 @@ function Model({
           heightReference: heightReference(j),
           maximumScale: bt,
           minimumPixelSize: yi,
-          distanceDisplayCondition: Nl
+          distanceDisplayCondition: rl
         }
       )
     }
@@ -82617,26 +82657,26 @@ function Resource({
     hideIndicator: W
   } = n ?? {}, [B, j, Q] = useMemo(() => {
     var Vu;
-    const mu = extractSimpleLayerData(o), rl = n == null ? void 0 : n.type, Nl = n == null ? void 0 : n.url;
+    const mu = extractSimpleLayerData(o), Nl = n == null ? void 0 : n.type, rl = n == null ? void 0 : n.url;
     return [
-      rl ?? (mu == null ? void 0 : mu.type),
-      Nl ?? (mu == null ? void 0 : mu.url),
+      Nl ?? (mu == null ? void 0 : mu.type),
+      rl ?? (mu == null ? void 0 : mu.url),
       ((Vu = mu == null ? void 0 : mu.time) == null ? void 0 : Vu.updateClockOnLoad) ?? !0
     ];
   }, [n, o]), { viewer: tt } = $e$1(), we = useRef([]), ue = useRef(/* @__PURE__ */ new Set()), bt = useMemo(() => !B || B === "auto" ? guessType(j) : void 0, [B, j]), yi = bt ? types[bt] : B !== "auto" ? B : void 0, Qi = yi ? comps[yi] : void 0, { requestRender: qi, timelineManagerRef: pa } = useContext(), fs = useCallback(
     (mu) => {
       if (!tt)
         return;
-      const rl = [], Nl = [];
+      const Nl = [], rl = [];
       mu.entities.values.forEach((Vu) => {
-        var ff;
-        const ad = attachStyle(Vu, o, evalFeature, tt.clock.currentTime), [ud, uf] = ad || [];
+        var hf;
+        const ad = attachStyle(Vu, o, evalFeature, tt.clock.currentTime), [ud, lf] = ad || [];
         attachTag(Vu, {
           layerId: o == null ? void 0 : o.id,
           featureId: ud == null ? void 0 : ud.id,
-          hideIndicator: (ff = uf == null ? void 0 : uf.resource) == null ? void 0 : ff.hideIndicator
-        }), ud && !ue.current.has(ud.id) && (rl.push(ud), we.current.push({ feature: ud, raw: Vu }), ue.current.add(ud.id)), uf && Nl.push(uf);
-      }), B !== "geojson" && (s == null || s(rl, Nl)), qi == null || qi();
+          hideIndicator: (hf = lf == null ? void 0 : lf.resource) == null ? void 0 : hf.hideIndicator
+        }), ud && !ue.current.has(ud.id) && (Nl.push(ud), we.current.push({ feature: ud, raw: Vu }), ue.current.add(ud.id)), lf && rl.push(lf);
+      }), B !== "geojson" && (s == null || s(Nl, rl)), qi == null || qi();
     },
     [o, tt, s, B, qi]
   ), ya = useRef({
@@ -82645,7 +82685,7 @@ function Resource({
     current: (bc = (mc = pa == null ? void 0 : pa.current) == null ? void 0 : mc.timeline) == null ? void 0 : bc.current
   }), uc = useCallback(
     (mu) => {
-      var rl, Nl;
+      var Nl, rl;
       if (mu.entities.values.forEach(
         (Vu) => requestAnimationFrame(() => {
           const ad = getTag(Vu);
@@ -82656,7 +82696,7 @@ function Resource({
           });
         })
       ), !Q) {
-        ya.current.current && ya.current.start && ya.current.stop && ((rl = pa == null ? void 0 : pa.current) == null || rl.commit({
+        ya.current.current && ya.current.start && ya.current.stop && ((Nl = pa == null ? void 0 : pa.current) == null || Nl.commit({
           cmd: "SET_TIME",
           payload: {
             start: ya.current.start,
@@ -82670,7 +82710,7 @@ function Resource({
         }));
         return;
       }
-      mu.clock && ((Nl = pa == null ? void 0 : pa.current) == null || Nl.commit({
+      mu.clock && ((rl = pa == null ? void 0 : pa.current) == null || rl.commit({
         cmd: "SET_TIME",
         payload: {
           start: JulianDate$1.toDate(mu.clock.startTime),
@@ -82886,29 +82926,29 @@ const BUILTIN_BOX_SIDE_PLANES = [
     cursor: "default"
     // grab | grabbing | default
   }), pa = useCallback((mu) => {
-    qi((rl) => ({ ...rl, ...mu }));
+    qi((Nl) => ({ ...Nl, ...mu }));
   }, []), fs = useCallback(
     (mu) => {
       if (!B || !W)
         return;
-      const rl = B.scene.pick(mu.position), Nl = getLayerId$1(rl);
-      if (Nl != null && Nl.startsWith(`${n}-scale-point`)) {
-        const Vu = Number(Nl.split("-").slice(-1)[0]);
+      const Nl = B.scene.pick(mu.position), rl = getLayerId$1(Nl);
+      if (rl != null && rl.startsWith(`${n}-scale-point`)) {
+        const Vu = Number(rl.split("-").slice(-1)[0]);
         pa({
           cursor: "nesw-resize",
           activeScalePointIndex: Vu,
           isScalePointClicked: !0
         });
       }
-      if (Nl != null && Nl.startsWith(`${n}-edge-draggable`)) {
-        const Vu = Number(Nl.split("-").slice(-1)[0]);
+      if (rl != null && rl.startsWith(`${n}-edge-draggable`)) {
+        const Vu = Number(rl.split("-").slice(-1)[0]);
         pa({
           cursor: "grabbing",
           activeEdgeIndex: Vu,
           isEdgeClicked: !0
         });
       }
-      if (Nl != null && Nl.startsWith(`${n}-plane`) && (j.current = !0, Q.current = Nl.endsWith("top") || Nl.endsWith("bottom")), j.current) {
+      if (rl != null && rl.startsWith(`${n}-plane`) && (j.current = !0, Q.current = rl.endsWith("top") || rl.endsWith("bottom")), j.current) {
         const Vu = getCamera(B);
         tt.current = Vu, updateMapController(B, !1), (!Qi.isScalePointClicked || !Qi.isEdgeClicked) && pa({
           cursor: "grabbing",
@@ -82934,38 +82974,38 @@ const BUILTIN_BOX_SIDE_PLANES = [
     async (mu) => {
       if (!j.current || !B || !W)
         return;
-      const rl = Cartesian3$1.fromDegrees((we == null ? void 0 : we[0]) || 0, (we == null ? void 0 : we[1]) || 0, we == null ? void 0 : we[2]);
+      const Nl = Cartesian3$1.fromDegrees((we == null ? void 0 : we[0]) || 0, (we == null ? void 0 : we[1]) || 0, we == null ? void 0 : we[2]);
       if (Q.current) {
-        const Nl = (we == null ? void 0 : we[2]) || 0, Vu = (() => {
+        const rl = (we == null ? void 0 : we[2]) || 0, Vu = (() => {
           if (!c) {
-            const of = Nl - ((bt == null ? void 0 : bt.height) || 0) / 2, yf = uc.current;
+            const of = rl - ((bt == null ? void 0 : bt.height) || 0) / 2, yf = uc.current;
             if (of < yf)
-              return Nl + (yf - of);
+              return rl + (yf - of);
           }
-        })(), ad = new Cartesian2$1(mu.startPosition.x, mu.startPosition.y), ud = new Cartesian2$1(mu.endPosition.x, mu.endPosition.y), uf = Cartesian2$1.subtract(
+        })(), ad = new Cartesian2$1(mu.startPosition.x, mu.startPosition.y), ud = new Cartesian2$1(mu.endPosition.x, mu.endPosition.y), lf = Cartesian2$1.subtract(
           ud,
           ad,
           new Cartesian2$1()
-        ), ff = new Cartesian3$1(0, 0, uf.y < 0 ? -1 : 1), { moveAmount: mf } = computeMoveAmount(
+        ), hf = new Cartesian3$1(0, 0, lf.y < 0 ? -1 : 1), { moveAmount: mf } = computeMoveAmount(
           B.scene,
           {
             startPosition: ad,
             endPosition: ud
           },
-          rl,
-          ff
-        ), hf = Cartesian3$1.multiplyByScalar(ff, mf, new Cartesian3$1());
+          Nl,
+          hf
+        ), ff = Cartesian3$1.multiplyByScalar(hf, mf, new Cartesian3$1());
         ue((of) => [
           (of == null ? void 0 : of[0]) || 0,
           (of == null ? void 0 : of[1]) || 0,
-          (Vu || (of == null ? void 0 : of[2]) || 0) + hf.z
+          (Vu || (of == null ? void 0 : of[2]) || 0) + ff.z
         ]);
       } else {
-        const Nl = mu.endPosition ? getLocationFromScreen(B.scene, mu.endPosition.x, mu.endPosition.y, !c) : void 0;
+        const rl = mu.endPosition ? getLocationFromScreen(B.scene, mu.endPosition.x, mu.endPosition.y, !c) : void 0;
         ue((Vu) => [
-          (Nl == null ? void 0 : Nl.lng) || 0,
-          (Nl == null ? void 0 : Nl.lat) || 0,
-          (c ? Vu == null ? void 0 : Vu[2] : Nl == null ? void 0 : Nl.height) || 0
+          (rl == null ? void 0 : rl.lng) || 0,
+          (rl == null ? void 0 : rl.lat) || 0,
+          (c ? Vu == null ? void 0 : Vu[2] : rl == null ? void 0 : rl.height) || 0
         ]), sampleTerrainHeight(B.scene, (we == null ? void 0 : we[0]) || 0, (we == null ? void 0 : we[1]) || 0).then((Vu) => {
           uc.current = Vu || 0;
         });
@@ -82974,22 +83014,22 @@ const BUILTIN_BOX_SIDE_PLANES = [
     [c, we, bt == null ? void 0 : bt.height, B, W]
   ), Xa = useCallback(
     ({ layerId: mu } = {}) => {
-      const rl = !Qi.isScalePointClicked && !Qi.isEdgeClicked && !j.current;
-      if (mu != null && mu.startsWith(`${n}-scale-point`) && rl) {
-        const Nl = Number(mu.split("-").slice(-1)[0]);
+      const Nl = !Qi.isScalePointClicked && !Qi.isEdgeClicked && !j.current;
+      if (mu != null && mu.startsWith(`${n}-scale-point`) && Nl) {
+        const rl = Number(mu.split("-").slice(-1)[0]);
         pa({
           cursor: "nesw-resize",
-          activeScalePointIndex: Nl
+          activeScalePointIndex: rl
         });
       }
-      if (mu != null && mu.startsWith(`${n}-edge-draggable`) && rl) {
-        const Nl = Number(mu.split("-").slice(-1)[0]);
+      if (mu != null && mu.startsWith(`${n}-edge-draggable`) && Nl) {
+        const rl = Number(mu.split("-").slice(-1)[0]);
         pa({
           cursor: "grab",
-          activeEdgeIndex: Nl
+          activeEdgeIndex: rl
         });
       }
-      mu != null && mu.startsWith(`${n}-plane`) && rl && pa({
+      mu != null && mu.startsWith(`${n}-plane`) && Nl && pa({
         cursor: "grab",
         activeBox: !0
       });
@@ -82997,14 +83037,14 @@ const BUILTIN_BOX_SIDE_PLANES = [
     [n, Qi.isEdgeClicked, Qi.isScalePointClicked, pa]
   ), zt = useCallback(
     ({ layerId: mu } = {}) => {
-      const rl = !Qi.isScalePointClicked && !Qi.isEdgeClicked && !j.current;
-      mu != null && mu.startsWith(`${n}-scale-point`) && rl && pa({
+      const Nl = !Qi.isScalePointClicked && !Qi.isEdgeClicked && !j.current;
+      mu != null && mu.startsWith(`${n}-scale-point`) && Nl && pa({
         cursor: "default",
         activeScalePointIndex: void 0
-      }), mu != null && mu.startsWith(`${n}-edge-draggable`) && rl && pa({
+      }), mu != null && mu.startsWith(`${n}-edge-draggable`) && Nl && pa({
         cursor: "default",
         activeEdgeIndex: void 0
-      }), mu != null && mu.startsWith(`${n}-plane`) && rl && pa({
+      }), mu != null && mu.startsWith(`${n}-plane`) && Nl && pa({
         cursor: "default",
         activeBox: !1
       });
@@ -83012,24 +83052,24 @@ const BUILTIN_BOX_SIDE_PLANES = [
     [n, Qi.isEdgeClicked, Qi.isScalePointClicked, pa]
   ), ot = useRef(), da = useCallback(
     (mu) => {
-      const rl = B == null ? void 0 : B.scene.pick(mu.endPosition);
-      if (ot.current !== rl) {
+      const Nl = B == null ? void 0 : B.scene.pick(mu.endPosition);
+      if (ot.current !== Nl) {
         if (ot.current) {
-          const Nl = getLayerId$1(ot.current);
-          zt({ layerId: Nl }), zt();
+          const rl = getLayerId$1(ot.current);
+          zt({ layerId: rl }), zt();
         }
-        if (rl) {
-          const Nl = getLayerId$1(rl);
-          Xa({ layerId: Nl }), Xa();
+        if (Nl) {
+          const rl = getLayerId$1(Nl);
+          Xa({ layerId: rl }), Xa();
         }
       }
-      rc(mu), ot.current = rl;
+      rc(mu), ot.current = Nl;
     },
     [Xa, zt, rc, B == null ? void 0 : B.scene]
   ), Va = useCallback(
     (mu) => {
-      var rl, Nl;
-      if ((rl = mu.layerId) != null && rl.startsWith(`${n}-scale-point`) && mu.scale) {
+      var Nl, rl;
+      if ((Nl = mu.layerId) != null && Nl.startsWith(`${n}-scale-point`) && mu.scale) {
         const Vu = mu.scale;
         yi((ad) => ({
           ...ad,
@@ -83038,7 +83078,7 @@ const BUILTIN_BOX_SIDE_PLANES = [
           length: Vu.length
         })), ue([Vu.location.lng, Vu.location.lat, Vu.location.height]);
       }
-      if ((Nl = mu.layerId) != null && Nl.startsWith(`${n}-edge-draggable`) && mu.rotate) {
+      if ((rl = mu.layerId) != null && rl.startsWith(`${n}-edge-draggable`) && mu.rotate) {
         const Vu = mu.rotate;
         yi((ad) => ({
           ...ad,
@@ -83259,33 +83299,37 @@ const useDrawClipping = ({
       var da;
       const ot = (da = W == null ? void 0 : W.current) == null ? void 0 : da.layer;
       if ((ot == null ? void 0 : ot.type) === "simple" && (zt != null && zt.feature)) {
-        const Va = zt.raw, Fc = getTag(Va), mc = c && !(Va instanceof Model$1) ? convertCesium3DTileFeatureProperties(Va) : {}, bc = T ? h.current.includes((Fc == null ? void 0 : Fc.featureId) ?? "") : Fc == null ? void 0 : Fc.isFeatureSelected, mu = p(ot, { ...zt == null ? void 0 : zt.feature, properties: mc }), rl = mu == null ? void 0 : mu["3dtiles"];
-        return COMMON_STYLE_PROPERTIES.forEach(({ name: Nl, convert: Vu }) => {
-          var ud, uf;
-          if (Nl === "color") {
+        const Va = zt.raw, Fc = getTag(Va), mc = c && !(Va instanceof Model$1) ? convertCesium3DTileFeatureProperties(Va) : {}, bc = T ? h.current.includes((Fc == null ? void 0 : Fc.featureId) ?? "") : Fc == null ? void 0 : Fc.isFeatureSelected, mu = c && !(Va instanceof Model$1) ? convertCesium3DTileFeatureMetaData(Va) : void 0, Nl = p(ot, {
+          ...zt == null ? void 0 : zt.feature,
+          properties: mc,
+          ...mu ? { metaData: mu } : {}
+        }), rl = Nl == null ? void 0 : Nl["3dtiles"];
+        return COMMON_STYLE_PROPERTIES.forEach(({ name: Vu, convert: ad }) => {
+          var lf, hf;
+          if (Vu === "color") {
             if (bc) {
-              Va.color = typeof ((ud = ot["3dtiles"]) == null ? void 0 : ud.selectedFeatureColor) == "string" ? toColor((uf = ot["3dtiles"]) == null ? void 0 : uf.selectedFeatureColor) ?? Va.color : Va.color;
+              Va.color = typeof ((lf = ot["3dtiles"]) == null ? void 0 : lf.selectedFeatureColor) == "string" ? toColor((hf = ot["3dtiles"]) == null ? void 0 : hf.selectedFeatureColor) ?? Va.color : Va.color;
               return;
             }
             Va.color = DEFAULT_FEATURE_COLOR;
           }
-          const ad = convertStyle(rl == null ? void 0 : rl[Nl], Vu);
-          ad !== void 0 && (Va[Nl] = ad);
-        }), Va instanceof Cesium3DTilePointFeature && POINT_STYLE_PROPERTIES.forEach(({ name: Nl, convert: Vu }) => {
-          const ad = convertStyle(rl == null ? void 0 : rl[Nl], Vu);
-          ad !== void 0 && (Va[Nl] = ad);
+          const ud = convertStyle(rl == null ? void 0 : rl[Vu], ad);
+          ud !== void 0 && (Va[Vu] = ud);
+        }), Va instanceof Cesium3DTilePointFeature && POINT_STYLE_PROPERTIES.forEach(({ name: Vu, convert: ad }) => {
+          const ud = convertStyle(rl == null ? void 0 : rl[Vu], ad);
+          ud !== void 0 && (Va[Vu] = ud);
         }), "style" in Va && (Va.style = new Cesium3DTileStyle(
           // TODO: Convert value if it's necessary
-          MODEL_STYLE_PROPERTIES.reduce((Nl, { name: Vu, convert: ad }) => {
-            const ud = convertStyle(rl == null ? void 0 : rl[Vu], ad);
-            return ud === void 0 ? Nl : { ...Nl, [Vu]: ud };
+          MODEL_STYLE_PROPERTIES.reduce((Vu, { name: ad, convert: ud }) => {
+            const lf = convertStyle(rl == null ? void 0 : rl[ad], ud);
+            return lf === void 0 ? Vu : { ...Vu, [ad]: lf };
           }, {})
         )), attachTag(zt.raw, {
           layerId: j,
           featureId: zt.feature.id,
-          computedFeature: mu,
+          computedFeature: Nl,
           isFeatureSelected: Fc == null ? void 0 : Fc.isFeatureSelected
-        }), mu;
+        }), Nl;
       }
     },
     [p, j, c, T, h]
@@ -83419,7 +83463,7 @@ const useDrawClipping = ({
     direction: Va = "inside",
     builtinBoxProps: Fc,
     allowEnterGround: mc
-  } = useClippingBox({ clipping: bt, boxId: n }), [bc, mu] = useState(), { url: rl, type: Nl, idProperty: Vu, googleMapApiKey: ad } = useData(d), ud = !Qi && !!Vu, [uf, ff] = useState(!1), mf = useRef(ot), hf = useMemo(() => {
+  } = useClippingBox({ clipping: bt, boxId: n }), [bc, mu] = useState(), { url: Nl, type: rl, idProperty: Vu, googleMapApiKey: ad } = useData(d), ud = !Qi && !!Vu, [lf, hf] = useState(!1), mf = useRef(ot), ff = useMemo(() => {
     var vf, Gf;
     return (!((vf = mf.current) != null && vf.length) || !((Gf = mf.current) != null && Gf.every(
       (Wf, Uf) => {
@@ -83429,7 +83473,7 @@ const useDrawClipping = ({
     ))) && (mf.current = ot), mf.current;
   }, [ot]), of = Va === "inside" ? -1 : 1, [yf, Tf] = useState(
     () => new ClippingPlaneCollection({
-      planes: hf == null ? void 0 : hf.map(
+      planes: ff == null ? void 0 : ff.map(
         (vf) => {
           var Gf, Wf, Uf;
           return new ClippingPlane(
@@ -83447,7 +83491,7 @@ const useDrawClipping = ({
     () => () => {
       Tf(
         new ClippingPlaneCollection({
-          planes: hf == null ? void 0 : hf.map(
+          planes: ff == null ? void 0 : ff.map(
             (vf) => {
               var Gf, Wf, Uf;
               return new ClippingPlane(
@@ -83470,7 +83514,7 @@ const useDrawClipping = ({
     tilesetRef: G,
     viewer: L,
     clippingPlanes: yf,
-    isTilesetReady: uf
+    isTilesetReady: lf
   }), [af] = useState(() => new TilesetFeatureIndex()), hd = useCallback(
     (vf) => {
       vf != null && vf.cesiumElement && attachTag(vf.cesiumElement, {
@@ -83484,7 +83528,7 @@ const useDrawClipping = ({
   Zu.current = yi;
   const [Ad] = useState(() => /* @__PURE__ */ new Map());
   useEffect(() => {
-    !G.current || !ud || !uf || Object.assign(G.current, {
+    !G.current || !ud || !lf || Object.assign(G.current, {
       onSelectFeature: (vf) => {
         const Gf = getTag(vf);
         Gf != null && Gf.featureId && (rd.current.push(Gf.featureId), Ad.set(Gf.featureId, vf.color)), Zu.current && (vf.color = toColor(Zu.current) ?? vf.color);
@@ -83496,7 +83540,7 @@ const useDrawClipping = ({
         )), vf.color = Ad.get((Gf == null ? void 0 : Gf.featureId) ?? "") ?? DEFAULT_FEATURE_COLOR;
       }
     });
-  }, [Ad, af, ud, uf]), useFeature({
+  }, [Ad, af, ud, lf]), useFeature({
     id: t,
     tileset: G,
     layer: d,
@@ -83507,7 +83551,7 @@ const useDrawClipping = ({
     featureIndex: af,
     selectedFeatureIdsRef: rd,
     shouldUseFeatureIndex: ud,
-    isTilesetReady: uf
+    isTilesetReady: lf
   });
   const [cf, sf] = useState(0), nf = useRef(!1), df = useCallback(
     (vf) => {
@@ -83522,7 +83566,7 @@ const useDrawClipping = ({
       return;
     const vf = uc || (ya ? [ya.lng, ya.lat, ya.height ?? 0] : void 0), Gf = Cartesian3$1.fromDegrees((vf == null ? void 0 : vf[0]) || 0, (vf == null ? void 0 : vf[1]) || 0, (vf == null ? void 0 : vf[2]) || 0);
     (async () => {
-      if (!G.current || !uf)
+      if (!G.current || !lf)
         return;
       const Uf = G.current.clippingPlanesOriginMatrix.clone(), qf = new Cartesian3$1(qi || 100, fs || 100, pa || 100);
       if (!mc) {
@@ -83550,13 +83594,13 @@ const useDrawClipping = ({
     mc,
     cf,
     bt == null ? void 0 : bt.draw,
-    uf
+    lf
   ]), useEffect(() => {
     bt != null && bt.draw || (yf.enabled = da);
   }, [yf, da, bt == null ? void 0 : bt.draw]), useEffect(() => {
     bt != null && bt.draw || (yf.unionClippingRegions = Va === "outside");
   }, [yf, Va, bt == null ? void 0 : bt.draw]), useEffect(() => {
-    bt != null && bt.draw || (yf.removeAll(), hf == null || hf.forEach(
+    bt != null && bt.draw || (yf.removeAll(), ff == null || ff.forEach(
       (vf) => {
         var Gf, Wf, Uf;
         return yf.add(
@@ -83567,7 +83611,7 @@ const useDrawClipping = ({
         );
       }
     ));
-  }, [hf, yf, of, bt == null ? void 0 : bt.draw]), useEffect(() => {
+  }, [ff, yf, of, bt == null ? void 0 : bt.draw]), useEffect(() => {
     if (!tt) {
       mu(void 0);
       return;
@@ -83577,15 +83621,15 @@ const useDrawClipping = ({
       vf.ok && mu(new Cesium3DTileStyle(await vf.json()));
     })();
   }, [tt]);
-  const xf = useMemo(() => Nl !== "google-photorealistic" || !o ? null : (async () => {
+  const xf = useMemo(() => rl !== "google-photorealistic" || !o ? null : (async () => {
     try {
       return (await createGooglePhotorealistic3DTileset(ad)).resource;
     } catch (Gf) {
       throw console.error(`Error loading Photorealistic 3D Tiles tileset: ${Gf}`), Gf;
     }
-  })(), [Nl, o, ad]), pf = useMemo(() => Nl === "osm-buildings" && o ? IonResource.fromAssetId(96188, {
+  })(), [rl, o, ad]), pf = useMemo(() => rl === "osm-buildings" && o ? IonResource.fromAssetId(96188, {
     accessToken: h == null ? void 0 : h.cesiumIonAccessToken
-  }) : xf && o ? xf : Nl === "3dtiles" && o ? rl ?? Q : null, [Nl, o, h == null ? void 0 : h.cesiumIonAccessToken, xf, rl, Q]), Ef = useMemo(() => {
+  }) : xf && o ? xf : rl === "3dtiles" && o ? Nl ?? Q : null, [rl, o, h == null ? void 0 : h.cesiumIonAccessToken, xf, Nl, Q]), Ef = useMemo(() => {
     var qf, tp, Hf, np, ep, rp, ap, wf, rf, Cf;
     if (!(s != null && s.specularEnvironmentMaps) && !(s != null && s.sphericalHarmonicCoefficients) && !((tp = (qf = c == null ? void 0 : c.scene) == null ? void 0 : qf.imageBasedLighting) != null && tp.specularEnvironmentMaps) && !((np = (Hf = c == null ? void 0 : c.scene) == null ? void 0 : Hf.imageBasedLighting) != null && np.sphericalHarmonicCoefficients))
       return;
@@ -83603,13 +83647,13 @@ const useDrawClipping = ({
     (kf = (jf = c == null ? void 0 : c.scene) == null ? void 0 : jf.imageBasedLighting) == null ? void 0 : kf.intensity
   ]), If = useCallback(
     (vf) => {
-      ff(!0), T == null || T({ properties: vf.properties }), W == null || W({ layerId: j.current });
+      hf(!0), T == null || T({ properties: vf.properties }), W == null || W({ layerId: j.current });
     },
     [T, W]
   );
   return useEffect(() => (B == null || B(), () => {
     B == null || B();
-  }), [Nl, B]), {
+  }), [rl, B]), {
     tilesetUrl: pf,
     ref: hd,
     style: bc,
@@ -84867,7 +84911,8 @@ function useEngineRef(t, n) {
           return {
             type: "feature",
             id: L.featureId,
-            properties: convertCesium3DTileFeatureProperties(T)
+            properties: convertCesium3DTileFeatureProperties(T),
+            metaData: convertCesium3DTileFeatureMetaData(T)
           };
       }
     },
@@ -84905,7 +84950,8 @@ function useEngineRef(t, n) {
           return L.computedFeature ?? {
             type: "computedFeature",
             id: L.featureId,
-            properties: convertCesium3DTileFeatureProperties(T)
+            properties: convertCesium3DTileFeatureProperties(T),
+            metaData: convertCesium3DTileFeatureMetaData(T)
           };
       }
     },
@@ -85593,7 +85639,7 @@ const useIBL = ({
 }) => {
   var h, p, y, T, L, G, W, B, j, Q, tt;
   const o = useMemo(() => {
-    var ue, bt, yi, Qi, qi, pa, fs, ya, uc, rc, Xa, zt, ot, da, Va, Fc, mc, bc, mu, rl, Nl, Vu, ad, ud, uf, ff, mf;
+    var ue, bt, yi, Qi, qi, pa, fs, ya, uc, rc, Xa, zt, ot, da, Va, Fc, mc, bc, mu, Nl, rl, Vu, ad, ud, lf, hf, mf;
     let we;
     return ((bt = (ue = n == null ? void 0 : n.scene) == null ? void 0 : ue.light) == null ? void 0 : bt.type) === "sunLight" ? we = new SunLight({
       color: (Qi = (yi = n.scene) == null ? void 0 : yi.light) != null && Qi.color ? Color$3.fromCssColorString(n.scene.light.color) : void 0,
@@ -85605,8 +85651,8 @@ const useIBL = ({
         ((mc = (Fc = (Va = n == null ? void 0 : n.scene) == null ? void 0 : Va.light) == null ? void 0 : Fc.direction) == null ? void 0 : mc[2]) ?? 0
       ),
       color: (mu = (bc = n.scene) == null ? void 0 : bc.light) != null && mu.color ? Color$3.fromCssColorString(n.scene.light.color) : void 0,
-      intensity: (Nl = (rl = n.scene) == null ? void 0 : rl.light) == null ? void 0 : Nl.intensity
-    }) : (we = (ad = (Vu = t.current) == null ? void 0 : Vu.cesiumElement) == null ? void 0 : ad.scene.light, we && (we.color = (uf = (ud = n == null ? void 0 : n.scene) == null ? void 0 : ud.light) != null && uf.color ? Color$3.fromCssColorString(n.scene.light.color) : we.color, we.intensity = (mf = (ff = n == null ? void 0 : n.scene) == null ? void 0 : ff.light) != null && mf.intensity ? n.scene.light.intensity : we.intensity)), we;
+      intensity: (rl = (Nl = n.scene) == null ? void 0 : Nl.light) == null ? void 0 : rl.intensity
+    }) : (we = (ad = (Vu = t.current) == null ? void 0 : Vu.cesiumElement) == null ? void 0 : ad.scene.light, we && (we.color = (lf = (ud = n == null ? void 0 : n.scene) == null ? void 0 : ud.light) != null && lf.color ? Color$3.fromCssColorString(n.scene.light.color) : we.color, we.intensity = (mf = (hf = n == null ? void 0 : n.scene) == null ? void 0 : hf.light) != null && mf.intensity ? n.scene.light.intensity : we.intensity)), we;
   }, [
     t,
     (p = (h = n == null ? void 0 : n.scene) == null ? void 0 : h.light) == null ? void 0 : p.type,
@@ -85671,11 +85717,11 @@ const useIBL = ({
     featureFlags: p
   });
   useEffect(() => {
-    var Zf, Kf, ip, dp, hp, mp, gp, $c, tf, lf, bf, Of, Ff, Mf;
+    var Zf, Kf, ip, dp, hp, mp, gp, $c, tf, uf, bf, Of, Ff, Mf;
     const wf = (Kf = (Zf = rc == null ? void 0 : rc.current) == null ? void 0 : Zf.cesiumElement) == null ? void 0 : Kf.shadowMap;
     if (!wf)
       return;
-    wf.softShadows = ((hp = (dp = (ip = n == null ? void 0 : n.scene) == null ? void 0 : ip.shadow) == null ? void 0 : dp.shadowMap) == null ? void 0 : hp.softShadows) ?? !1, wf.darkness = (($c = (gp = (mp = n == null ? void 0 : n.scene) == null ? void 0 : mp.shadow) == null ? void 0 : gp.shadowMap) == null ? void 0 : $c.darkness) ?? 0.3, wf.size = ((bf = (lf = (tf = n == null ? void 0 : n.scene) == null ? void 0 : tf.shadow) == null ? void 0 : lf.shadowMap) == null ? void 0 : bf.size) ?? 2048, wf.maximumDistance = ((Mf = (Ff = (Of = n == null ? void 0 : n.scene) == null ? void 0 : Of.shadow) == null ? void 0 : Ff.shadowMap) == null ? void 0 : Mf.maximumDistance) ?? 5e3, wf.fadingEnabled = !0, wf.normalOffset = !0;
+    wf.softShadows = ((hp = (dp = (ip = n == null ? void 0 : n.scene) == null ? void 0 : ip.shadow) == null ? void 0 : dp.shadowMap) == null ? void 0 : hp.softShadows) ?? !1, wf.darkness = (($c = (gp = (mp = n == null ? void 0 : n.scene) == null ? void 0 : mp.shadow) == null ? void 0 : gp.shadowMap) == null ? void 0 : $c.darkness) ?? 0.3, wf.size = ((bf = (uf = (tf = n == null ? void 0 : n.scene) == null ? void 0 : tf.shadow) == null ? void 0 : uf.shadowMap) == null ? void 0 : bf.size) ?? 2048, wf.maximumDistance = ((Mf = (Ff = (Of = n == null ? void 0 : n.scene) == null ? void 0 : Of.shadow) == null ? void 0 : Ff.shadowMap) == null ? void 0 : Mf.maximumDistance) ?? 5e3, wf.fadingEnabled = !0, wf.normalOffset = !0;
     const rf = {
       polygonOffsetFactor: 1.1,
       polygonOffsetUnits: 4,
@@ -85719,16 +85765,16 @@ const useIBL = ({
       return;
     const Vf = getTag(Cf);
     if (Cf instanceof Entity$2 && !(Vf != null && Vf.hideIndicator) ? wf.selectedEntity = Cf : wf.selectedEntity = void 0, da.current = Cf, !Cf && (s != null && s.featureId)) {
-      const tf = [], lf = (Kf = h == null ? void 0 : h.current) == null ? void 0 : Kf.findAll(
+      const tf = [], uf = (Kf = h == null ? void 0 : h.current) == null ? void 0 : Kf.findAll(
         (bf) => {
           var Of, Ff;
           return bf.type === "simple" && !!((Of = bf.data) != null && Of.type) && tf.includes((Ff = bf.data) == null ? void 0 : Ff.type);
         }
       );
-      if (lf != null && lf.length) {
+      if (uf != null && uf.length) {
         const [bf, Of] = (() => {
           var Ff;
-          for (const Mf of lf) {
+          for (const Mf of uf) {
             const Lf = (Ff = Mf.computed) == null ? void 0 : Ff.features.find(
               (Nf) => Nf.id !== (s == null ? void 0 : s.featureId)
             );
@@ -85743,16 +85789,16 @@ const useIBL = ({
       if (Cf && Cf instanceof Cesium3DTileFeature) {
         const tf = getTag(Cf);
         if (tf) {
-          const lf = tileProperties(Cf);
+          const uf = tileProperties(Cf);
           Q == null || Q(
             tf.layerId,
             String(tf.featureId),
-            lf.length ? {
+            uf.length ? {
               defaultInfobox: {
                 title: Cf.getProperty("name"),
                 content: {
                   type: "table",
-                  value: lf
+                  value: uf
                 }
               }
             } : void 0,
@@ -85762,7 +85808,7 @@ const useIBL = ({
         return;
       }
       if (Cf) {
-        const tf = Vf != null && Vf.layerId ? ((ip = h == null ? void 0 : h.current) == null ? void 0 : ip.overriddenLayers().find((lf) => lf.id === Vf.layerId)) ?? ((dp = h == null ? void 0 : h.current) == null ? void 0 : dp.findById(Vf.layerId)) : void 0;
+        const tf = Vf != null && Vf.layerId ? ((ip = h == null ? void 0 : h.current) == null ? void 0 : ip.overriddenLayers().find((uf) => uf.id === Vf.layerId)) ?? ((dp = h == null ? void 0 : h.current) == null ? void 0 : dp.findById(Vf.layerId)) : void 0;
         Q == null || Q(
           Vf == null ? void 0 : Vf.layerId,
           Vf == null ? void 0 : Vf.featureId,
@@ -85846,9 +85892,9 @@ const useIBL = ({
         mc(rf, Cf, Vf);
       });
     }), wf;
-  }, [mc, bc]), rl = useCallback(
+  }, [mc, bc]), Nl = useCallback(
     async (wf, rf) => {
-      var Kf, ip, dp, hp, mp, gp, $c, tf, lf, bf, Of, Ff, Mf, Lf;
+      var Kf, ip, dp, hp, mp, gp, $c, tf, uf, bf, Of, Ff, Mf, Lf;
       if ((Kf = mu.click) == null || Kf.call(mu, wf, rf), !(p & FEATURE_FLAGS.SINGLE_SELECTION))
         return;
       const Cf = (ip = rc.current) == null ? void 0 : ip.cesiumElement;
@@ -85913,7 +85959,7 @@ const useIBL = ({
             const sp = (Ap = lp == null ? void 0 : lp.data) == null ? void 0 : Ap.appearanceType;
             return sp && ((ng = (Om = (Qp = lp == null ? void 0 : lp.data) == null ? void 0 : Qp.feature) == null ? void 0 : Om[sp]) == null ? void 0 : ng.show) !== !1;
           }), Cp = ($c = Jf == null ? void 0 : Jf.data) == null ? void 0 : $c.appearanceType;
-          if (Cp && ((bf = (lf = (tf = Jf == null ? void 0 : Jf.data) == null ? void 0 : tf.feature) == null ? void 0 : lf[Cp]) == null ? void 0 : bf.show) !== !1) {
+          if (Cp && ((bf = (uf = (tf = Jf == null ? void 0 : Jf.data) == null ? void 0 : tf.feature) == null ? void 0 : uf[Cp]) == null ? void 0 : bf.show) !== !1) {
             const lp = getTag(Jf.imageryLayer), sp = Jf.position;
             sp && requestAnimationFrame(() => {
               lp != null && lp.hideIndicator || (Cf.selectedEntity = new Entity$2({
@@ -85964,7 +86010,7 @@ const useIBL = ({
     const wf = (rf = rc.current) == null ? void 0 : rf.cesiumElement;
     !wf || wf.isDestroyed() || wf.scene.requestRender();
   });
-  const Nl = useCallback(() => {
+  const rl = useCallback(() => {
     var rf;
     const wf = (rf = rc.current) == null ? void 0 : rf.cesiumElement;
     !wf || wf.isDestroyed() || wf.scene.requestRender();
@@ -86029,7 +86075,7 @@ const useIBL = ({
       }
     }));
   }, [o, y]);
-  const { sceneLight: uf, sceneBackgroundColor: ff, sceneMsaaSamples: mf, sceneMode: hf } = useViewerProperty({
+  const { sceneLight: lf, sceneBackgroundColor: hf, sceneMsaaSamples: mf, sceneMode: ff } = useViewerProperty({
     property: n,
     cesium: rc
   });
@@ -86065,17 +86111,17 @@ const useIBL = ({
     mouseEventHandles: mu,
     layerSelectWithRectEventHandlers: ot,
     context: ud,
-    sceneLight: uf,
-    sceneBackgroundColor: ff,
+    sceneLight: lf,
+    sceneBackgroundColor: hf,
     sceneMsaaSamples: mf,
-    sceneMode: hf,
+    sceneMode: ff,
     cameraViewBoundaries: of,
     cameraViewOuterBoundaries: yf,
     cameraViewBoundariesMaterial: Tf,
     handleCameraChange: _f,
     handleCameraMoveEnd: hc,
-    handleUpdate: Nl,
-    handleClick: rl,
+    handleUpdate: rl,
+    handleClick: Nl,
     handleMount: rd,
     handleUnmount: Zu,
     handleTilesChange: Ad,
@@ -91908,21 +91954,21 @@ const Cesium = ({
   onLayerLoad: ot,
   onCreditsUpdate: da
 }, Va) => {
-  var rd, Zu, Ad, cf, sf, nf, df, xf, pf, Ef, If, Af, Yf, Sf, Rf, jf, kf, vf, Gf, Wf, Uf, qf, tp, Hf, np, ep, rp, ap, wf, rf, Cf, Vf, Zf, Kf, ip, dp, hp, mp, gp, $c, tf, lf;
+  var rd, Zu, Ad, cf, sf, nf, df, xf, pf, Ef, If, Af, Yf, Sf, Rf, jf, kf, vf, Gf, Wf, Uf, qf, tp, Hf, np, ep, rp, ap, wf, rf, Cf, Vf, Zf, Kf, ip, dp, hp, mp, gp, $c, tf, uf;
   const {
     cesium: Fc,
     mouseEventHandles: mc,
     cesiumIonAccessToken: bc,
     context: mu,
-    layerSelectWithRectEventHandlers: rl,
-    sceneLight: Nl,
+    layerSelectWithRectEventHandlers: Nl,
+    sceneLight: rl,
     sceneBackgroundColor: Vu,
     sceneMsaaSamples: ad,
     sceneMode: ud,
-    cameraViewBoundaries: uf,
-    cameraViewOuterBoundaries: ff,
+    cameraViewBoundaries: lf,
+    cameraViewOuterBoundaries: hf,
     cameraViewBoundariesMaterial: mf,
-    handleCameraChange: hf,
+    handleCameraChange: ff,
     handleCameraMoveEnd: of,
     handleUpdate: yf,
     handleClick: Tf,
@@ -92022,7 +92068,7 @@ const Cesium = ({
             Ma$1,
             {
               type: ScreenSpaceEventType.LEFT_DOWN,
-              action: rl.start.handler
+              action: Nl.start.handler
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -92030,14 +92076,14 @@ const Cesium = ({
             {
               type: ScreenSpaceEventType.LEFT_DOWN,
               modifier: KeyboardEventModifier.SHIFT,
-              action: rl.start.shift
+              action: Nl.start.shift
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             Ma$1,
             {
               type: ScreenSpaceEventType.MOUSE_MOVE,
-              action: rl.move.handler
+              action: Nl.move.handler
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -92045,14 +92091,14 @@ const Cesium = ({
             {
               type: ScreenSpaceEventType.MOUSE_MOVE,
               modifier: KeyboardEventModifier.SHIFT,
-              action: rl.move.shift
+              action: Nl.move.shift
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             Ma$1,
             {
               type: ScreenSpaceEventType.LEFT_UP,
-              action: rl.end.handler
+              action: Nl.end.handler
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -92060,7 +92106,7 @@ const Cesium = ({
             {
               type: ScreenSpaceEventType.LEFT_UP,
               modifier: KeyboardEventModifier.SHIFT,
-              action: rl.end.shift
+              action: Nl.end.shift
             }
           )
         ] }),
@@ -92075,23 +92121,23 @@ const Cesium = ({
           Ps$1,
           {
             percentageChanged: 0.2,
-            onChange: hf,
+            onChange: ff,
             onMoveEnd: of
           }
         ),
-        uf && ((Ef = (pf = o == null ? void 0 : o.camera) == null ? void 0 : pf.limiter) == null ? void 0 : Ef.showHelper) && /* @__PURE__ */ jsxRuntimeExports.jsx(Is$1, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+        lf && ((Ef = (pf = o == null ? void 0 : o.camera) == null ? void 0 : pf.limiter) == null ? void 0 : Ef.showHelper) && /* @__PURE__ */ jsxRuntimeExports.jsx(Is$1, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(
           ua$1,
           {
-            positions: uf,
+            positions: lf,
             width: 1,
             material: Color$3.RED,
             arcType: ArcType$2.RHUMB
           }
         ) }),
-        ff && ((Af = (If = o == null ? void 0 : o.camera) == null ? void 0 : If.limiter) == null ? void 0 : Af.showHelper) && /* @__PURE__ */ jsxRuntimeExports.jsx(Is$1, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+        hf && ((Af = (If = o == null ? void 0 : o.camera) == null ? void 0 : If.limiter) == null ? void 0 : Af.showHelper) && /* @__PURE__ */ jsxRuntimeExports.jsx(Is$1, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(
           ua$1,
           {
-            positions: ff,
+            positions: hf,
             width: 1,
             material: mf,
             arcType: ArcType$2.RHUMB
@@ -92101,7 +92147,7 @@ const Cesium = ({
           $a$1,
           {
             backgroundColor: Vu,
-            light: Nl,
+            light: rl,
             mode: ud,
             msaaSamples: ad,
             useDepthPicking: !1,
@@ -92139,7 +92185,7 @@ const Cesium = ({
             ...AMBIENT_OCCLUSION_QUALITY[((dp = (ip = o == null ? void 0 : o.render) == null ? void 0 : ip.ambientOcclusion) == null ? void 0 : dp.quality) || "low"],
             enabled: !!((mp = (hp = o == null ? void 0 : o.render) == null ? void 0 : hp.ambientOcclusion) != null && mp.enabled),
             intensity: (($c = (gp = o == null ? void 0 : o.render) == null ? void 0 : gp.ambientOcclusion) == null ? void 0 : $c.intensity) ?? 100,
-            outputType: (lf = (tf = o == null ? void 0 : o.render) == null ? void 0 : tf.ambientOcclusion) != null && lf.ambientOcclusionOnly ? AmbientOcclusionOutputType.Occlusion : null
+            outputType: (uf = (tf = o == null ? void 0 : o.render) == null ? void 0 : tf.ambientOcclusion) != null && uf.ambientOcclusionOnly ? AmbientOcclusionOutputType.Occlusion : null
           }
         )
       ]
@@ -92263,9 +92309,9 @@ function useHooks({
   }, []), bc = useCallback((Sf) => {
     var Rf;
     (Rf = Fc.current) == null || Rf.call(Fc, Sf);
-  }, []), mu = useRef(), rl = useCallback((Sf) => {
+  }, []), mu = useRef(), Nl = useCallback((Sf) => {
     mu.current = Sf;
-  }, []), Nl = useCallback((Sf) => {
+  }, []), rl = useCallback((Sf) => {
     var Rf;
     (Rf = mu.current) == null || Rf.call(mu, Sf);
   }, []), Vu = useRef(), ad = useCallback((Sf) => {
@@ -92273,16 +92319,16 @@ function useHooks({
   }, []), ud = useCallback((Sf) => {
     var Rf;
     (Rf = Vu.current) == null || Rf.call(Vu, Sf);
-  }, []), uf = useRef(), ff = useCallback((Sf) => {
-    uf.current = Sf;
+  }, []), lf = useRef(), hf = useCallback((Sf) => {
+    lf.current = Sf;
   }, []), mf = useCallback((Sf) => {
     var Rf;
-    (Rf = uf.current) == null || Rf.call(uf, Sf);
-  }, []), hf = useRef(), of = useCallback((Sf) => {
-    hf.current = Sf;
+    (Rf = lf.current) == null || Rf.call(lf, Sf);
+  }, []), ff = useRef(), of = useCallback((Sf) => {
+    ff.current = Sf;
   }, []), yf = useCallback((Sf) => {
     var Rf;
-    (Rf = hf.current) == null || Rf.call(hf, Sf);
+    (Rf = ff.current) == null || Rf.call(ff, Sf);
   }, []), Tf = useRef([]), _f = useCallback((Sf) => {
     Tf.current.push(Sf);
   }, []), hc = useCallback((Sf) => {
@@ -92333,10 +92379,10 @@ function useHooks({
       onSketchPluginFeatureDelete: Ad,
       onSketchTypeChange: nf,
       onLayerVisibility: mc,
-      onLayerLoad: rl,
+      onLayerLoad: Nl,
       onLayerEdit: da,
       onLayerSelectWithRectStart: ad,
-      onLayerSelectWithRectMove: ff,
+      onLayerSelectWithRectMove: hf,
       onLayerSelectWithRectEnd: of
     }),
     [
@@ -92352,9 +92398,9 @@ function useHooks({
       Ad,
       nf,
       mc,
-      rl,
+      Nl,
       ad,
-      ff,
+      hf,
       of
     ]
   ), Yf = useMemo(
@@ -92389,7 +92435,7 @@ function useHooks({
     handleSketchPluginFeatureDelete: cf,
     handleSketchTypeChange: df,
     handleLayerVisibility: bc,
-    handleLayerLoad: Nl,
+    handleLayerLoad: rl,
     handleLayerSelectWithRectStart: ud,
     handleLayerSelectWithRectMove: mf,
     handleLayerSelectWithRectEnd: yf
@@ -92447,15 +92493,15 @@ const CoreVisualizer = memo$1(
         camera: mc,
         featureFlags: bc,
         isLayerDragging: mu,
-        timelineManagerRef: rl,
-        cameraForceHorizontalRoll: Nl,
+        timelineManagerRef: Nl,
+        cameraForceHorizontalRoll: rl,
         coreContextValue: Vu,
         containerStyle: ad,
         overriddenInteractionMode: ud,
-        handleLayerSelect: uf,
-        handleLayerDrag: ff,
+        handleLayerSelect: lf,
+        handleLayerDrag: hf,
         handleLayerDrop: mf,
-        handleLayerEdit: hf,
+        handleLayerEdit: ff,
         handleCameraChange: of,
         handleInteractionModeChange: yf,
         handleSketchPluginFeatureCreate: Tf,
@@ -92493,7 +92539,7 @@ const CoreVisualizer = memo$1(
             layers: c,
             engines,
             camera: mc,
-            cameraForceHorizontalRoll: Nl,
+            cameraForceHorizontalRoll: rl,
             clusters: d,
             hiddenLayers: y,
             isLayerDragging: mu,
@@ -92507,14 +92553,14 @@ const CoreVisualizer = memo$1(
             time: L,
             small: h,
             ready: p,
-            timelineManagerRef: rl,
+            timelineManagerRef: Nl,
             interactionMode: ud,
             selectedFeature: Fc,
             onCameraChange: of,
-            onLayerDrag: ff,
+            onLayerDrag: hf,
             onLayerDrop: mf,
-            onLayerSelect: uf,
-            onLayerEdit: hf,
+            onLayerSelect: lf,
+            onLayerEdit: ff,
             overrideInteractionMode: yf,
             onSketchFeatureCreate: ya,
             onSketchPluginFeatureCreate: Tf,
