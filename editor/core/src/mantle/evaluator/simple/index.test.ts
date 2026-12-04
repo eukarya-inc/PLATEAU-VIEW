@@ -654,3 +654,32 @@ test("Conditions with JSONPath, strictly equal and JSONPath result, colon", asyn
     },
   });
 });
+
+describe("Properties referred to by display name", () => {
+  const colorOf = (reference: string, properties: any, propertyNames?: Record<string, string>) =>
+    evalLayerAppearances(
+      {
+        "3dtiles": {
+          color: { expression: `${reference} === '住宅' ? 'match' : 'no'` },
+        },
+      },
+      { id: "x", type: "simple" },
+      { type: "feature", id: "f", properties, metaData: { propertyNames } },
+    )["3dtiles"]?.color;
+
+  const names = { bldg_usage: "bldg:usage", gen_2: "bldg_usage" };
+  const properties = { bldg_usage: "住宅", gen_2: "商業" };
+
+  test("a reference that is no property ID reads the property of that display name", () => {
+    expect(colorOf("${bldg:usage}", properties, names)).toBe("match");
+    expect(colorOf("${feature['bldg:usage']}", properties, names)).toBe("match");
+    expect(colorOf('${rootProperties["bldg:usage"]}', properties, names)).toBe("match");
+    expect(colorOf("${bldg:usage}", properties)).toBe("no");
+    expect(colorOf("${用途}", properties, names)).toBe("no");
+  });
+
+  test("a property ID is read before a display name, and a name resolves per feature", () => {
+    expect(colorOf("${bldg_usage}", properties, names)).toBe("match");
+    expect(colorOf("${bldg:usage}", { gen_7: "住宅" }, { gen_7: "bldg:usage" })).toBe("match");
+  });
+});
