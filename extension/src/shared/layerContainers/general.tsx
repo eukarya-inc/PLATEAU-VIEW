@@ -8,6 +8,7 @@ import {
   useScreenSpaceSelectionResponder,
 } from "../../prototypes/screen-space-selection";
 import { CameraPosition, DataType } from "../../shared/reearth/types";
+import { Feature } from "../../shared/reearth/types/layer";
 import { useOptionalPrimitiveAtom } from "../hooks";
 import { GeneralProps, GeneralLayer, GENERAL_FEATURE, GTFSLayer } from "../reearth/layers";
 import { MVTLayer } from "../reearth/layers/mvt";
@@ -86,6 +87,7 @@ export const GeneralLayerContainer: FC<GeneralContainerProps> = ({
               layerType: props.type,
               datasetId: id,
               properties: "properties" in object ? object.properties : undefined,
+              metaData: "metaData" in object ? (object.metaData as Feature["metaData"]) : undefined,
             },
           }
         : undefined;

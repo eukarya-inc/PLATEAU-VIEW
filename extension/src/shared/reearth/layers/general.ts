@@ -3,7 +3,7 @@ import { FC, useMemo } from "react";
 import { LayerType } from "../../../prototypes/layers";
 import { useLayer } from "../hooks";
 import { LayerAppearanceTypes, Events } from "../types";
-import { Data, DataType } from "../types/layer";
+import { Data, DataType, Feature } from "../types/layer";
 
 export const GENERAL_FEATURE = "GENERAL_FEATURE";
 declare module "../../../prototypes/screen-space-selection" {
@@ -14,6 +14,7 @@ declare module "../../../prototypes/screen-space-selection" {
       layerType: LayerType;
       datasetId: string;
       properties: any | undefined;
+      metaData?: Feature["metaData"];
     };
   }
 }
