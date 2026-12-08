@@ -36,13 +36,18 @@ export const GeneralFeaturePropertiesSection: FC<GeneralFeaturePropertiesSection
   const rootLayersLayers = useAtomValue(rootLayersLayersAtom);
   const findLayer = useFindLayer();
   const layers = useMemo(() => {
-    const layersMap = values.reduce((res, v) => {
-      if (!res[v.layerId]) {
-        res[v.layerId] = [];
-      }
-      res[v.layerId].push({ featureId: v.key, properties: v.properties });
-      return res;
-    }, {} as { [layerId: string]: { featureId: string; properties: any }[] });
+    const layersMap = values.reduce(
+      (res, v) => {
+        if (!res[v.layerId]) {
+          res[v.layerId] = [];
+        }
+        res[v.layerId].push({ featureId: v.key, properties: v.properties, metaData: v.metaData });
+        return res;
+      },
+      {} as {
+        [layerId: string]: { featureId: string; properties: any; metaData?: Feature["metaData"] }[];
+      },
+    );
     return Object.keys(layersMap).reduce((res, layerId) => {
       const datasetId = values.find(v => v.layerId === layerId)?.datasetId;
       const mapValues = layersMap[layerId];

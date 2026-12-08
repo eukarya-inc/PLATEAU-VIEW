@@ -12,6 +12,7 @@ import { GeneralProps, GeneralLayer, GENERAL_FEATURE, GTFSLayer } from "../reear
 import { MVTLayer } from "../reearth/layers/mvt";
 import { WMSLayer } from "../reearth/layers/wms";
 import { CameraPosition, Data } from "../reearth/types";
+import { Feature } from "../reearth/types/layer";
 import { Properties } from "../reearth/utils";
 
 type MyDataContainerProps = Omit<GeneralProps, "appearances" | "appendData"> & {
@@ -59,6 +60,7 @@ export const MyDataLayerContainer: FC<MyDataContainerProps> = ({
               layerType: props.type,
               datasetId: id,
               properties: "properties" in object ? object.properties : undefined,
+              metaData: "metaData" in object ? (object.metaData as Feature["metaData"]) : undefined,
             },
           }
         : undefined;
