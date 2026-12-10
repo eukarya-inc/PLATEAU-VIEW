@@ -63,6 +63,7 @@ export const makePropertyForFeatureInspector = ({
   layer,
   builtin,
   featureType,
+  sortRootPropertyNames,
   version,
   propertyNames,
 }: {
@@ -70,6 +71,7 @@ export const makePropertyForFeatureInspector = ({
   layer: LayerModel | undefined;
   features: Pick<Feature, "properties" | "metaData">[];
   builtin?: boolean;
+  sortRootPropertyNames?: (names: string[]) => string[];
   featureType: string;
   version: number;
   /**
@@ -154,12 +156,17 @@ export const makePropertyForFeatureInspector = ({
   const rawBuiltInRootPropertyNames = intersection(
     features.flatMap(f => Object.keys(f.properties ?? {})),
   );
+  const sortedRawBuiltInRootPropertyNames = sortRootPropertyNames
+    ? sortRootPropertyNames(rawBuiltInRootPropertyNames)
+    : rawBuiltInRootPropertyNames;
   const rawBuiltInRootProperties = !shouldUseSettingProperty
     ? features
         .map(f =>
           layer
             ? getRootFields(
-                Object.fromEntries(rawBuiltInRootPropertyNames.map(n => [n, f.properties[n]])),
+                Object.fromEntries(
+                  sortedRawBuiltInRootPropertyNames.map(n => [n, f.properties[n]]),
+                ),
                 version,
                 datasetType,
                 {
