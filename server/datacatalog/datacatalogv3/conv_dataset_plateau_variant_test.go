@@ -42,9 +42,9 @@ func TestPlateauDatasetItemSeedFrom_Variants(t *testing.T) {
 	}
 	assert.Equal(t, []got{
 		{"di_11111_bldg_lod2", "LOD2", lo.ToPtr(plateauapi.CrsJgd2011), lo.ToPtr(plateauapi.AttributeSetDefault)},
-		{"di_11111_bldg_lod2_full", "LOD2（全属性）", lo.ToPtr(plateauapi.CrsJgd2011), lo.ToPtr(plateauapi.AttributeSetFull)},
+		{"di_11111_bldg_lod2_full", "LOD2（全ての属性）", lo.ToPtr(plateauapi.CrsJgd2011), lo.ToPtr(plateauapi.AttributeSetFull)},
 		{"di_11111_bldg_lod2_no_texture_jgd2024", "LOD2（テクスチャなし）", lo.ToPtr(plateauapi.CrsJgd2024), lo.ToPtr(plateauapi.AttributeSetDefault)},
-		{"di_11111_bldg_lod2_no_texture_jgd2024_full", "LOD2（テクスチャなし・全属性）", lo.ToPtr(plateauapi.CrsJgd2024), lo.ToPtr(plateauapi.AttributeSetFull)},
+		{"di_11111_bldg_lod2_no_texture_jgd2024_full", "LOD2（テクスチャなし・全ての属性）", lo.ToPtr(plateauapi.CrsJgd2024), lo.ToPtr(plateauapi.AttributeSetFull)},
 		// MVT has a CRS as 3D Tiles does
 		{"di_11111_bldg_lod0", "LOD0", lo.ToPtr(plateauapi.CrsJgd2011), nil},
 		{"di_11111_bldg_lod0_jgd2024", "LOD0", lo.ToPtr(plateauapi.CrsJgd2024), nil},

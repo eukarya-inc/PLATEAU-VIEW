@@ -80,7 +80,7 @@ const (
 //   - "all-bldg-lod2-notexture-2025"   (non-textured only)
 //   - "all-bldg-lod2-latest"           (newest year per area)
 //   - "all-bldg-lod3-interior-2025"    (CityGML 3.0 屋内モデルのみ)
-//   - "all-bldg-lod2-full-2025"        (全属性の版のみ)
+//   - "all-bldg-lod2-full-2025"        (全ての属性の版のみ)
 //   - "all-bldg-lod2-jgd2024-2025"     (JGD2024 の版のみ)
 type Spec struct {
 	Area     Area

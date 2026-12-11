@@ -440,7 +440,7 @@ func (i plateauDatasetItemSeed) GetName() string {
 		notes = append(notes, "テクスチャなし")
 	}
 	if i.FullAttributes {
-		notes = append(notes, "全属性")
+		notes = append(notes, "全ての属性")
 	}
 	if len(notes) > 0 {
 		tex = strings.Join(notes, "・")
