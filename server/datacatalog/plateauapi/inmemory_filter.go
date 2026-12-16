@@ -2,11 +2,11 @@ package plateauapi
 
 import (
 	"context"
+	"slices"
 	"strings"
 
 	"github.com/reearth/reearthx/util"
 	"github.com/samber/lo"
-	"golang.org/x/exp/slices"
 )
 
 func AllParentAreaCodes(a Area) []AreaCode {

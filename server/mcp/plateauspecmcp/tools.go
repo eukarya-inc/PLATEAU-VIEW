@@ -201,7 +201,7 @@ func formatOutlineAsMarkdown(items []OutlineItem, docType, readHint string) stri
 		title = "3D都市モデル標準作業手順書"
 	}
 
-	sb.WriteString(fmt.Sprintf("# %s 目次\n\n", title))
+	fmt.Fprintf(&sb, "# %s 目次\n\n", title)
 	if readHint != "" {
 		sb.WriteString(readHint + "\n\n")
 	}

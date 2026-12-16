@@ -2,12 +2,12 @@ package plateauv2
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
 	"github.com/eukarya-inc/PLATEAU-VIEW/server/datacatalog/datacatalogcommon"
 	"github.com/samber/lo"
-	"golang.org/x/exp/slices"
 )
 
 var FeatureTypes = []string{

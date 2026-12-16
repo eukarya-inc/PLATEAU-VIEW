@@ -364,7 +364,7 @@ func isPresent(n any) bool {
 		return false
 	}
 	v := reflect.ValueOf(n)
-	return v.Kind() != reflect.Ptr || !v.IsNil()
+	return v.Kind() != reflect.Pointer || !v.IsNil()
 }
 
 func getYear(n any) int {

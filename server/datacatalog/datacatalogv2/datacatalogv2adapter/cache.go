@@ -3,10 +3,10 @@ package datacatalogv2adapter
 import (
 	"context"
 	"fmt"
+	"slices"
 
 	"github.com/eukarya-inc/PLATEAU-VIEW/server/datacatalog/datacatalogv2"
 	"github.com/eukarya-inc/PLATEAU-VIEW/server/datacatalog/plateauapi"
-	"golang.org/x/exp/slices"
 )
 
 func fetchAndCreateCache(ctx context.Context, fetcher *Fetcher) (*plateauapi.InMemoryRepo, error) {

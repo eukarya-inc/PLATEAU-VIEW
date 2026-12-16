@@ -339,7 +339,8 @@ func main2(conf *Config) {
 	log.Infof("enabled services: %v", serviceNames)
 	addr := fmt.Sprintf("[::]:%d", conf.Port)
 	log.Infof("http server started on %s", addr)
-	log.Fatalf("%v", e.StartH2CServer(addr, &http2.Server{}))
+	// echo's StartH2CServer takes the deprecated type
+	log.Fatalf("%v", e.StartH2CServer(addr, &http2.Server{})) //nolint:staticcheck
 }
 
 func errorHandler(next func(error, echo.Context)) func(error, echo.Context) {

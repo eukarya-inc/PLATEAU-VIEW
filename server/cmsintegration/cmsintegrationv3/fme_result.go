@@ -3,11 +3,11 @@ package cmsintegrationv3
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 
 	"golang.org/x/exp/maps"
-	"golang.org/x/exp/slices"
 )
 
 const fmeIDPrefix = "v3"

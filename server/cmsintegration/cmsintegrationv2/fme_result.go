@@ -2,11 +2,11 @@ package cmsintegrationv2
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
 	"github.com/samber/lo"
-	"golang.org/x/exp/slices"
 )
 
 type fmeID struct {

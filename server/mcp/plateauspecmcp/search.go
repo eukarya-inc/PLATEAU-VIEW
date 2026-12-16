@@ -136,7 +136,7 @@ func HandleSpecSearch(ctx context.Context, request mcp.CallToolRequest) (*mcp.Ca
 func formatSearchResults(query string, results []plateaudocsearch.SearchResult) string {
 	var sb strings.Builder
 
-	sb.WriteString(fmt.Sprintf("# 検索結果: \"%s\"\n\n", query))
+	fmt.Fprintf(&sb, "# 検索結果: \"%s\"\n\n", query)
 
 	if len(results) == 0 {
 		sb.WriteString("該当する結果が見つかりませんでした。\n\n")
@@ -147,7 +147,7 @@ func formatSearchResults(query string, results []plateaudocsearch.SearchResult) 
 		return sb.String()
 	}
 
-	sb.WriteString(fmt.Sprintf("%d 件の結果が見つかりました。\n\n", len(results)))
+	fmt.Fprintf(&sb, "%d 件の結果が見つかりました。\n\n", len(results))
 
 	for i, result := range results {
 		docTypeName := "標準製品仕様書"
@@ -155,10 +155,10 @@ func formatSearchResults(query string, results []plateaudocsearch.SearchResult) 
 			docTypeName = "標準作業手順書"
 		}
 
-		sb.WriteString(fmt.Sprintf("## %d. %s\n\n", i+1, result.Title))
-		sb.WriteString(fmt.Sprintf("- **ドキュメント**: %s\n", docTypeName))
-		sb.WriteString(fmt.Sprintf("- **パス**: `%s`\n", result.Path))
-		sb.WriteString(fmt.Sprintf("- **関連度スコア**: %.2f\n", result.Score))
+		fmt.Fprintf(&sb, "## %d. %s\n\n", i+1, result.Title)
+		fmt.Fprintf(&sb, "- **ドキュメント**: %s\n", docTypeName)
+		fmt.Fprintf(&sb, "- **パス**: `%s`\n", result.Path)
+		fmt.Fprintf(&sb, "- **関連度スコア**: %.2f\n", result.Score)
 
 		if len(result.Snippets) > 0 {
 			sb.WriteString("\n**マッチ箇所**:\n")
@@ -166,7 +166,7 @@ func formatSearchResults(query string, results []plateaudocsearch.SearchResult) 
 				// Clean up snippet and add quote formatting
 				snippet = strings.TrimSpace(snippet)
 				if snippet != "" {
-					sb.WriteString(fmt.Sprintf("> %s\n\n", snippet))
+					fmt.Fprintf(&sb, "> %s\n\n", snippet)
 				}
 			}
 		}

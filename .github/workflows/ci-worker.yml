@@ -18,7 +18,7 @@ jobs:
         uses: golangci/golangci-lint-action@v9.2.0
         with:
           # Don't forget to update ci-server.yml also
-          version: v2.7
+          version: v2.15
           working-directory: worker
           args: --timeout=5m
   ci-worker-test:
