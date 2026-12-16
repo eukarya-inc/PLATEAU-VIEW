@@ -63,3 +63,85 @@ func TestPlateauDatasetItemSeedFrom_Variants(t *testing.T) {
 func itemIDs(items []*plateauapi.PlateauDatasetItem) []string {
 	return lo.Map(items, func(i *plateauapi.PlateauDatasetItem, _ int) string { return i.ID.String() })
 }
+
+// A JGD2024 MVT named with a LOD is the JGD2024 version of the JGD2011 MVT named without one.
+func TestPlateauDatasetItemSeedFrom_JGD2024LOD(t *testing.T) {
+	run := func(urls ...string) []string {
+		seed := plateauDatasetSeed{
+			AssetURLs:   urls,
+			Assets:      ParseAssetUrls(urls),
+			TargetArea:  &plateauapi.City{Code: "11111"},
+			DatasetType: &plateauapi.PlateauDatasetType{Code: "luse", Name: "土地利用モデル"},
+			Year:        2025,
+		}
+		seeds, _ := plateauDatasetItemSeedFrom(seed)
+		return lo.Map(seeds, func(s plateauDatasetItemSeed, _ int) string {
+			i := seedToDatasetItem(s, "11111_luse", true)
+			return i.ID.String() + " " + i.Name
+		})
+	}
+	const p = "https://example.com/11111_bar-shi_city_2025_citygml_1_op_luse_mvt"
+
+	// the JGD2011 item, whose ID is already public, decides
+	assert.Equal(t, []string{
+		"di_11111_luse 土地利用モデル",
+		"di_11111_luse_jgd2024 土地利用モデル",
+	}, run(p+".zip", p+"_lod1_jgd2024.zip"))
+
+	// nothing changes when the JGD2011 item has the LOD, or when there is no JGD2011 item
+	assert.Equal(t, []string{
+		"di_11111_luse_lod1 LOD1",
+		"di_11111_luse_lod1_jgd2024 LOD1",
+	}, run(p+"_lod1.zip", p+"_lod1_jgd2024.zip"))
+	assert.Equal(t, []string{"di_11111_luse_lod1_jgd2024 LOD1"}, run(p+"_lod1_jgd2024.zip"))
+	assert.Equal(t, []string{
+		"di_11111_luse 土地利用モデル",
+		"di_11111_luse_lod1 LOD1",
+		"di_11111_luse_lod1_jgd2024 LOD1",
+	}, run(p+".zip", p+"_lod1.zip", p+"_lod1_jgd2024.zip"))
+
+	// JGD2024 items of two LODs are not given the same ID
+	assert.Equal(t, []string{
+		"di_11111_luse 土地利用モデル",
+		"di_11111_luse_lod1_jgd2024 LOD1",
+		"di_11111_luse_lod2_jgd2024 LOD2",
+	}, run(p+".zip", p+"_lod1_jgd2024.zip", p+"_lod2_jgd2024.zip"))
+}
+
+// The assets of another CRS can be in a new group of the item, before the group that has the
+// name and the description of the dataset.
+func TestPlateauDatasetSeedsFrom_SplitGroups(t *testing.T) {
+	const p = "https://example.com/11111_bar-shi_city_2025_citygml_1_op_urf_UseDistrict_mvt"
+	item := &PlateauFeatureItem{
+		Dic: `{"urf":[{"name":"UseDistrict","description":"用途地域"}]}`,
+		Items: []PlateauFeatureItemDatum{
+			{ID: "new", Key: "urf_UseDistrict_mvt", Data: []string{p + "_lod1_jgd2024.zip"}},
+			{ID: "old", Key: "urf_UseDistrict", Data: []string{p + ".zip"}, Name: "用途地域（名前）", Desc: "説明", Group: "グループ"},
+		},
+	}
+	opts := ToPlateauDatasetsOptions{
+		Area:        &areaContext{CityItem: &CityItem{}, City: &plateauapi.City{Code: "11111"}, CityCode: lo.ToPtr(plateauapi.AreaCode("11111"))},
+		DatasetType: &plateauapi.PlateauDatasetType{Code: "urf", Name: "都市計画決定情報モデル"},
+		FeatureType: &FeatureType{Code: "urf"},
+	}
+	seeds, _ := plateauDatasetSeedsFrom(item, opts)
+	assert.Len(t, seeds, 1)
+	assert.Equal(t, "説明", seeds[0].Desc)
+	assert.Equal(t, []string{"グループ"}, seeds[0].Groups)
+	assert.Equal(t, "用途地域（名前）", seeds[0].Subname)
+	assert.Len(t, seeds[0].AssetURLs, 2)
+
+	// what the first group has is kept, and interior assets, which are another dataset, do not
+	// give theirs to the others
+	const q = "https://example.com/11111_bar-shi_city_2025_citygml_1_op_urf_UseDistrict_3dtiles"
+	item.Items = []PlateauFeatureItemDatum{
+		{ID: "a", Data: []string{q + "_lod2.zip"}, Desc: "first"},
+		{ID: "b", Data: []string{q + "_lod2_jgd2024.zip"}, Desc: "second", Name: "名前"},
+		{ID: "c", Data: []string{q + "_lod4_interior.zip"}, Desc: "interior", Group: "屋内"},
+	}
+	seeds, _ = plateauDatasetSeedsFrom(item, opts)
+	assert.Len(t, seeds, 2)
+	assert.Equal(t, "first", seeds[0].Desc)
+	assert.Equal(t, "名前", seeds[0].Subname)
+	assert.Empty(t, seeds[0].Groups)
+}

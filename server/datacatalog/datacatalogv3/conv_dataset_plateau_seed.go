@@ -18,13 +18,15 @@ type plateauDatasetSeed struct {
 	AssetSizes map[string]int64
 	Assets     []*AssetName
 	Subname    string
-	Subcode    string
-	Suborder   *int
-	Desc       string
-	TargetArea plateauapi.Area
-	WardID     *plateauapi.ID
-	WardCode   *plateauapi.AreaCode
-	Groups     []string
+	// SubnameGiven is true when Subname is the name given to the group in CMS, not the default one
+	SubnameGiven bool
+	Subcode      string
+	Suborder     *int
+	Desc         string
+	TargetArea   plateauapi.Area
+	WardID       *plateauapi.ID
+	WardCode     *plateauapi.AreaCode
+	Groups       []string
 	// common
 	DatasetType           *plateauapi.PlateauDatasetType
 	Dic                   Dic
@@ -155,6 +157,13 @@ func plateauDatasetSeedsFrom(i *PlateauFeatureItem, opts ToPlateauDatasetsOption
 	return
 }
 
+// seedIsInterior reports whether every asset of the seed is interior.
+func seedIsInterior(seed plateauDatasetSeed) bool {
+	return len(seed.Assets) > 0 && lo.EveryBy(seed.Assets, func(a *AssetName) bool {
+		return a != nil && a.Ex.Normal != nil && a.Ex.Normal.Interior
+	})
+}
+
 func mergeDatasetSeeds(seeds []plateauDatasetSeed) []plateauDatasetSeed {
 	m := map[string]*plateauDatasetSeed{}
 	res := make([]*plateauDatasetSeed, 0, len(seeds))
@@ -170,8 +179,28 @@ func mergeDatasetSeeds(seeds []plateauDatasetSeed) []plateauDatasetSeed {
 			continue
 		}
 
+		sameKind := seedIsInterior(*first) == seedIsInterior(seed)
 		first.AssetURLs = append(first.AssetURLs, seed.AssetURLs...)
 		first.Assets = append(first.Assets, seed.Assets...)
+
+		// The groups of an item that are one dataset do not all have the name, the description
+		// and the group of the dataset: a conversion can add the assets of another CRS as a new
+		// group, before the group that has them. So they are taken from the first group that
+		// has each of them, not from the first group. A group of interior assets is another
+		// dataset (see below), so it does not give them to a group of the others or take them.
+		if !sameKind {
+			continue
+		}
+		if first.Desc == "" {
+			first.Desc = seed.Desc
+		}
+		if len(first.Groups) == 0 {
+			first.Groups = seed.Groups
+		}
+		if !first.SubnameGiven && seed.SubnameGiven {
+			first.Subname = seed.Subname
+			first.SubnameGiven = true
+		}
 	}
 
 	// After merging, separate interior and non-interior assets
@@ -304,6 +333,7 @@ func plateauDatasetSeedFromItem(item PlateauFeatureItemDatum, dt *plateauapi.Pla
 		res.Subcode = key
 		res.Suborder = suborder
 		res.Subname = subname
+		res.SubnameGiven = item.Name != ""
 		res.River = river
 	}
 
@@ -500,7 +530,68 @@ func plateauDatasetItemSeedFrom(seed plateauDatasetSeed) (items []plateauDataset
 		items = append(items, *item)
 	}
 
+	alignJGD2024ItemLODs(items)
 	return
+}
+
+// alignJGD2024ItemLODs removes the LOD of a JGD2024 item when its JGD2011 item has none.
+//
+// Older assets are named without a LOD (`…_urf_AreaClassification_mvt`) while their JGD2024
+// versions are named with one (`…_urf_AreaClassification_mvt_lod1_jgd2024`). They are the same
+// choice in two CRSs, and the ID of the JGD2024 item has to be the ID of the JGD2011 item plus
+// `_jgd2024` for clients to switch between them, so the JGD2011 item, whose ID is already
+// public, decides. A JGD2024 item is left as it is when a JGD2011 item has its LOD, and when
+// JGD2024 items of several LODs could be the version of the JGD2011 item, because they would get
+// the same ID.
+//
+// Only the ID, the name and the LOD of the item follow the JGD2011 item. The layers stay those
+// of the LOD in the file name, which is what the file has.
+func alignJGD2024ItemLODs(items []plateauDatasetItemSeed) {
+	// the attribute set is not compared: a full JGD2024 item is the version of the default
+	// JGD2011 item when no full JGD2011 item exists
+	same := func(a, b plateauDatasetItemSeed) bool {
+		return a.ID == b.ID && a.Format == b.Format && lo.FromPtr(a.NoTexture) == lo.FromPtr(b.NoTexture)
+	}
+	sameLOD := func(a, b plateauDatasetItemSeed) bool {
+		return lo.FromPtr(a.LOD) == lo.FromPtr(b.LOD) && lo.FromPtr(a.LODEx) == lo.FromPtr(b.LODEx)
+	}
+	// candidate reports whether the JGD2024 item has a LOD that no JGD2011 item of it has, while
+	// a JGD2011 item of it has no LOD
+	candidate := func(item plateauDatasetItemSeed) bool {
+		if !item.JGD2024 || item.LOD == nil {
+			return false
+		}
+		withLOD, withoutLOD := false, false
+		for _, o := range items {
+			if o.JGD2024 || !same(item, o) {
+				continue
+			}
+			if o.LOD == nil {
+				withoutLOD = true
+			} else if sameLOD(item, o) {
+				withLOD = true
+			}
+		}
+		return withoutLOD && !withLOD
+	}
+
+	var aligned []int
+	for i, item := range items {
+		if !candidate(item) {
+			continue
+		}
+		// another candidate of another LOD makes it ambiguous
+		unique := !lo.ContainsBy(items, func(o plateauDatasetItemSeed) bool {
+			return same(item, o) && !sameLOD(item, o) && candidate(o)
+		})
+		if unique {
+			aligned = append(aligned, i)
+		}
+	}
+	// changed after every item is examined, so that an aligned item does not affect the others
+	for _, i := range aligned {
+		items[i].LOD, items[i].LODEx = nil, nil
+	}
 }
 
 func plateauDatasetItemSeedFromNormal(
