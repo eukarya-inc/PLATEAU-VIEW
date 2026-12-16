@@ -4,8 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"net/url"
 	"path"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -20,6 +22,13 @@ const (
 )
 
 var assetVariantSuffixes = []string{JGD2024AssetSuffix, FullAttributesAssetSuffix}
+
+var (
+	// reAssetNamePrefix matches an asset name up to its feature type: `13101_chiyoda-ku_city_2024_citygml_1_op_`
+	reAssetNamePrefix = regexp.MustCompile(`^.*?_citygml_\d+_(?:op_)?`)
+	// reAssetNameLOD matches the LOD of an asset name and what may follow it: `_lod1`, `_lod2_no_texture`
+	reAssetNameLOD = regexp.MustCompile(`_lod\d\d?((?:_interior)?(?:_no_texture)?)$`)
+)
 
 // TrimAssetVariants removes the variant suffixes from the end of an asset name, in any order.
 // name must not have a file extension.
@@ -57,18 +66,41 @@ func IsJGD2024Asset(nameOrURL string) bool {
 // their names are the same without the variant suffixes, so a `_full_jgd2024` asset counts
 // as the JGD2024 version of the default one too.
 //
-// "_op" in the names is ignored: an item may hold an older asset named without it
-// (`…_citygml_1_tran_mvt_lod1`) next to a converted one named with it
-// (`…_citygml_1_op_tran_mvt_lod1_jgd2024`), which are the same data, as the data catalog reads them.
+// The names are compared as the data catalog reads them, because an item may hold older
+// assets named differently from what the conversion outputs now:
+//   - Everything up to the feature type (city, year, update count and "_op") is ignored:
+//     `…_2024_citygml_1_lsld_mvt` and `…_2025_citygml_1_op_lsld_mvt_jgd2024` are the same data.
+//   - A JGD2011 asset without a LOD has its JGD2024 version in the one with a LOD
+//     (`…_urf_UseDistrict_mvt` and `…_urf_UseDistrict_mvt_lod1_jgd2024`), unless a JGD2011
+//     asset has that LOD, as alignJGD2024ItemLODs of the data catalog pairs them.
+//
+// When several JGD2024 assets could be the version of one JGD2011 asset (two LODs for an asset
+// without a LOD, or two years), any of them counts: this tells what is left to convert, and
+// converting again would not make the pairing less ambiguous.
 func AssetsWithoutJGD2024(namesOrURLs []string) []string {
 	key := func(n string) (string, bool) {
 		name, j, _ := TrimAssetVariants(assetBaseName(n))
+		if reAssetNamePrefix.MatchString(name) {
+			return reAssetNamePrefix.ReplaceAllString(name, ""), j
+		}
 		return strings.ReplaceAll(name, "_op_", "_"), j
+	}
+	jgd2011 := map[string]struct{}{}
+	for _, n := range namesOrURLs {
+		if name, j := key(n); !j {
+			jgd2011[name] = struct{}{}
+		}
 	}
 	jgd2024 := map[string]struct{}{}
 	for _, n := range namesOrURLs {
-		if name, j := key(n); j {
-			jgd2024[name] = struct{}{}
+		name, j := key(n)
+		if !j {
+			continue
+		}
+		jgd2024[name] = struct{}{}
+		// a JGD2024 asset whose LOD no JGD2011 asset has is the version of the one without a LOD
+		if _, ok := jgd2011[name]; !ok {
+			jgd2024[reAssetNameLOD.ReplaceAllString(name, "$1")] = struct{}{}
 		}
 	}
 	var res []string
@@ -148,6 +180,62 @@ func MergeConvertedAssets(existing, converted []string, names map[string]string)
 	res = append(res, converted...)
 	slices.Sort(res)
 	return res, nil
+}
+
+// MatchConvertedKeys returns converted with its keys replaced by the keys of the existing
+// groups that hold the same data, so that MergeConvertedItems puts the converted assets in them
+// and does not make new groups beside them.
+//
+// The key of a group made by an older conversion can differ from the key of the same data in
+// the conversion now (`urf_UseDistrict` and `urf_UseDistrict_mvt`). The name and the description
+// of a dataset are on that group, so a new group must not take its place.
+//
+// A converted key goes to one of the existing groups that have the key or have an asset for
+// which keyOf, which makes the key from an asset name, gives the key: the first of them that has
+// a name or a description, or else the group of the key, or else the first of them. Preferring
+// the group with a name or a description also brings back together an item that an earlier
+// conversion split into two groups, as its assets are replaced. A group whose key is empty or
+// shared with another group is never chosen for its assets, because MergeConvertedItems tells
+// groups apart by key.
+func MatchConvertedKeys(existing []FeatureItemDatum, converted map[string][]string, names map[string]string, keyOf func(name string) string) map[string][]string {
+	count := map[string]int{}
+	for _, d := range existing {
+		count[d.Key]++
+	}
+	holds := func(d FeatureItemDatum, k string) bool {
+		if d.Key == k {
+			return true
+		}
+		if d.Key == "" || count[d.Key] > 1 {
+			return false
+		}
+		return slices.ContainsFunc(d.Data, func(id string) bool {
+			name, ok := names[id]
+			return ok && keyOf(path.Base(name)) == k
+		})
+	}
+
+	res := make(map[string][]string, len(converted))
+	for _, k := range slices.Sorted(maps.Keys(converted)) {
+		target, described := "", false
+		for _, d := range existing {
+			if !holds(d, k) {
+				continue
+			}
+			if d.Name != "" || d.Desc != "" {
+				target, described = d.Key, true
+				break
+			}
+			if target == "" || d.Key == k {
+				target = d.Key
+			}
+		}
+		if target == "" && !described {
+			target = k
+		}
+		res[target] = append(res[target], converted[k]...)
+	}
+	return res
 }
 
 // MergeConvertedItems is MergeConvertedAssets for a feature type that keeps its assets in

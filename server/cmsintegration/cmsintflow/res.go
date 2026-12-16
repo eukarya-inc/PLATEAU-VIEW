@@ -202,8 +202,10 @@ func receiveResultFromFlow(ctx context.Context, s *Services, conf *Config, res F
 		}
 
 		if featureType.UseGroups {
-			keys := slices.Sorted(maps.Keys(dataAssetMap))
-			items, err = cmsintegrationcommon.MergeConvertedItems(baseFeatureItem.Items, dataAssetMap, keys, names, cmsintegrationcommon.GenerateCMSID)
+			// the converted assets go to the groups that hold the same data, whatever their keys
+			matched := cmsintegrationcommon.MatchConvertedKeys(baseFeatureItem.Items, dataAssetMap, names, getOutputKey)
+			keys := slices.Sorted(maps.Keys(matched))
+			items, err = cmsintegrationcommon.MergeConvertedItems(baseFeatureItem.Items, matched, keys, names, cmsintegrationcommon.GenerateCMSID)
 		} else {
 			data, err = cmsintegrationcommon.MergeConvertedAssets(baseFeatureItem.Data, dataAssets, names)
 		}

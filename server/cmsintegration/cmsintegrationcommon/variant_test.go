@@ -39,6 +39,33 @@ func TestAssetsWithoutJGD2024(t *testing.T) {
 	)
 	assert.Empty(t, AssetsWithoutJGD2024([]string{old2011, op2024}))
 	assert.Equal(t, []string{op2011}, AssetsWithoutJGD2024([]string{old2011, op2024, op2011}))
+
+	// an older asset of another year, and one named without a LOD
+	const (
+		year2011  = "03202_miyako-shi_city_2024_citygml_1_op_lsld_mvt.zip"
+		year2024  = "03202_miyako-shi_city_2025_citygml_1_op_lsld_mvt_jgd2024.zip"
+		nolod2011 = "04100_sendai-shi_city_2024_citygml_1_op_urf_UseDistrict_mvt.zip"
+		lod2024   = "04100_sendai-shi_city_2024_citygml_1_op_urf_UseDistrict_mvt_lod1_jgd2024.zip"
+		other2011 = "04100_sendai-shi_city_2024_citygml_1_op_urf_HeightControlDistrict_mvt.zip"
+		lod22011  = "04100_sendai-shi_city_2024_citygml_1_op_urf_UseDistrict_mvt_lod2.zip"
+	)
+	assert.Empty(t, AssetsWithoutJGD2024([]string{year2011, year2024}))
+	assert.Empty(t, AssetsWithoutJGD2024([]string{nolod2011, lod2024}))
+	// the JGD2024 version of one LOD is not that of another data or another LOD
+	assert.Equal(t, []string{other2011, lod22011}, AssetsWithoutJGD2024([]string{nolod2011, lod2024, other2011, lod22011}))
+
+	// the JGD2024 version belongs to the JGD2011 asset of its LOD when there is one
+	const lod12011 = "04100_sendai-shi_city_2024_citygml_1_op_urf_UseDistrict_mvt_lod1.zip"
+	assert.Equal(t, []string{nolod2011}, AssetsWithoutJGD2024([]string{nolod2011, lod12011, lod2024}))
+
+	// the LOD is not always at the end of the name
+	const (
+		tex2011 = "x_city_2024_citygml_1_op_veg_3dtiles_no_texture.zip"
+		tex2024 = "x_city_2024_citygml_1_op_veg_3dtiles_lod2_no_texture_jgd2024.zip"
+		veg2011 = "x_city_2024_citygml_1_op_veg_3dtiles.zip"
+	)
+	assert.Empty(t, AssetsWithoutJGD2024([]string{tex2011, tex2024}))
+	assert.Equal(t, []string{veg2011}, AssetsWithoutJGD2024([]string{tex2011, tex2024, veg2011}))
 }
 
 func TestMergeConvertedAssets(t *testing.T) {
