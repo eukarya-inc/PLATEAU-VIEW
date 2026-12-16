@@ -7,14 +7,14 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/iancoleman/orderedmap"
-	"github.com/oapi-codegen/runtime"
-	openapi_types "github.com/oapi-codegen/runtime/types"
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/pkg/group"
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/pkg/id"
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/pkg/model"
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/pkg/project"
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/pkg/schema"
+	"github.com/iancoleman/orderedmap"
+	"github.com/oapi-codegen/runtime"
+	openapi_types "github.com/oapi-codegen/runtime/types"
 	"github.com/reearth/reearthx/account/accountdomain"
 )
 
@@ -749,6 +749,16 @@ type ItemUpdateJSONBody struct {
 	Asset          *AssetEmbedding `json:"asset,omitempty"`
 	Fields         *[]Field        `json:"fields,omitempty"`
 	MetadataFields *[]Field        `json:"metadataFields,omitempty"`
+
+	// Version The version the item is expected to be at: the `version` of the item as the client last read it.
+	// When it is given and differs from the latest version of the item, the request fails with 409 and changes neither the item nor its metadata item.
+	// When it is omitted, the item is updated whatever its latest version is.
+	//
+	// The version belongs to the item itself, not to its metadata item. Updating `fields` gives the item a new version; updating only `metadataFields` does not, so it is not detected by a later request that sends `version`.
+	// The version is compared when the request is received and, when `fields` is given, once more in the same transaction as the update of the item.
+	// If the item is changed by another request between these two comparisons, the request fails with 409 and `fields` is not applied, but `metadataFields` of the request may already have been applied.
+	// A request with `metadataFields` and without `fields` is compared only when it is received.
+	Version *openapi_types.UUID `json:"version,omitempty"`
 }
 
 // ItemCommentCreateJSONBody defines parameters for ItemCommentCreate.

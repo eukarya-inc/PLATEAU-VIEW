@@ -3,6 +3,7 @@ package integration
 import (
 	"context"
 	"errors"
+	"net/http"
 
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/internal/usecase"
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/pkg/model"
@@ -16,6 +17,7 @@ import (
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/pkg/item"
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/pkg/value"
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/pkg/version"
+	"github.com/labstack/echo/v4"
 	"github.com/reearth/reearthx/rerror"
 	"github.com/reearth/reearthx/util"
 	"github.com/samber/lo"
@@ -329,6 +331,17 @@ func (s *Server) ItemUpdate(ctx context.Context, request ItemUpdateRequestObject
 		return ItemUpdate400Response{}, err
 	}
 
+	// Optimistic concurrency control: the version the client expects the item to be at.
+	// It is compared here, before anything is written, so that a stale request does not
+	// update the metadata item below and then fail on the item itself.
+	var expectedVersion *version.Version
+	if request.Body.Version != nil {
+		expectedVersion = version.Version(*request.Body.Version).Ref()
+		if i.Version() != *expectedVersion {
+			return ItemUpdate409Response{}, errItemConflicted()
+		}
+	}
+
 	var metaItem item.Versioned
 	var metaItemID *id.ItemID
 	if sp.MetaSchema() != nil && request.Body.MetadataFields != nil {
@@ -371,9 +384,16 @@ func (s *Server) ItemUpdate(ctx context.Context, request ItemUpdateRequestObject
 			ItemID:     request.ItemId,
 			Fields:     convertFields(request.Body.Fields, sp, false, false),
 			MetadataID: metaItemID,
+			// Compared again in the transaction that saves the item. Creating or updating the
+			// metadata item above does not save this item, so its version is still the one
+			// that was compared at the top unless another request changed it in between.
+			Version: expectedVersion,
 		}
 		i, err = uc.Item.Update(ctx, input, op)
 		if err != nil {
+			if errors.Is(err, interfaces.ErrItemConflicted) {
+				return ItemUpdate409Response{}, errItemConflicted()
+			}
 			if errors.Is(err, rerror.ErrNotFound) {
 				return ItemUpdate400Response{}, err
 			}
@@ -387,6 +407,14 @@ func (s *Server) ItemUpdate(ctx context.Context, request ItemUpdateRequestObject
 	}
 
 	return ItemUpdate200JSONResponse(integrationapi.NewVersionedItem(i, sp.Schema(), assetContext(ctx, assets, request.Body.Asset), getReferencedItems(ctx, i), sp.MetaSchema(), metaItem, sp.GroupSchemas())), nil
+}
+
+// errItemConflicted makes interfaces.ErrItemConflicted come out as 409 Conflict.
+// The strict handler drops the response object when an error is returned, and the error handler
+// of the app turns every rerror.E into 400, so the status has to be carried by the error itself.
+// The body is the same as that of the other errors: {"error": "<message>"}.
+func errItemConflicted() error {
+	return echo.NewHTTPError(http.StatusConflict, interfaces.ErrItemConflicted.Error())
 }
 
 func (s *Server) ItemDelete(ctx context.Context, request ItemDeleteRequestObject) (ItemDeleteResponseObject, error) {

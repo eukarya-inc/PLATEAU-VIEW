@@ -2006,6 +2006,129 @@ func TestIntegrationUpdateItemAPI(t *testing.T) {
 		})
 }
 
+// PATCH /items/{itemId} with version
+func TestIntegrationUpdateItemAPIWithVersion(t *testing.T) {
+	e := StartServer(t, &app.Config{}, true, baseSeeder)
+
+	get := func() *httpexpect.Object {
+		return e.GET("/api/items/{itemId}", itmId1).
+			WithHeader("authorization", "Bearer "+secret).
+			Expect().
+			Status(http.StatusOK).
+			JSON().
+			Object()
+	}
+	patch := func(body map[string]any) *httpexpect.Response {
+		return e.PATCH("/api/items/{itemId}", itmId1).
+			WithHeader("authorization", "Bearer "+secret).
+			WithJSON(body).
+			Expect()
+	}
+	textFields := func(v string) []any {
+		return []any{map[string]string{"key": sfKey1.String(), "value": v}}
+	}
+	metaFields := func(v string) []any {
+		return []any{map[string]string{"key": sfKey4.String(), "value": v}}
+	}
+	textValue := func(o *httpexpect.Object) *httpexpect.Value {
+		f := o.Value("fields").Array().Filter(func(_ int, v *httpexpect.Value) bool {
+			return v.Object().Value("id").Raw() == fId1.String()
+		})
+		f.Length().IsEqual(1)
+		return f.Value(0).Object().Value("value")
+	}
+	conflicted := func(r *httpexpect.Response) {
+		r.Status(http.StatusConflict).
+			JSON().
+			IsEqual(map[string]string{"error": "item has been changed before you change it"})
+	}
+
+	v0 := get().Value("version").String().Raw()
+
+	// without version: updated whatever the latest version is
+	r := patch(map[string]any{"fields": textFields("a")}).Status(http.StatusOK).JSON().Object()
+	v1 := r.Value("version").String().Raw()
+	assert.NotEqual(t, v0, v1)
+	textValue(r).IsEqual("a")
+
+	// stale version: 409, and neither the item nor its metadata item is changed.
+	// The item has no metadata item yet, so none must be created either.
+	conflicted(patch(map[string]any{
+		"version":        v0,
+		"fields":         textFields("stale"),
+		"metadataFields": metaFields("true"),
+	}))
+	conflicted(patch(map[string]any{
+		"version":        v0,
+		"metadataFields": metaFields("true"),
+	}))
+	g := get()
+	g.Value("version").IsEqual(v1)
+	textValue(g).IsEqual("a")
+	g.NotContainsKey("metadataFields")
+	g.NotContainsKey("metadataItemId")
+
+	// latest version, the metadata item is created by the same request: no false conflict
+	r = patch(map[string]any{
+		"version":        v1,
+		"fields":         textFields("b"),
+		"metadataFields": metaFields("true"),
+	}).Status(http.StatusOK).JSON().Object()
+	v2 := r.Value("version").String().Raw()
+	assert.NotEqual(t, v1, v2)
+	textValue(r).IsEqual("b")
+	r.Path("$.metadataFields[0].value").IsEqual(true)
+	get().Value("version").IsEqual(v2)
+
+	// latest version, the existing metadata item is updated by the same request: no false conflict
+	r = patch(map[string]any{
+		"version":        v2,
+		"fields":         textFields("c"),
+		"metadataFields": metaFields("true"),
+	}).Status(http.StatusOK).JSON().Object()
+	v3 := r.Value("version").String().Raw()
+	assert.NotEqual(t, v2, v3)
+	textValue(r).IsEqual("c")
+
+	// stale version with an existing metadata item: 409, and the metadata item is not updated
+	conflicted(patch(map[string]any{
+		"version":        v2,
+		"fields":         textFields("stale"),
+		"metadataFields": metaFields("false"),
+	}))
+	conflicted(patch(map[string]any{
+		"version":        v2,
+		"metadataFields": metaFields("false"),
+	}))
+	conflicted(patch(map[string]any{
+		"version": v2,
+		"fields":  textFields("stale"),
+	}))
+	g = get()
+	g.Value("version").IsEqual(v3)
+	textValue(g).IsEqual("c")
+	g.Path("$.metadataFields[0].value").IsEqual(true)
+
+	// latest version with only metadataFields: the metadata item is updated,
+	// and the version of the item stays as it is because the item itself is not saved
+	r = patch(map[string]any{
+		"version":        v3,
+		"metadataFields": metaFields("false"),
+	}).Status(http.StatusOK).JSON().Object()
+	r.Value("version").IsEqual(v3)
+	r.Path("$.metadataFields[0].value").IsEqual(false)
+	g = get()
+	g.Value("version").IsEqual(v3)
+	g.Path("$.metadataFields[0].value").IsEqual(false)
+
+	// version that is not a UUID
+	patch(map[string]any{
+		"version": "latest",
+		"fields":  textFields("invalid"),
+	}).Status(http.StatusBadRequest)
+	textValue(get()).IsEqual("c")
+}
+
 // GET /items/{itemId}
 func TestIntegrationGetItemAPI(t *testing.T) {
 	e := StartServer(t, &app.Config{}, true, baseSeeder)
