@@ -220,7 +220,8 @@ const createViewLayerWithComponentGroup = (
       title,
       datasetId,
       shareId,
-      textured: !data?.name.includes("（テクスチャなし）"),
+      // the note can be combined with others, e.g. "LOD2（テクスチャなし・全ての属性）"
+      textured: !data?.name.includes("テクスチャなし"),
       shouldInitializeAtom: shouldInitialize,
       hidden: !!hidden,
     }),

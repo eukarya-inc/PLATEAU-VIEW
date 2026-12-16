@@ -525,7 +525,7 @@ export type PlateauDataset = Dataset & Node & {
   __typename?: 'PlateauDataset';
   /** 管理者用 */
   admin?: Maybe<Scalars['Any']['output']>;
-  /** データセットの全てのアイテム。items と異なり、測地系や属性の種類が異なる全ての版を含みます。 */
+  /** データセットの全てのアイテム。items と異なり、全ての測地系の版を含みます。 */
   allItems: Array<PlateauDatasetItem>;
   /** PLATEAU ARで閲覧可能なデータセットかどうか。 */
   ar: Scalars['Boolean']['output'];
@@ -542,12 +542,12 @@ export type PlateauDataset = Dataset & Node & {
   id: Scalars['ID']['output'];
   /**
    * データセットのアイテム。
-   * フォーマット・LOD・テクスチャの有無・屋内モデル・浸水規模が異なるアイテムは、利用者が選ぶ選択肢なので、全て返します（PLATEAU VIEW では、これらをデータセットのメニューに並べて選べるようにしています）。
-   * 一方、3D Tiles と MVT には、同じ選択肢について測地系（crs）の異なる版が、3D Tiles には属性の種類（attributeSet）の異なる版も存在することがあります。これらは選択肢ではないため、選択肢ごとに1つの版だけを返します。
-   * 引数を指定しない場合は、既定の測地系（現在は JGD2011）の版のみを返し、属性の種類は既定の版（DEFAULT）を優先して、存在しない場合に FULL の版を返します。
+   * フォーマット・LOD・テクスチャの有無・屋内モデル・浸水規模・属性の種類（attributeSet）が異なるアイテムは、利用者が選ぶ選択肢なので、全て返します（PLATEAU VIEW では、これらをデータセットのメニューに並べて選べるようにしています）。
+   * 一方、3D Tiles と MVT には、同じ選択肢について測地系（crs）の異なる版が存在することがあります。これは選択肢ではないため、1つの測地系の版だけを返します。
+   * 引数を指定しない場合は、既定の測地系（現在は JGD2011）の版を返します。属性の種類が DEFAULT の版と FULL の版の両方が存在する場合は、DEFAULT の版の直後に FULL の版を返します。
    * 指定した測地系の版が存在しない場合、別の測地系の版で代用することはありません。
    * 測地系を持たないアイテムは、測地系の指定にかかわらず返されます。
-   * 全ての版を取得するには allItems を使用してください。
+   * 全ての測地系の版を取得するには allItems を使用してください。
    */
   items: Array<PlateauDatasetItem>;
   /** データセット名 */

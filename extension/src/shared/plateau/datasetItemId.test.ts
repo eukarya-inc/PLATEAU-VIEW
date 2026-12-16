@@ -34,7 +34,7 @@ test("findDatasetItemById", () => {
 });
 
 test("findDatasetItemById across attribute sets", () => {
-  // the catalog returns the _full variant only when the choice has no default one in that CRS
+  // an LOD can have only the _full item in one CRS and only the default one in the other
   const jgd2024 = [{ id: "d_bldg_lod1_jgd2024" }, { id: "d_bldg_lod2_jgd2024_full" }];
   expect(findDatasetItemById(jgd2024, "d_bldg_lod2")).toBe(jgd2024[1]);
   const jgd2011 = [{ id: "d_bldg_lod2_full" }];
@@ -42,6 +42,7 @@ test("findDatasetItemById across attribute sets", () => {
   // a match in the same attribute set wins
   const both = [{ id: "d_bldg_lod2_full" }, { id: "d_bldg_lod2" }];
   expect(findDatasetItemById(both, "d_bldg_lod2_jgd2024")).toBe(both[1]);
+  expect(findDatasetItemById(both, "d_bldg_lod2_jgd2024_full")).toBe(both[0]);
   expect(toChoiceItemId("d_bldg_lod2_jgd2024_full")).toBe("d_bldg_lod2");
 });
 

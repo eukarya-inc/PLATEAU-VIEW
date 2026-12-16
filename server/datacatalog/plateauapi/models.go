@@ -318,7 +318,7 @@ func PlateauDatasetToGenericDataset(p *PlateauDataset, typeID ID, typeCode strin
 		newID = ID(string(p.ID) + "_" + idSuffix)
 	}
 
-	plateauItems := FilterPlateauDatasetItems(p.Items, nil, nil)
+	plateauItems := DefaultPlateauDatasetItems(p.Items)
 	items := make([]*GenericDatasetItem, 0, len(plateauItems))
 	for _, item := range plateauItems {
 		itemID := item.ID.String()

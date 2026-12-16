@@ -89,7 +89,7 @@ type Spec struct {
 	LODMode  LODMode
 	Interior InteriorMode
 	Texture  TextureMode
-	// Attributes selects the attribute set variant (see plateauapi.FilterPlateauDatasetItems).
+	// Attributes selects the attribute set (see plateauapi.DefaultPlateauDatasetItems).
 	Attributes AttributesMode
 	// Crs is "JGD2011" or "JGD2024". Empty means the caller's default CRS,
 	// which the caller fills in before calling Select.

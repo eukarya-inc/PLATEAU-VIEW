@@ -52,10 +52,12 @@ func TestPlateauDatasetItemSeedFrom_Variants(t *testing.T) {
 		return got{i.ID.String(), i.Name, i.Crs, i.AttributeSet}
 	}))
 
-	// by default, only the JGD2011 default item and the JGD2011 MVT are returned
-	assert.Equal(t, []string{"di_11111_bldg_lod2", "di_11111_bldg_lod0"}, itemIDs(plateauapi.FilterPlateauDatasetItems(items, nil, nil)))
+	// by default, the JGD2011 3D Tiles of every attribute set and the JGD2011 MVT are returned
+	assert.Equal(t, []string{"di_11111_bldg_lod2", "di_11111_bldg_lod2_full", "di_11111_bldg_lod0"}, itemIDs(plateauapi.FilterPlateauDatasetItems(items, nil, nil)))
 	// JGD2024 gives the JGD2024 3D Tiles and MVT only
-	assert.Equal(t, []string{"di_11111_bldg_lod2_no_texture_jgd2024", "di_11111_bldg_lod0_jgd2024"}, itemIDs(plateauapi.FilterPlateauDatasetItems(items, lo.ToPtr(plateauapi.CrsJgd2024), nil)))
+	assert.Equal(t, []string{"di_11111_bldg_lod2_no_texture_jgd2024", "di_11111_bldg_lod2_no_texture_jgd2024_full", "di_11111_bldg_lod0_jgd2024"}, itemIDs(plateauapi.FilterPlateauDatasetItems(items, lo.ToPtr(plateauapi.CrsJgd2024), nil)))
+	// a list that shows the data once leaves out the full item paired with a default one
+	assert.Equal(t, []string{"di_11111_bldg_lod2", "di_11111_bldg_lod0"}, itemIDs(plateauapi.DefaultPlateauDatasetItems(items)))
 }
 
 func itemIDs(items []*plateauapi.PlateauDatasetItem) []string {

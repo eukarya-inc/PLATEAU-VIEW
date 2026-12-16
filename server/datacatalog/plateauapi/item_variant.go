@@ -7,15 +7,22 @@ import "strings"
 // The items of a PLATEAU dataset differ along two kinds of axes.
 //
 // A choice is an item that a user picks. Format (3D Tiles / MVT), LOD, texture,
-// interior and flooding scale are choices: VIEW lists every item of PlateauDataset.items
-// in the dataset's menu by its name (e.g. "LOD2（テクスチャなし）"), and the user selects
-// one of them. So items that differ only in these are all returned.
+// interior, flooding scale and the attribute set (AttributeSet) are choices: VIEW lists
+// every item of PlateauDataset.items in the dataset's menu by its name (e.g.
+// "LOD2（テクスチャなし）", "LOD1（全ての属性）"), and the user selects one of them. So items
+// that differ only in these are all returned.
 //
 // A variant is another version of the same choice, which a user does not need to pick in
-// order to see the data. The CRS of the heights (Crs) and the attribute set (AttributeSet)
-// are variants. If they were listed as items, VIEW's menu would show the same LOD twice or
-// four times. So PlateauDataset.items returns one variant of each choice by default, and
-// the others only when they are asked for. PlateauDataset.allItems returns every item.
+// order to see the data. The CRS of the heights (Crs) is a variant. If it were listed as
+// items, VIEW's menu would show the same LOD twice. So PlateauDataset.items returns the
+// items of one CRS, and the others only when they are asked for. PlateauDataset.allItems
+// returns every item.
+//
+// The attribute set used to be a variant too. It became a choice because the default
+// items no longer have any attribute: a dataset whose only LOD is 1 has nothing but
+// "LOD1" and "LOD1（全ての属性）", and users have to be able to switch to the latter.
+// The REST dataset list, MCP and the conversion to a generic dataset still have one item
+// per LOD and texture: see DefaultPlateauDatasetItems.
 //
 // A new axis is a variant only if it should be hidden from the default listing in the same
 // way. If users should be able to pick it in VIEW, it is a choice and is listed as items.
@@ -25,18 +32,19 @@ import "strings"
 var DefaultCrs = CrsJgd2011
 
 // FullAttributeSetIDSuffix is appended to the ID of an item that has every attribute,
-// so that it can be paired with the default item of the same choice.
+// so that it can be paired with the default item of the same LOD and texture.
 const FullAttributeSetIDSuffix = "_full"
 
-// FilterPlateauDatasetItems returns the items of the given CRS and attribute set, which
-// are the variants described above.
+// FilterPlateauDatasetItems returns the items of the given CRS and attribute set.
 //
 // A nil crs means DefaultCrs. Items without a CRS (neither 3D Tiles nor MVT) are always
 // kept. An item of another CRS is never used in place of a missing one, since that would
 // mix geoid models.
 //
-// A nil attributeSet prefers the default item of each choice and falls back to the
-// full one when the choice has no default item.
+// A nil attributeSet returns the items of every attribute set. A full item is placed
+// right after the default item it is paired with, wherever it is in the given items:
+// VIEW shows the first item when a dataset is added, and it should be the light default
+// item, not its full one. A full item that has no default item keeps its place.
 func FilterPlateauDatasetItems(items []*PlateauDatasetItem, crs *Crs, attributeSet *AttributeSet) []*PlateauDatasetItem {
 	targetCrs := DefaultCrs
 	if crs != nil {
@@ -44,17 +52,12 @@ func FilterPlateauDatasetItems(items []*PlateauDatasetItem, crs *Crs, attributeS
 	}
 
 	res := make([]*PlateauDatasetItem, 0, len(items))
-	defaults := map[string]struct{}{}
 	for _, item := range items {
 		if item == nil || item.Crs != nil && *item.Crs != targetCrs {
 			continue
 		}
-		set := item.attributeSetOrDefault()
-		if attributeSet != nil && set != *attributeSet {
+		if attributeSet != nil && item.attributeSetOrDefault() != *attributeSet {
 			continue
-		}
-		if set == AttributeSetDefault {
-			defaults[item.ID.String()] = struct{}{}
 		}
 		res = append(res, item)
 	}
@@ -62,17 +65,58 @@ func FilterPlateauDatasetItems(items []*PlateauDatasetItem, crs *Crs, attributeS
 	if attributeSet != nil {
 		return res
 	}
+	return pairFullItems(res, true)
+}
 
-	filtered := res[:0]
-	for _, item := range res {
+// DefaultPlateauDatasetItems returns one item for each LOD and texture of the default
+// CRS: the default item, or the full one when there is no default item to pair it with.
+// It is for the lists that had one item per LOD and texture before the attribute set
+// became a choice, and that keep doing so.
+func DefaultPlateauDatasetItems(items []*PlateauDatasetItem) []*PlateauDatasetItem {
+	return pairFullItems(FilterPlateauDatasetItems(items, nil, nil), false)
+}
+
+// pairFullItems moves every full item that is paired with a default item to right after
+// that default item, or drops it when keepPaired is false. The other items keep their
+// order. All the items must be of the same CRS, since the pair is found by the ID.
+//
+// Only an item that has an attribute set (3D Tiles) is paired with a full item. The ID
+// does not have the format, so an MVT of the same LOD can have the ID that the default
+// item would have.
+func pairFullItems(items []*PlateauDatasetItem, keepPaired bool) []*PlateauDatasetItem {
+	defaults := map[string]struct{}{}
+	for _, item := range items {
+		if item.AttributeSet != nil && *item.AttributeSet == AttributeSetDefault {
+			defaults[item.ID.String()] = struct{}{}
+		}
+	}
+
+	// keyed by the ID of the default item
+	paired := map[string][]*PlateauDatasetItem{}
+	for _, item := range items {
+		if item.attributeSetOrDefault() != AttributeSetFull {
+			continue
+		}
+		id := strings.TrimSuffix(item.ID.String(), FullAttributeSetIDSuffix)
+		if _, ok := defaults[id]; ok {
+			paired[id] = append(paired[id], item)
+		}
+	}
+
+	res := make([]*PlateauDatasetItem, 0, len(items))
+	for _, item := range items {
+		id := item.ID.String()
 		if item.attributeSetOrDefault() == AttributeSetFull {
-			if _, ok := defaults[strings.TrimSuffix(item.ID.String(), FullAttributeSetIDSuffix)]; ok {
+			if _, ok := defaults[strings.TrimSuffix(id, FullAttributeSetIDSuffix)]; ok {
 				continue
 			}
 		}
-		filtered = append(filtered, item)
+		res = append(res, item)
+		if keepPaired && item.AttributeSet != nil {
+			res = append(res, paired[id]...)
+		}
 	}
-	return filtered
+	return res
 }
 
 func (i *PlateauDatasetItem) attributeSetOrDefault() AttributeSet {
@@ -82,14 +126,14 @@ func (i *PlateauDatasetItem) attributeSetOrDefault() AttributeSet {
 	return *i.AttributeSet
 }
 
-// DefaultDatasetItems returns the items of the dataset that are shown when no variant is
-// asked for. Only PLATEAU datasets have variants.
+// DefaultDatasetItems returns the items of the dataset for a list that shows its data
+// once (see DefaultPlateauDatasetItems). Only PLATEAU datasets have variants.
 func DefaultDatasetItems(d Dataset) []DatasetItem {
 	p, ok := d.(*PlateauDataset)
 	if !ok || p == nil {
 		return d.GetItems()
 	}
-	items := FilterPlateauDatasetItems(p.Items, nil, nil)
+	items := DefaultPlateauDatasetItems(p.Items)
 	res := make([]DatasetItem, 0, len(items))
 	for _, item := range items {
 		res = append(res, item)

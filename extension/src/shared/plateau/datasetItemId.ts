@@ -9,16 +9,17 @@
 // finds the same choice. This only matches IDs: the items themselves always come from the
 // catalog in the project's CRS, and an item of another CRS is never shown in their place.
 //
-// The catalog returns one variant of each choice: the default one, or the `_full` one only when
-// the choice has no default variant in that CRS. So the same choice can be `X` in one CRS and
-// `X_jgd2024_full` in the other. Within one list a choice appears once, so dropping `_full`
-// as well still identifies it.
+// The attribute set is a choice of its own: a list can have both `X` and `X_full`. But the
+// LOD and texture of `X` can have only the `_full` item in one CRS and only the default item in
+// the other (`X` and `X_jgd2024_full`). So an ID that matches nothing with its own attribute
+// set falls back to the item of the other attribute set, by dropping `_full` as well. That
+// fallback is tried last, so it never takes `X_full` where `X` is in the list.
 const CRS_ID_SEGMENT = /_jgd2024(?=(_full)?$)/;
 const FULL_ID_SUFFIX = /_full$/;
 
 export const toCrsAgnosticItemId = (id: string): string => id.replace(CRS_ID_SEGMENT, "");
 
-// The key that every variant (CRS and attribute set) of one choice shares.
+// The key that the items of one LOD and texture share, in every CRS and attribute set.
 export const toChoiceItemId = (id: string): string =>
   toCrsAgnosticItemId(id).replace(FULL_ID_SUFFIX, "");
 

@@ -19,7 +19,7 @@ type SimpleDatasetsResponse struct {
 	CityGML           []*SimpleCityGMLDataset          `json:"citygml"`
 	LatestCityGML     []*SimpleLatestCityGMLDataset    `json:"latest_citygml"`
 	// AllDatasets has every row, including the CRS and attribute set variants that
-	// Datasets leaves out (see plateauapi.FilterPlateauDatasetItems). It is used to
+	// Datasets leaves out (see plateauapi.DefaultPlateauDatasetItems). It is used to
 	// resolve composite tilesets for those variants.
 	AllDatasets []*SimpleDatasetsResponseDataset `json:"-"`
 }
@@ -272,7 +272,7 @@ func FetchSimplePlateauDatasets(ctx context.Context, r plateauapi.Repo, host str
 		}
 
 		defaults := map[plateauapi.ID]struct{}{}
-		for _, di := range plateauapi.FilterPlateauDatasetItems(d.Items, nil, nil) {
+		for _, di := range plateauapi.DefaultPlateauDatasetItems(d.Items) {
 			defaults[di.ID] = struct{}{}
 		}
 
