@@ -30,6 +30,15 @@ func TestAssetsWithoutJGD2024(t *testing.T) {
 	assert.Empty(t, AssetsWithoutJGD2024([]string{t2011, t2011full, t2024full, m2011, m2024}))
 	assert.Equal(t, []string{t2011, m2011}, AssetsWithoutJGD2024([]string{t2011, m2011}))
 	assert.Empty(t, AssetsWithoutJGD2024(nil))
+
+	// an older asset named without "_op" and its JGD2024 version named with it
+	const (
+		old2011 = "https://example.com/03202_miyako-shi_city_2025_citygml_1_tran_mvt_lod1.zip"
+		op2024  = "https://example.com/03202_miyako-shi_city_2025_citygml_1_op_tran_mvt_lod1_jgd2024.zip"
+		op2011  = "https://example.com/03202_miyako-shi_city_2025_citygml_1_op_tran_3dtiles_lod3.zip"
+	)
+	assert.Empty(t, AssetsWithoutJGD2024([]string{old2011, op2024}))
+	assert.Equal(t, []string{op2011}, AssetsWithoutJGD2024([]string{old2011, op2024, op2011}))
 }
 
 func TestMergeConvertedAssets(t *testing.T) {

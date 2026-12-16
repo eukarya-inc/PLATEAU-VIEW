@@ -56,16 +56,24 @@ func IsJGD2024Asset(nameOrURL string) bool {
 // version among the given assets. A JGD2024 asset is the version of a JGD2011 asset when
 // their names are the same without the variant suffixes, so a `_full_jgd2024` asset counts
 // as the JGD2024 version of the default one too.
+//
+// "_op" in the names is ignored: an item may hold an older asset named without it
+// (`…_citygml_1_tran_mvt_lod1`) next to a converted one named with it
+// (`…_citygml_1_op_tran_mvt_lod1_jgd2024`), which are the same data, as the data catalog reads them.
 func AssetsWithoutJGD2024(namesOrURLs []string) []string {
+	key := func(n string) (string, bool) {
+		name, j, _ := TrimAssetVariants(assetBaseName(n))
+		return strings.ReplaceAll(name, "_op_", "_"), j
+	}
 	jgd2024 := map[string]struct{}{}
 	for _, n := range namesOrURLs {
-		if name, j, _ := TrimAssetVariants(assetBaseName(n)); j {
+		if name, j := key(n); j {
 			jgd2024[name] = struct{}{}
 		}
 	}
 	var res []string
 	for _, n := range namesOrURLs {
-		name, j, _ := TrimAssetVariants(assetBaseName(n))
+		name, j := key(n)
 		if j {
 			continue
 		}
