@@ -1,11 +1,20 @@
 package cmsintsetup
 
 import (
+	"context"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"sync"
+	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/eukarya-inc/PLATEAU-VIEW/server/cmsintegration/cmsintegrationcommon"
+	"github.com/eukarya-inc/PLATEAU-VIEW/server/cmsintegration/cmsintflow"
 	cms "github.com/reearth/reearth-cms-api/go"
 	"github.com/stretchr/testify/assert"
+	"golang.org/x/oauth2"
 )
 
 func TestReconvertSkipReason(t *testing.T) {
@@ -42,4 +51,89 @@ func TestReconvertSkipReason(t *testing.T) {
 	// MVT only
 	assert.Equal(t, skipOldSpec, reconvertSkipReason(candidate(true, m2011), nil, nil))
 	assert.Equal(t, skipOldSpec, reconvertSkipReason(candidate(true, t2011, m2011), nil, nil))
+}
+
+func TestReconverterStart(t *testing.T) {
+	const conflict = `failed to request to flow: failed to send request: status=500, body={"error":"(NoSuchTransaction) Transaction with { txnNumber: 1 } has been aborted."}`
+
+	// replies holds, per item, the messages of the refusals returned before the conversion starts
+	newServer := func(t *testing.T, replies map[string][]string) (*reconverter, map[string]int, *int32) {
+		var mu sync.Mutex
+		calls := map[string]int{}
+		var running, overlapped int32
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+			if atomic.AddInt32(&running, 1) > 1 {
+				atomic.StoreInt32(&overlapped, 1)
+			}
+			defer atomic.AddInt32(&running, -1)
+			time.Sleep(5 * time.Millisecond)
+
+			var body cmsintflow.ReconvertRequest
+			assert.NoError(t, json.NewDecoder(req.Body).Decode(&body))
+			mu.Lock()
+			n := calls[body.ItemID]
+			calls[body.ItemID]++
+			mu.Unlock()
+
+			res := cmsintflow.ReconvertResult{Started: true}
+			if r := replies[body.ItemID]; n < len(r) {
+				res = cmsintflow.ReconvertResult{Message: r[n]}
+			}
+			assert.NoError(t, json.NewEncoder(w).Encode(res))
+		}))
+		t.Cleanup(srv.Close)
+		return &reconverter{
+			http: srv.Client(),
+			inp: ReconvertJGD2024Input{
+				ServerURL:      srv.URL,
+				Token:          oauth2.StaticTokenSource(&oauth2.Token{AccessToken: "t"}),
+				StartRetries:   2,
+				StartRetryWait: time.Millisecond,
+			},
+		}, calls, &overlapped
+	}
+
+	t.Run("requests one at a time and retries conflicts", func(t *testing.T) {
+		r, calls, overlapped := newServer(t, map[string][]string{"a": {conflict, conflict}})
+		var wg sync.WaitGroup
+		errs := make([]error, 4)
+		for i, id := range []string{"a", "b", "c", "d"} {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				errs[i] = r.start(context.Background(), ReconvertTarget{ItemID: id})
+			}()
+		}
+		wg.Wait()
+		for _, err := range errs {
+			assert.NoError(t, err)
+		}
+		assert.Equal(t, map[string]int{"a": 3, "b": 1, "c": 1, "d": 1}, calls)
+		assert.Zero(t, atomic.LoadInt32(overlapped))
+	})
+
+	t.Run("gives up after the retries", func(t *testing.T) {
+		r, calls, _ := newServer(t, map[string][]string{"a": {conflict, conflict, conflict}})
+		err := r.start(context.Background(), ReconvertTarget{ItemID: "a"})
+		assert.ErrorContains(t, err, "NoSuchTransaction")
+		assert.Equal(t, 3, calls["a"])
+	})
+
+	t.Run("does not request once the run is stopped", func(t *testing.T) {
+		r, calls, _ := newServer(t, nil)
+		stopCtx, stop := context.WithCancel(context.Background())
+		r.stopCtx = stopCtx
+		stop()
+		assert.ErrorIs(t, r.start(context.Background(), ReconvertTarget{ItemID: "a"}), errStartGivenUp)
+		_, ok := r.convert(context.Background(), ReconvertTarget{ItemID: "a"})
+		assert.False(t, ok)
+		assert.Zero(t, calls["a"])
+	})
+
+	t.Run("does not retry other failures", func(t *testing.T) {
+		r, calls, _ := newServer(t, map[string][]string{"a": {"qc or conversion is running"}})
+		err := r.start(context.Background(), ReconvertTarget{ItemID: "a"})
+		assert.ErrorContains(t, err, "not started")
+		assert.Equal(t, 1, calls["a"])
+	})
 }

@@ -66,7 +66,12 @@ type ReconvertJGD2024Input struct {
 	PollInterval time.Duration
 	// Timeout is how long one conversion is followed before it is recorded as timed out.
 	Timeout time.Duration
-	DryRun  bool
+	// StartRetries is how many more times a conversion is requested after Flow refused it with a
+	// transaction conflict, and StartRetryWait the wait before the first retry, doubled every time.
+	// Negative StartRetries means no retry.
+	StartRetries   int
+	StartRetryWait time.Duration
+	DryRun         bool
 }
 
 // ReconvertTarget is a feature item to convert.
@@ -163,6 +168,12 @@ func ReconvertJGD2024(ctx context.Context, s *Services, specs plateaucms.SpecSto
 	if inp.Timeout <= 0 {
 		inp.Timeout = 6 * time.Hour
 	}
+	if inp.StartRetries == 0 {
+		inp.StartRetries = 3
+	}
+	if inp.StartRetryWait <= 0 {
+		inp.StartRetryWait = 10 * time.Second
+	}
 
 	projects := inp.Projects
 	if len(projects) == 0 {
@@ -217,10 +228,10 @@ func ReconvertJGD2024(ctx context.Context, s *Services, specs plateaucms.SpecSto
 	defer func() { _ = state.Close() }()
 
 	// the server answers once the conversion is requested to Flow
-	r := &reconverter{s: s, inp: inp, http: &http.Client{Timeout: 2 * time.Minute}}
 	var mu sync.Mutex
 	stopCtx, stopStarting := context.WithCancel(ctx)
 	defer stopStarting()
+	r := &reconverter{s: s, inp: inp, http: &http.Client{Timeout: 2 * time.Minute}, stopCtx: stopCtx}
 	record := func(rec ReconvertRecord) {
 		mu.Lock()
 		defer mu.Unlock()
@@ -246,7 +257,10 @@ func ReconvertJGD2024(ctx context.Context, s *Services, specs plateaucms.SpecSto
 		go func() {
 			defer wg.Done()
 			for t := range queue {
-				record(r.convert(ctx, t))
+				// a target given up before it was requested is left for the next run
+				if rec, ok := r.convert(ctx, t); ok {
+					record(rec)
+				}
 			}
 		}()
 	}
@@ -485,16 +499,31 @@ type reconverter struct {
 	s    *Services
 	inp  ReconvertJGD2024Input
 	http *http.Client
+	// startMu makes the workers request conversions one at a time. See start.
+	startMu sync.Mutex
+	// stopCtx is done when no more conversions should be started (interrupted, or too many
+	// failures). nil means never.
+	stopCtx context.Context
 }
 
-// convert starts the conversion of the target and follows it until it ends.
-func (r *reconverter) convert(ctx context.Context, t ReconvertTarget) ReconvertRecord {
+// errStartGivenUp is returned by start when the conversion was not requested at all.
+var errStartGivenUp = errors.New("not requested")
+
+// convert starts the conversion of the target and follows it until it ends. It returns false
+// when the conversion was not requested because the run is stopping, which is not a result.
+func (r *reconverter) convert(ctx context.Context, t ReconvertTarget) (ReconvertRecord, bool) {
+	if err := r.start(ctx, t); errors.Is(err, errStartGivenUp) {
+		return ReconvertRecord{}, false
+	} else if err != nil {
+		return ReconvertRecord{Time: time.Now(), Target: t, Result: ReconvertFailed, Message: fmt.Sprintf("failed to start: %v", err)}, true
+	}
+	return r.follow(ctx, t), true
+}
+
+// follow waits for the conversion of the target to end.
+func (r *reconverter) follow(ctx context.Context, t ReconvertTarget) ReconvertRecord {
 	rec := func(kind ReconvertResultKind, format string, args ...any) ReconvertRecord {
 		return ReconvertRecord{Time: time.Now(), Target: t, Result: kind, Message: fmt.Sprintf(format, args...)}
-	}
-
-	if err := r.start(ctx, t); err != nil {
-		return rec(ReconvertFailed, "failed to start: %v", err)
 	}
 
 	deadline := time.Now().Add(r.inp.Timeout)
@@ -559,7 +588,50 @@ func (r *reconverter) convStatus(ctx context.Context, item *cms.Item) (string, e
 	return "", nil
 }
 
+// start requests the conversion of the target, one request at a time, and requests it again when
+// Flow refused it with a transaction conflict.
+//
+// Flow updates the trigger in a transaction when it is run, so requests that reach the same
+// trigger at once conflict and all but one get 500 (NoSuchTransaction). The Flow job of a refused
+// request still runs, and was seen never to report back, so every conflict wastes one job: the
+// requests are serialized to avoid them, and the retry is for the conflicts with other processes.
+//
+// The lock is held through the retries too, so that the other workers do not run into the same
+// conflict meanwhile. A worker may have waited for it long: it gives up without requesting when
+// the run was stopped in the meantime.
 func (r *reconverter) start(ctx context.Context, t ReconvertTarget) error {
+	r.startMu.Lock()
+	defer r.startMu.Unlock()
+	if ctx.Err() != nil || (r.stopCtx != nil && r.stopCtx.Err() != nil) {
+		return errStartGivenUp
+	}
+
+	wait := r.inp.StartRetryWait
+	for i := 0; ; i++ {
+		err := r.requestStart(ctx, t)
+		if err == nil || i >= r.inp.StartRetries || !isFlowConflict(err) {
+			return err
+		}
+		select {
+		case <-ctx.Done():
+			return err
+		case <-time.After(wait):
+		}
+		wait *= 2
+	}
+}
+
+// isFlowConflict reports whether the conversion was not started because of a transaction conflict
+// in Flow, which is worth requesting again. The server resets conv_status when it fails to start.
+func isFlowConflict(err error) bool {
+	if err == nil {
+		return false
+	}
+	m := err.Error()
+	return strings.Contains(m, "NoSuchTransaction") || strings.Contains(m, "WriteConflict")
+}
+
+func (r *reconverter) requestStart(ctx context.Context, t ReconvertTarget) error {
 	body, err := json.Marshal(cmsintflow.ReconvertRequest{
 		ProjectID: t.ProjectID,
 		Model:     t.Model,
