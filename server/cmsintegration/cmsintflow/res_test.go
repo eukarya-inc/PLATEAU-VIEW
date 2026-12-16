@@ -41,9 +41,9 @@ func TestReceiveResultFromFlow_IngestErrorMarksItemFailed(t *testing.T) {
 	assert.ErrorContains(t, err, "cms down")
 	assert.Len(t, comments, 1)
 	assert.Contains(t, comments[0], "cms down")
-	// error status, then the run ID cleared
-	assert.Len(t, updates, 2)
-	assert.Equal(t, "flow_run_id", updates[1][0].Key)
+	// only the error status: nothing about the run is written to the item
+	assert.Len(t, updates, 1)
+	assert.Equal(t, "qc_status", updates[0][0].Key)
 }
 
 // A conversion started for a CRS must not replace the assets of another CRS.

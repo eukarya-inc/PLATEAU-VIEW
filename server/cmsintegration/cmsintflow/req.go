@@ -239,7 +239,11 @@ func sendRequestToFlow(
 	// Save runId and triggerID for cancellation
 	if runID, ok := res["runId"].(string); ok && runID != "" {
 		log.Infofc(ctx, "saving flow run id: itemID=%s, runID=%s, triggerID=%s", mainItem.ID, runID, triggerID)
-		if err := s.UpdateFlowRunID(ctx, mainItem.ID, runID, triggerID); err != nil {
+		run := FlowRun{RunID: runID, TriggerID: triggerID, Type: string(ty)}
+		if reconvert != nil {
+			run.CRS = string(reconvert.crs())
+		}
+		if err := s.SaveFlowRun(ctx, mainItem.ID, run); err != nil {
 			log.Warnfc(ctx, "failed to save flow run id: %v", err)
 		}
 	}

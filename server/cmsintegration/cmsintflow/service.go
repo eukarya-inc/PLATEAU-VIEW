@@ -36,6 +36,9 @@ type Services struct {
 	TaskRunner gcptaskrunner.TaskRunner
 	PCMS       PCMS
 	Flow       Flow
+	// SystemProject is the project that holds the Flow runs in progress (see runs.go).
+	// The runs are not recorded when it is empty.
+	SystemProject string
 }
 
 type PCMS interface {
@@ -68,6 +71,7 @@ func NewServices(c Config) (s *Services, _ error) {
 		return nil, fmt.Errorf("failed to init plateau cms: %w", err)
 	}
 	s.PCMS = pcms
+	s.SystemProject = pcms.SystemProject()
 
 	return
 }
@@ -234,20 +238,4 @@ func (s *Services) Fail(ctx context.Context, itemID string, ty cmsintegrationcom
 	}
 
 	return nil
-}
-
-func (s *Services) UpdateFlowRunID(ctx context.Context, itemID, runID, triggerID string) error {
-	fields := []*cms.Field{
-		{Key: "flow_run_id", Type: "text", Value: runID},
-		{Key: "flow_trigger_id", Type: "text", Value: triggerID},
-	}
-	_, err := s.CMS.UpdateItem(ctx, itemID, nil, fields)
-	if err != nil {
-		return fmt.Errorf("failed to update flow run id: %w", err)
-	}
-	return nil
-}
-
-func (s *Services) ClearFlowRunID(ctx context.Context, itemID string) error {
-	return s.UpdateFlowRunID(ctx, itemID, "", "")
 }

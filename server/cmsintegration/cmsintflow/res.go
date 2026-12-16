@@ -28,6 +28,10 @@ func receiveResultFromFlow(ctx context.Context, s *Services, conf *Config, res F
 
 	log.Infofc(ctx, "id: %#v", id)
 
+	// The run has ended however its result is handled below, so it is forgotten on every path.
+	// Only this run is removed: the conversion started below after a QC has another run ID.
+	defer s.forgetFlowRun(ctx, id.ItemID, res.RunID)
+
 	// log urls
 	logurls := strings.Join(res.Logs, "\n")
 	if logurls != "" {
@@ -38,9 +42,8 @@ func receiveResultFromFlow(ctx context.Context, s *Services, conf *Config, res F
 	if res.IsFailed() {
 		log.Infofc(ctx, "early return: flow result is failed: status=%s, logs=%v", res.Status, res.Logs)
 		failErr := s.Fail(ctx, id.ItemID, cmsintegrationcommon.ReqType(id.Type), "%sに失敗しました。%s%s", cmsintegrationcommon.ReqType(id.Type).Title(), res.IDsMessage(), logurls)
-		// Clear runId on failure
-		if err := errors.Join(failErr, s.ClearFlowRunID(ctx, id.ItemID)); err != nil {
-			return fmt.Errorf("failed to record flow failure: %w", err)
+		if failErr != nil {
+			return fmt.Errorf("failed to record flow failure: %w", failErr)
 		}
 		return nil
 	}
@@ -111,7 +114,6 @@ func receiveResultFromFlow(ctx context.Context, s *Services, conf *Config, res F
 		if id.CRS != "" {
 			// a conversion started by /reconvert ends as failed, so that it does not stay 実行中
 			_ = s.Fail(ctx, id.ItemID, cmsintegrationcommon.ReqType(id.Type), "Flowから変換結果のアセットが返されませんでした。%sFlowのログを確認してください。%s", res.IDsMessage(), logurls)
-			_ = s.ClearFlowRunID(ctx, id.ItemID)
 			return nil
 		}
 		_ = s.CMS.CommentToItem(ctx, id.ItemID, fmt.Sprintf("Flowから変換結果のアセットが返されませんでした。%sFlowのログを確認してください。", res.IDsMessage()))
@@ -195,7 +197,6 @@ func receiveResultFromFlow(ctx context.Context, s *Services, conf *Config, res F
 			if err != nil {
 				log.Infofc(ctx, "early return: converted assets are not of the expected CRS: %v", err)
 				_ = s.Fail(ctx, id.ItemID, cmsintegrationcommon.ReqType(id.Type), "変換結果の測地系が指定（%s）と一致しないか確かめられないため、アイテムに反映しませんでした。（%v）%s%s", id.CRS, err, res.IDsMessage(), logurls)
-				_ = s.ClearFlowRunID(ctx, id.ItemID)
 				return nil
 			}
 		}
@@ -209,7 +210,6 @@ func receiveResultFromFlow(ctx context.Context, s *Services, conf *Config, res F
 		if err != nil {
 			log.Infofc(ctx, "early return: failed to merge converted assets: %v", err)
 			_ = s.Fail(ctx, id.ItemID, cmsintegrationcommon.ReqType(id.Type), "変換結果をアイテムに反映できませんでした。%v%s", err, res.IDsMessage())
-			_ = s.ClearFlowRunID(ctx, id.ItemID)
 			return nil
 		}
 	}
@@ -265,9 +265,6 @@ func receiveResultFromFlow(ctx context.Context, s *Services, conf *Config, res F
 	}
 
 	log.Infofc(ctx, "success to receive result from flow: %s", id.Type)
-
-	// Clear runId on completion (will be set again if conv is triggered after QC)
-	_ = s.ClearFlowRunID(ctx, id.ItemID)
 
 	// If the workflow state machine decided to start conv (after QC success), trigger it
 	if shouldStartConv {
@@ -325,8 +322,8 @@ func convertedAssetNames(ctx context.Context, c cmsintegrationcommon.AssetGetter
 func (s *Services) abortResult(ctx context.Context, id ID, res FlowResult, cause error) error {
 	ty := cmsintegrationcommon.ReqType(id.Type)
 	failErr := s.Fail(ctx, id.ItemID, ty, "%sの結果の取り込みに失敗しました。再実行してください。%s\n%v", ty.Title(), res.IDsMessage(), cause)
-	if err := errors.Join(failErr, s.ClearFlowRunID(ctx, id.ItemID)); err != nil {
-		return errors.Join(cause, fmt.Errorf("failed to record failure: %w", err))
+	if failErr != nil {
+		return errors.Join(cause, fmt.Errorf("failed to record failure: %w", failErr))
 	}
 	return cause
 }
