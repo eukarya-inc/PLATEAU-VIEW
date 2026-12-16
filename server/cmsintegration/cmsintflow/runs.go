@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"math/rand/v2"
+	"strings"
 	"time"
 
 	cms "github.com/reearth/reearth-cms-api/go"
@@ -136,7 +137,10 @@ func (s *Services) updateFlowRuns(ctx context.Context, f func(flowRuns) bool) er
 			}
 			return nil
 		}
-		if !errors.Is(err, cms.ErrConflict) || i+1 >= flowRunsAttempts {
+		// The CMS also answers 500 when two updates of the item run at the same time (seen in
+		// production), so that is retried like 409. The client gives the status only as text.
+		retryable := errors.Is(err, cms.ErrConflict) || strings.Contains(err.Error(), "code=500")
+		if !retryable || i+1 >= flowRunsAttempts {
 			return fmt.Errorf("failed to update flow runs: %w", err)
 		}
 

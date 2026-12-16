@@ -3,6 +3,7 @@ package cmsintflow
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strconv"
 	"sync"
@@ -25,6 +26,10 @@ type runsCMS struct {
 	noItem    bool
 	noVersion bool
 	noField   bool
+	// fail500 is the number of updates to answer 500 to, and fail400 answers 400 to all
+	fail500 int
+	fail400 bool
+	updates int
 }
 
 func (c *runsCMS) GetItemsPartiallyByKey(ctx context.Context, project, model string, page, perPage int, asset bool) (*cms.Items, error) {
@@ -46,6 +51,14 @@ func (c *runsCMS) GetItemsPartiallyByKey(ctx context.Context, project, model str
 func (c *runsCMS) UpdateItemWithVersion(ctx context.Context, id string, fields, metadataFields []*cms.Field, version string) (*cms.Item, error) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
+	c.updates++
+	if c.fail500 > 0 {
+		c.fail500--
+		return nil, errors.New(`failed to update an item: failed to request: code=500, body={"error":"internal server error"}`)
+	}
+	if c.fail400 {
+		return nil, errors.New(`failed to update an item: failed to request: code=400, body={"error":"bad"}`)
+	}
 	if version != c.itemVersion() {
 		c.conflicts++
 		return nil, fmt.Errorf("failed to update an item: %w", cms.ErrConflict)
@@ -197,4 +210,20 @@ func TestReceiveResultFromFlow_ForgetsRun(t *testing.T) {
 	runs := c.runs.runs(t)
 	assert.Len(t, runs, 1)
 	assert.Equal(t, "r0", runs["other"].RunID)
+}
+
+// The CMS answers 500 when two updates of the item run at the same time.
+func TestFlowRuns_RetriesServerError(t *testing.T) {
+	ctx := context.Background()
+	c := &runsCMS{fail500: 2}
+	s := &Services{CMS: c, SystemProject: "sys"}
+	assert.NoError(t, s.SaveFlowRun(ctx, "a", FlowRun{RunID: "r1", TriggerID: "t"}))
+	assert.Equal(t, "r1", c.runs(t)["a"].RunID)
+	assert.Equal(t, 3, c.updates)
+
+	// another error is not retried
+	c = &runsCMS{fail400: true}
+	s = &Services{CMS: c, SystemProject: "sys"}
+	assert.ErrorContains(t, s.SaveFlowRun(ctx, "a", FlowRun{RunID: "r1", TriggerID: "t"}), "code=400")
+	assert.Equal(t, 1, c.updates)
 }
