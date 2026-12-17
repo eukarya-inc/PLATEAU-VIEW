@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -135,4 +136,37 @@ func testCacheJSON(name string) string {
 		"years": [2024],
 		"cityGML": {}
 	}`
+}
+
+func TestFileRepoReader_Versions(t *testing.T) {
+	tmpDir := t.TempDir()
+	ctx := context.Background()
+	reader := NewFileRepoReader(tmpDir)
+	versions := func() map[string]string {
+		v, err := reader.Versions(ctx)
+		require.NoError(t, err)
+		return v
+	}
+
+	createTestCacheFile(t, tmpDir, "p1")
+	createTestCacheFileGzip(t, tmpDir, "p2")
+	// warnings are not a project
+	require.NoError(t, os.WriteFile(filepath.Join(tmpDir, "repo_p1_warnings.txt"), []byte("warning"), 0644))
+
+	v1 := versions()
+	assert.Len(t, v1, 2)
+	assert.NotEmpty(t, v1["p1"])
+	assert.Equal(t, v1, versions())
+
+	// the same projects as List
+	projects, err := reader.List(ctx)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"p1", "p2"}, projects)
+
+	// only the version of the project written again changes
+	later := time.Now().Add(time.Hour)
+	require.NoError(t, os.Chtimes(filepath.Join(tmpDir, "repo_p1.json"), later, later))
+	v2 := versions()
+	assert.NotEqual(t, v1["p1"], v2["p1"])
+	assert.Equal(t, v1["p2"], v2["p2"])
 }

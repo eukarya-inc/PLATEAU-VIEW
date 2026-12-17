@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/JamesLMilner/quadtree-go"
@@ -40,6 +41,16 @@ type ReposHandler struct {
 	maxCities          int
 	cacheURL           string
 	host               string
+
+	// cacheLoadMu makes the loads from cacheURL run one at a time, and guards cacheReader and
+	// cacheVersions, the versions of the projects that are loaded.
+	cacheLoadMu   sync.Mutex
+	cacheReader   datacatalogv3.RepoReader
+	cacheVersions map[string]string
+	// cacheMu guards the state of the check for a changed cache (see reloadFromCacheIfChanged)
+	cacheMu        sync.Mutex
+	cacheCheckedAt time.Time
+	cacheChecking  bool
 
 	qt *govpolygon.Quadtree
 
@@ -106,11 +117,78 @@ func NewReposHandler(conf Config, pcms *plateaucms.CMS) (*ReposHandler, error) {
 }
 
 func (h *ReposHandler) Middleware() echo.MiddlewareFunc {
-	return h.pcms.AuthMiddleware(plateaucms.AuthMiddlewareConfig{
+	auth := h.pcms.AuthMiddleware(plateaucms.AuthMiddlewareConfig{
 		Key:             pidParamName,
 		FindDataCatalog: true,
 		UseDefault:      true,
 	})
+	return func(next echo.HandlerFunc) echo.HandlerFunc {
+		next = auth(next)
+		return func(c echo.Context) error {
+			h.reloadFromCacheIfChanged()
+			return next(c)
+		}
+	}
+}
+
+// cacheCheckInterval is how often an instance looks at whether the cache has changed.
+const cacheCheckInterval = time.Minute
+
+// reloadFromCacheIfChanged starts, in the background, loading the projects of the cache at
+// cacheURL that have changed since they were loaded. It returns at once, and does nothing
+// within cacheCheckInterval of the last check or while a check is running.
+//
+// The update-cache API reloads only the instance that receives the request, so with several
+// instances the others kept serving the data they had loaded at startup. Every instance now
+// finds the changed projects by itself. The check is started by the requests the instance
+// serves and not by a timer, so that an instance with no requests does nothing. It may still be
+// slowed down or cut short when the instance has no CPU after the response; a project that was
+// not loaded is then loaded by a later check.
+func (h *ReposHandler) reloadFromCacheIfChanged() {
+	if h.cacheURL == "" {
+		return
+	}
+
+	h.cacheMu.Lock()
+	if h.cacheChecking || time.Since(h.cacheCheckedAt) < cacheCheckInterval {
+		h.cacheMu.Unlock()
+		return
+	}
+	h.cacheChecking = true
+	h.cacheMu.Unlock()
+
+	go func() {
+		defer func() {
+			h.cacheMu.Lock()
+			h.cacheChecking = false
+			h.cacheCheckedAt = time.Now()
+			h.cacheMu.Unlock()
+		}()
+
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+		defer cancel()
+		if err := h.loadFromCache(ctx, h.cacheURL); err != nil {
+			log.Warnfc(ctx, "datacatalog: failed to load the changed cache: %v", err)
+		}
+	}()
+}
+
+// loadFromCache loads the projects of the cache that are not loaded yet or have changed since
+// they were loaded. Loads run one at a time, so that an older load does not put back the data
+// that a newer one replaced, and the reader is kept for the next load.
+func (h *ReposHandler) loadFromCache(ctx context.Context, cacheURL string) error {
+	h.cacheLoadMu.Lock()
+	defer h.cacheLoadMu.Unlock()
+
+	if h.cacheReader == nil {
+		reader, err := datacatalogv3.NewRepoReaderFromURL(ctx, cacheURL)
+		if err != nil {
+			return fmt.Errorf("failed to create cache reader: %w", err)
+		}
+		h.cacheReader = reader
+		h.cacheVersions = map[string]string{}
+	}
+	return h.reposv3.LoadChangedFromStorage(ctx, h.cacheReader, h.cacheVersions)
 }
 
 func (h *ReposHandler) Handler(admin bool) echo.HandlerFunc {
@@ -348,15 +426,7 @@ func (h *ReposHandler) UpdateCache(ctx context.Context) error {
 
 // reloadFromCache reloads all repos from cache storage (GCS or local file)
 func (h *ReposHandler) reloadFromCache(ctx context.Context) error {
-	reader, err := datacatalogv3.NewRepoReaderFromURL(ctx, h.cacheURL)
-	if err != nil {
-		return fmt.Errorf("datacatalogv3: failed to create cache reader: %w", err)
-	}
-	defer func() {
-		_ = reader.Close()
-	}()
-
-	if err := h.reposv3.LoadAllFromStorage(ctx, reader); err != nil {
+	if err := h.loadFromCache(ctx, h.cacheURL); err != nil {
 		return fmt.Errorf("datacatalogv3: failed to reload from cache: %w", err)
 	}
 
@@ -386,15 +456,7 @@ func (h *ReposHandler) Init(ctx context.Context) error {
 //   - gs://bucket/path for GCS
 //   - /path/to/cache for local filesystem
 func (h *ReposHandler) InitFromCache(ctx context.Context, cacheURL string) error {
-	reader, err := datacatalogv3.NewRepoReaderFromURL(ctx, cacheURL)
-	if err != nil {
-		return fmt.Errorf("datacatalogv3: failed to create cache reader: %w", err)
-	}
-	defer func() {
-		_ = reader.Close()
-	}()
-
-	if err := h.reposv3.LoadAllFromStorage(ctx, reader); err != nil {
+	if err := h.loadFromCache(ctx, cacheURL); err != nil {
 		return fmt.Errorf("datacatalogv3: failed to load from cache: %w", err)
 	}
 

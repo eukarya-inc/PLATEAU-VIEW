@@ -6,9 +6,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -32,6 +35,14 @@ type RepoReader interface {
 	Load(ctx context.Context, project string) (*plateauapi.InMemoryRepoContext, error)
 	// Close releases any resources held by the reader
 	Close() error
+}
+
+// RepoVersioner is a RepoReader that can tell which projects of the cache have changed without
+// loading them.
+type RepoVersioner interface {
+	// Versions returns the projects that List returns, each with a value that changes when
+	// the project is written.
+	Versions(ctx context.Context) (map[string]string, error)
 }
 
 // NewRepoReaderFromURL creates a RepoReader from a URL.
@@ -163,11 +174,21 @@ func (w *gzipWriteCloser) Close() error {
 
 // List implements RepoReader
 func (s *GCSStorage) List(ctx context.Context) ([]string, error) {
+	versions, err := s.Versions(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return slices.Sorted(maps.Keys(versions)), nil
+}
+
+// Versions implements RepoVersioner with the generation of the object of each project, which
+// GCS changes at every write.
+func (s *GCSStorage) Versions(ctx context.Context) (map[string]string, error) {
 	query := &storage.Query{
 		Prefix: s.prefix,
 	}
 
-	var projects []string
+	projects := map[string]string{}
 	it := s.client.Bucket(s.bucket).Objects(ctx, query)
 	for {
 		attrs, err := it.Next()
@@ -198,7 +219,7 @@ func (s *GCSStorage) List(ctx context.Context) ([]string, error) {
 			project = strings.TrimSuffix(project, ".json")
 			// Verify directory name matches project name
 			if dirName == project {
-				projects = append(projects, project)
+				projects[project] = strconv.FormatInt(attrs.Generation, 10)
 			}
 		}
 	}
@@ -283,12 +304,22 @@ func (r *FileRepoReader) Close() error {
 
 // List implements RepoReader
 func (r *FileRepoReader) List(ctx context.Context) ([]string, error) {
+	versions, err := r.Versions(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return slices.Sorted(maps.Keys(versions)), nil
+}
+
+// Versions implements RepoVersioner with the size and the modification time of the file of
+// each project.
+func (r *FileRepoReader) Versions(ctx context.Context) (map[string]string, error) {
 	entries, err := os.ReadDir(r.basedir)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read cache directory: %w", err)
 	}
 
-	var projects []string
+	projects := map[string]string{}
 	for _, entry := range entries {
 		name := entry.Name()
 		// Support both .json and .json.gz
@@ -296,7 +327,11 @@ func (r *FileRepoReader) List(ctx context.Context) ([]string, error) {
 			project := strings.TrimPrefix(name, "repo_")
 			project = strings.TrimSuffix(project, ".json.gz")
 			project = strings.TrimSuffix(project, ".json")
-			projects = append(projects, project)
+			info, err := entry.Info()
+			if err != nil {
+				return nil, fmt.Errorf("failed to stat cache file: %w", err)
+			}
+			projects[project] = fmt.Sprintf("%d-%d", info.Size(), info.ModTime().UnixNano())
 		}
 	}
 
@@ -358,6 +393,46 @@ func (r *Repos) LoadAllFromStorage(ctx context.Context, reader RepoReader) error
 		log.Infofc(ctx, "datacatalogv3: loaded project %s from cache", project)
 	}
 
+	return nil
+}
+
+// LoadChangedFromStorage loads from the reader the projects whose version is not the one in
+// loaded, and puts in loaded the version of every project it loaded. A project that fails to be
+// loaded is only logged, as LoadAllFromStorage does, and keeps its data and its version, so that
+// it is loaded at the next call. With a reader that cannot tell versions, every project is
+// loaded.
+//
+// A project that is no longer in the cache keeps being served: nothing removes a project.
+func (r *Repos) LoadChangedFromStorage(ctx context.Context, reader RepoReader, loaded map[string]string) error {
+	var versions map[string]string
+	if v, ok := reader.(RepoVersioner); ok {
+		var err error
+		if versions, err = v.Versions(ctx); err != nil {
+			return fmt.Errorf("failed to get the versions of the projects from storage: %w", err)
+		}
+	} else {
+		projects, err := reader.List(ctx)
+		if err != nil {
+			return fmt.Errorf("failed to list projects from storage: %w", err)
+		}
+		versions = make(map[string]string, len(projects))
+		for _, p := range projects {
+			versions[p] = ""
+		}
+	}
+
+	for _, project := range slices.Sorted(maps.Keys(versions)) {
+		version := versions[project]
+		if v, ok := loaded[project]; ok && version != "" && v == version {
+			continue
+		}
+		if err := r.LoadFromStorage(ctx, project, reader); err != nil {
+			log.Warnfc(ctx, "datacatalogv3: failed to load project %s from cache: %v", project, err)
+			continue
+		}
+		loaded[project] = version
+		log.Infofc(ctx, "datacatalogv3: loaded project %s from cache", project)
+	}
 	return nil
 }
 
