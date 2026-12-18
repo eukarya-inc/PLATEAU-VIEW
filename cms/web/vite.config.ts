@@ -55,6 +55,8 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: "./src/test/setup.ts",
+    // Modal tests that drive antd through userEvent run well past 5s on loaded CI runners.
+    testTimeout: 20_000,
     exclude: [...configDefaults.exclude, "e2e/**/*"],
     coverage: {
       all: true,
