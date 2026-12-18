@@ -2,7 +2,7 @@ import { type Primitive } from "type-fest";
 
 import { XYZ } from "../../shared/reearth/types";
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ScreenSpaceSelectionOverrides {}
 
 export type ScreenSpaceSelectionType = keyof ScreenSpaceSelectionOverrides;
