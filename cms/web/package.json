@@ -102,7 +102,7 @@
     "ajv": "8.20.0",
     "antd": "5.24.3",
     "apollo-upload-client": "18.0.1",
-    "aws-amplify": "5.3.21",
+    "aws-amplify": "6.22.3",
     "cesium": "1.129.0",
     "cesium-mvt-imagery-provider": "1.4.1",
     "dayjs": "1.11.13",
@@ -148,7 +148,6 @@
     "**/@ardatan/relay-compiler/immutable": "^3.8.4",
     "**/@ant-design/pro-layout/path-to-regexp": "^3.3.0",
     "**/universal-cookie/cookie": "^0.7.2",
-    "**/@aws-amplify/interactions/fflate": "^0.7.5",
     "i18next-parser/i18next": "26.7.2",
     "i18next-parser/esbuild": "^0.25.0",
     "i18next-parser/js-yaml": "^4.1.1"
