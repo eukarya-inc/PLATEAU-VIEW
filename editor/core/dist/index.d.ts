@@ -1837,38 +1837,8 @@ export declare type WrappedRef<T> = {
 export { }
 
 
-declare global {
-    interface Window {
-        REEARTH_E2E_ACCESS_TOKEN?: string;
-        REEARTH_E2E_CESIUM_VIEWER?: any;
-    }
-}
-
-
 declare module "@cesium/engine" {
     namespace SceneTransforms {
         function transformWindowToDrawingBuffer(scene: Scene, windowPosition: Cartesian2, result?: Cartesian2): Cartesian2;
     }
 }
-
-
-    namespace SceneTransforms {
-        function transformWindowToDrawingBuffer(scene: Scene, windowPosition: Cartesian2, result?: Cartesian2): Cartesian2;
-    }
-
-
-declare global {
-    namespace Vi {
-        interface JestAssertion<T = any> extends jest.Matchers<void, T>, EmotionMatchers {
-            toHaveStyleRule: EmotionMatchers["toHaveStyleRule"];
-        }
-    }
-}
-
-
-    namespace Vi {
-        interface JestAssertion<T = any> extends jest.Matchers<void, T>, EmotionMatchers {
-            toHaveStyleRule: EmotionMatchers["toHaveStyleRule"];
-        }
-    }
-

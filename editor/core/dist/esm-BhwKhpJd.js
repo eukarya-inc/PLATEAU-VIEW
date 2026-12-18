@@ -938,6 +938,7 @@ m.prototype.emit = function(e) {
     return !1;
   var c = typeof i == "function";
   switch (n = arguments.length, n) {
+    // fast cases
     case 1:
       Cr(i, c, this);
       break;
@@ -950,6 +951,7 @@ m.prototype.emit = function(e) {
     case 4:
       Nr(i, c, this, arguments[1], arguments[2], arguments[3]);
       break;
+    // slower
     default:
       for (o = new Array(n - 1), s = 1; s < n; s++)
         o[s - 1] = arguments[s];
@@ -1790,11 +1792,11 @@ S.prototype.wrap = function(t) {
     }
   });
   for (var n in t)
-    this[n] === void 0 && typeof t[n] == "function" && (this[n] = /* @__PURE__ */ function(s) {
+    this[n] === void 0 && typeof t[n] == "function" && (this[n] = /* @__PURE__ */ (function(s) {
       return function() {
         return t[s].apply(t, arguments);
       };
-    }(n));
+    })(n));
   var o = ["error", "close", "destroy", "pause", "resume"];
   return wi(o, function(s) {
     t.on(s, i.emit.bind(i, s));
