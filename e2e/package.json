@@ -16,7 +16,7 @@
     "type-check": "tsc --noEmit"
   },
   "devDependencies": {
-    "@playwright/test": "^1.54.1",
+    "@playwright/test": "^1.55.1",
     "@types/node": "^24.1.0",
     "@types/pngjs": "^6.0.5",
     "pngjs": "^7.0.0",

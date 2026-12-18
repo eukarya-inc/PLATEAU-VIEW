@@ -51,7 +51,7 @@ jobs:
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ inputs.type }}
+          key: ${{ runner.os }}-playwright-${{ inputs.type }}-${{ hashFiles('e2e/package-lock.json') }}
           restore-keys: |
             ${{ runner.os }}-playwright-
 
