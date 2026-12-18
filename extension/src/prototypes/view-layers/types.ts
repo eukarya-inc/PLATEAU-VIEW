@@ -40,6 +40,6 @@ declare module "../layers" {
     customLegendSchemeAtom: Atom<LayerCustomLegendScheme | null>;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-empty-interface
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   interface LayerModelOverrides extends ReEarthLayerModelOverrides {}
 }
