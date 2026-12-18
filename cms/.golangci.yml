@@ -1,5 +1,10 @@
 version: "2"
 linters:
   default: standard
+  settings:
+    govet:
+      disable:
+        # Flags every golang.org/x/exp/slices call; switching to the standard slices package is a separate change.
+        - inline
 run:
   timeout: 5m

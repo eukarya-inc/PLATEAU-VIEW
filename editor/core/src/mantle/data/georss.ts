@@ -1,4 +1,4 @@
-import { XMLParser, X2jOptionsOptional } from "fast-xml-parser";
+import { XMLParser, X2jOptions } from "fast-xml-parser";
 
 import type { Data, DataRange, Feature, Geometry } from "../types";
 
@@ -28,7 +28,7 @@ function handler(xmlDataStr: string) {
 }
 
 function parseBuffer(xmlDataStr: string) {
-  const options: X2jOptionsOptional = {
+  const options: X2jOptions = {
     ignoreAttributes: false,
     attributeNamePrefix: "",
   };

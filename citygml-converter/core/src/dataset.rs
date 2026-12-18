@@ -446,10 +446,13 @@ fn zip_entries(path: &Path) -> Result<Vec<String>> {
     // Windows-made archives separate with backslashes, as real PLATEAU part
     // zips do. Normalising here makes layout detection see the same paths
     // `extract` will write.
-    Ok(archive
+    archive
         .file_names()
-        .map(|name| name.replace('\\', "/"))
-        .collect())
+        .map(|name| {
+            name.map(|name| name.replace('\\', "/"))
+                .map_err(|e| Error::zip(path, e))
+        })
+        .collect()
 }
 
 /// Extracts the entries of `archive_path` under `strip` into `root/under`,
@@ -471,7 +474,10 @@ fn extract(
         // `enclosed_name` rejects absolute paths and `..`, so a malicious
         // archive cannot write outside `dest`.
         let Some(name) = entry.enclosed_name() else {
-            tracing::warn!(entry = entry.name(), "skipping unsafe zip entry");
+            tracing::warn!(
+                entry = %String::from_utf8_lossy(entry.name_raw()),
+                "skipping unsafe zip entry"
+            );
             continue;
         };
         let relative = name.to_string_lossy().replace('\\', "/");

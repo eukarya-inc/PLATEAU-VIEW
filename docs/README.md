@@ -11,7 +11,7 @@ npm run build     # → dist/
 npm run preview
 ```
 
-Node.js 22 以上を推奨。
+Node.js 22.23.4 以上が必要 (Astro 7 の要件)。
 
 ## ディレクトリ
 

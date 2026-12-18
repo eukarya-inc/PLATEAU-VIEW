@@ -48,13 +48,11 @@ pub fn prepare(config: Config) -> anyhow::Result<()> {
 mod tests {
     use std::{fs, io, path::Path};
 
-    use tempdir::TempDir;
-
     use super::*;
 
     #[test]
     fn test_prepare() -> anyhow::Result<()> {
-        let root = TempDir::new("pvt-test")?;
+        let root = tempfile::Builder::new().prefix("pvt-test").tempdir()?;
         let input = root.path().join("26100_kyoto-shi_city_2022_citygml_3");
         create_dummy_files(&input)?;
         let output = root.path().join("output.zip");

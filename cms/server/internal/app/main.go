@@ -103,7 +103,7 @@ func (w *WebServer) Run(ctx context.Context) {
 
 	if w.appServer != nil {
 		go func() {
-			err := w.appServer.StartH2CServer(w.appAddress, &http2.Server{})
+			err := w.appServer.StartH2CServer(w.appAddress, &http2.Server{}) //nolint:staticcheck // Echo v4 StartH2CServer takes an *http2.Server
 			log.Fatalc(ctx, err.Error())
 		}()
 		log.Infof("server: started%s at http://%s", debugLog, w.appAddress)

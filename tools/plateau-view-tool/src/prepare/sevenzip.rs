@@ -27,13 +27,11 @@ pub fn sevenzip(target: impl AsRef<Path>, zip_path: &Path) -> anyhow::Result<()>
 
 #[cfg(test)]
 mod tests {
-    use tempdir::TempDir;
-
     use super::*;
 
     #[test]
     fn test_sevenzip() -> anyhow::Result<()> {
-        let root = TempDir::new("pvt-test")?;
+        let root = tempfile::Builder::new().prefix("pvt-test").tempdir()?;
         let input = root.path().join("input");
         let output = root.path().join("output.7z");
 

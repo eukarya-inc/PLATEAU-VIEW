@@ -6,7 +6,7 @@ use std::{
 
 use anyhow::{ensure, Context as _};
 use walkdir::WalkDir;
-use zip::ZipWriter;
+use zip::{write::SimpleFileOptions, ZipWriter};
 
 pub fn zip(p: impl AsRef<Path>, zip_path: &Path) -> anyhow::Result<()> {
     let bufw = BufWriter::new(File::create(zip_path)?);
@@ -30,7 +30,7 @@ pub fn zip(p: impl AsRef<Path>, zip_path: &Path) -> anyhow::Result<()> {
             .to_string();
 
         if path.is_dir() {
-            zw.add_directory(path_str, Default::default())
+            zw.add_directory(path_str, SimpleFileOptions::default())
                 .with_context(|| {
                     format!(
                         "{} を圧縮ファイルに追加できませんでした。",
@@ -38,7 +38,7 @@ pub fn zip(p: impl AsRef<Path>, zip_path: &Path) -> anyhow::Result<()> {
                     )
                 })?
         } else {
-            zw.start_file(path_str, Default::default())
+            zw.start_file(path_str, SimpleFileOptions::default())
                 .with_context(|| {
                     format!(
                         "{} を圧縮ファイルに追加できませんでした。",
@@ -67,13 +67,11 @@ pub fn zip(p: impl AsRef<Path>, zip_path: &Path) -> anyhow::Result<()> {
 mod tests {
     use std::io::Read as _;
 
-    use tempdir::TempDir;
-
     use super::*;
 
     #[test]
     fn test_zip() -> anyhow::Result<()> {
-        let root = TempDir::new("pvt-test")?;
+        let root = tempfile::Builder::new().prefix("pvt-test").tempdir()?;
         let input = root.path().join("input");
         let output = root.path().join("output.zip");
 
@@ -87,7 +85,7 @@ mod tests {
         assert!(output.exists());
 
         let mut zr = zip::read::ZipArchive::new(File::open(output)?)?;
-        let mut files = zr.file_names().collect::<Vec<_>>();
+        let mut files = zr.file_names().collect::<Result<Vec<_>, _>>()?;
         files.sort();
         assert_eq!(
             files,
