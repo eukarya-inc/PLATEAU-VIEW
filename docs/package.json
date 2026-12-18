@@ -20,11 +20,11 @@
     "schema:local": "npm run api:gen && npm run gql:local"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.38.0",
-    "astro": "^6.0.0",
-    "sharp": "^0.34.5",
-    "starlight-llms-txt": "^0.8.0",
-    "starlight-openapi": "^0.25.0"
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6",
+    "starlight-llms-txt": "^0.12.0",
+    "starlight-openapi": "^0.27.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
@@ -32,5 +32,13 @@
     "graphql-markdown": "^7.3.0",
     "typescript": "^5.9.3",
     "yaml": "^2.6.1"
+  },
+  "overrides": {
+    "httpsnippet": {
+      "form-data": "^4.0.6"
+    },
+    "svgo": {
+      "css-what": "^8.1.0"
+    }
   }
 }
