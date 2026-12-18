@@ -67,7 +67,7 @@ else
 endif
 ifndef DEEP_COPY_BIN
 	@echo "Deep copy is not installed. Installing..."
-	@go install github.com/globusdigital/deep-copy@dc4a8d91ed65656858cd53e6e83bbf7b83d5b7cb
+	@go install github.com/globusdigital/deep-copy@d21b3f1c56fa863d6ffbc292e16cfa5eeea3a7db
 else
 	@echo "Deep copy is already installed."
 endif
