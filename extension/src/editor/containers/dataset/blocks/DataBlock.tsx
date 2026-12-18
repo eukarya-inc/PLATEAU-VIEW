@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import ReactJson from "react-json-view";
 
 import { EditorDataset } from "..";
-import { Dataset } from "../../../../shared/graphql/types/catalog";
+import { DatasetItemFragmentFragment } from "../../../../shared/graphql/types/catalog";
 import { BlockContentWrapper, EditorBlock, EditorBlockProps } from "../../ui-components";
 
 type DataBlockProps = EditorBlockProps & {
@@ -17,7 +17,7 @@ export const DataBlock: React.FC<DataBlockProps> = ({ dataset, dataId, ...props 
       cloneDeep(
         dataId === "default"
           ? dataset
-          : (dataset?.items as Dataset["items"]).find(d => d.id === dataId),
+          : (dataset?.items as DatasetItemFragmentFragment[]).find(d => d.id === dataId),
       ),
     [dataset, dataId],
   );
