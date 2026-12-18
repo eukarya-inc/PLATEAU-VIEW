@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"path"
 
-	"cloud.google.com/go/pubsub"
+	"cloud.google.com/go/pubsub" //nolint:staticcheck // TODO: migrate to cloud.google.com/go/pubsub/v2
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/internal/usecase/gateway"
 	"github.com/eukarya-inc/PLATEAU-VIEW-3.0/cms/server/pkg/task"
 	"github.com/reearth/reearthx/log"
