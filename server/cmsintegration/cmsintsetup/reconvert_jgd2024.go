@@ -470,10 +470,17 @@ func featureItemWithAssets(i *cms.Item) *cmsintegrationcommon.FeatureItem {
 }
 
 // dataAssetURLs returns the URLs of the assets in data, including those in the items group.
+//
+// A group field saved under the ID of the data field out of the groups is left out: the data
+// catalog does not read it, so a JGD2024 asset there is not delivered.
 func dataAssetURLs(i *cms.Item) []string {
 	var res []string
+	top := cmsintegrationcommon.TopLevelFieldIDs(i)
 	for _, f := range i.Fields {
 		if f == nil || f.Key != "data" {
+			continue
+		}
+		if _, misplaced := top[f.ID]; misplaced && f.Group != "" {
 			continue
 		}
 		values, ok := f.Value.([]any)

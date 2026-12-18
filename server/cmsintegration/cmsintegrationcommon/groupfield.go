@@ -4,6 +4,24 @@ import (
 	cms "github.com/reearth/reearth-cms-api/go"
 )
 
+// TopLevelFieldIDs returns the IDs of the fields of an item that are out of its groups.
+//
+// A group field that has one of these IDs was saved by the wrong lookup that UseGroupFieldIDs
+// describes: it is not a field of the group, and what reads the groups by field ID (the data
+// catalog) does not see its value.
+func TopLevelFieldIDs(item *cms.Item) map[string]struct{} {
+	top := map[string]struct{}{}
+	if item == nil {
+		return top
+	}
+	for _, f := range item.Fields {
+		if f != nil && f.Group == "" && f.ID != "" {
+			top[f.ID] = struct{}{}
+		}
+	}
+	return top
+}
+
 // UseGroupFieldIDs makes the group fields of an item update name their field by ID and not by
 // key. base is the item as it is in CMS and tells the IDs. It changes fields in place.
 //
@@ -25,14 +43,7 @@ func UseGroupFieldIDs(fields []*cms.Field, base *cms.Item) {
 		return
 	}
 
-	// A group field saved under the ID of a field out of the groups is the result of the wrong
-	// lookup described above, so its ID is not the ID of a group field.
-	top := map[string]struct{}{}
-	for _, f := range base.Fields {
-		if f != nil && f.Group == "" && f.ID != "" {
-			top[f.ID] = struct{}{}
-		}
-	}
+	top := TopLevelFieldIDs(base)
 
 	byKey := map[string]string{}
 	ambiguous := map[string]struct{}{}
