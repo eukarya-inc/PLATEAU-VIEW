@@ -106,8 +106,7 @@
   "dependencies": {
     "@apollo/client": "3.11.2",
     "@auth0/auth0-react": "2.2.2",
-    "@aws-amplify/auth": "5.3.1",
-    "@aws-amplify/ui-react": "5.3.1",
+    "@aws-amplify/ui-react": "6.15.8",
     "@carbon/colors": "11.25.0",
     "@emotion/react": "11.11.1",
     "@emotion/styled": "11.11.0",
@@ -137,7 +136,7 @@
     "@ungap/event-target": "0.2.4",
     "apollo-link-sentry": "3.2.3",
     "apollo-upload-client": "18.0.1",
-    "aws-amplify": "5.3.11",
+    "aws-amplify": "6.22.3",
     "axios": "1.22.0",
     "cesium": "1.118.0",
     "class-variance-authority": "0.7.1",
@@ -192,7 +191,6 @@
   },
   "packageManager": "yarn@4.6.0",
   "resolutions": {
-    "fast-xml-parser@npm:4.2.5": "4.5.7",
     "fflate@npm:0.7.3": "0.7.5",
     "immutable@npm:~3.7.6": "3.8.4",
     "js-yaml@npm:4.1.0": "4.3.3",
