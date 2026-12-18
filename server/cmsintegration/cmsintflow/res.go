@@ -240,6 +240,7 @@ func receiveResultFromFlow(ctx context.Context, s *Services, conf *Config, res F
 		}
 		return true
 	})
+	cmsintegrationcommon.UseGroupFieldIDs(newitem.Fields, mainItem)
 
 	log.Infofc(ctx, "update item: itemID=%s, newitem=%s", id.ItemID, pp.Sprint(newitem))
 	j1, _ := json.Marshal(newitem.Fields)

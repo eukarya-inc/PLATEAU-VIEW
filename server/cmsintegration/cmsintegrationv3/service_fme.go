@@ -484,6 +484,7 @@ func receiveResultFromFME(ctx context.Context, s *Services, conf *Config, f fmeR
 		QCStatus:         cmsintegrationcommon.TagFrom(qcStatus),
 		QCResult:         qcResult,
 	}).CMSItem()
+	cmsintegrationcommon.UseGroupFieldIDs(newitem.Fields, item)
 
 	log.Debugfc(ctx, "update item: %s", pp.Sprint(newitem))
 
