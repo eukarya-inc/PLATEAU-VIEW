@@ -201,7 +201,7 @@ func receiveResultFromFlow(ctx context.Context, s *Services, conf *Config, res F
 			}
 		}
 
-		if featureType.UseGroups {
+		if cmsintegrationcommon.ConvertedAssetsGoToGroups(featureType.UseGroups, baseFeatureItem.Items) {
 			// the converted assets go to the groups that hold the same data, whatever their keys
 			matched := cmsintegrationcommon.MatchConvertedKeys(baseFeatureItem.Items, dataAssetMap, names, getOutputKey)
 			keys := slices.Sorted(maps.Keys(matched))

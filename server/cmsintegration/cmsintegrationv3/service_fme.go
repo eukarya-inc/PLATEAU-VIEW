@@ -462,7 +462,7 @@ func receiveResultFromFME(ctx context.Context, s *Services, conf *Config, f fmeR
 			return fmt.Errorf("failed to get asset names: %w", err)
 		}
 
-		if featureType.UseGroups {
+		if cmsintegrationcommon.ConvertedAssetsGoToGroups(featureType.UseGroups, baseFeatureItem.Items) {
 			log.Debugfc(ctx, "use groups")
 			items, err = cmsintegrationcommon.MergeConvertedItems(baseFeatureItem.Items, dataAssetMap, assets.Keys, names, generateID)
 		} else {
