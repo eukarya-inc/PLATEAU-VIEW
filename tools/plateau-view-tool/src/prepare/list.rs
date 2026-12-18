@@ -140,13 +140,11 @@ fn read_dir_with_sorted(dir_path: &Path) -> io::Result<Vec<PathBuf>> {
 
 #[cfg(test)]
 mod tests {
-    use tempdir::TempDir;
-
     use super::*;
 
     #[test]
     fn test_list_files() -> anyhow::Result<()> {
-        let tmpdir = TempDir::new("pvt-test")?;
+        let tmpdir = tempfile::Builder::new().prefix("pvt-test").tempdir()?;
         let root = tmpdir.path().join("26100_kyoto-shi_city_2022_citygml_3");
 
         create_dummy_files(&root)?;
@@ -173,7 +171,7 @@ mod tests {
 
     #[test]
     fn test_copy_files() -> anyhow::Result<()> {
-        let tmpdir = TempDir::new("pvt-test")?;
+        let tmpdir = tempfile::Builder::new().prefix("pvt-test").tempdir()?;
         let root = tmpdir.path().join("26100_kyoto-shi_city_2022_citygml_3");
 
         create_dummy_files(&root)?;
