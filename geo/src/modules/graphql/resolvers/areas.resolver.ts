@@ -1,4 +1,4 @@
-/* eslint-disable node/no-unsupported-features/es-syntax */
+/* eslint-disable n/no-unsupported-features/es-syntax */
 import { Args, Query, Resolver } from "@nestjs/graphql";
 import { CanceledError } from "axios";
 import { fetchArea } from "src/helpers";
@@ -20,8 +20,8 @@ async function getAreas(code: string, includeRadii = false): Promise<Area[] | un
     areaCodesPromise ??
       (areaCodesPromise = import("../assets/areaCodes.json") as unknown as Promise<AreaCodes>),
     includeRadii
-      ? areaRadiiPromise ??
-        (areaRadiiPromise = import("../assets/areaRadii.json") as unknown as Promise<AreaRadii>)
+      ? (areaRadiiPromise ??
+        (areaRadiiPromise = import("../assets/areaRadii.json") as unknown as Promise<AreaRadii>))
       : undefined,
   ]);
 
