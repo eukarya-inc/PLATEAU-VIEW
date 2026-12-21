@@ -12,7 +12,7 @@ import (
 	"github.com/reearth/reearthx/account/accountusecase/accountrepo"
 	"github.com/reearth/reearthx/authserver"
 	"github.com/reearth/reearthx/rerror"
-	"github.com/zitadel/oidc/pkg/oidc"
+	"golang.org/x/text/language"
 )
 
 var ErrInvalidEmailORPassword = errors.New("wrong email or password")
@@ -66,14 +66,18 @@ func (r *authServerUser) Sub(ctx context.Context, email, password, authRequestID
 	return a.Sub, nil
 }
 
-func (r *authServerUser) Info(ctx context.Context, sub string, scopes []string, ui oidc.UserInfoSetter) error {
+func (r *authServerUser) Info(ctx context.Context, sub string, scopes []string, ui authserver.UserInfo) error {
 	u, err := r.User.FindBySub(ctx, sub)
 	if err != nil {
 		return err
 	}
 
 	ui.SetEmail(u.Email(), u.Verification().IsVerified())
-	ui.SetLocale(u.Lang())
+	locale := language.Und
+	if md := u.Metadata(); md != nil {
+		locale = md.Lang()
+	}
+	ui.SetLocale(locale)
 	ui.SetName(u.Name())
 	return nil
 }

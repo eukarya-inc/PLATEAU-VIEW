@@ -50,7 +50,8 @@ func TestLanguageExtractor(t *testing.T) {
 			req.Header.Set("lang", tt.headerLang)
 
 			u := &user.User{}
-			u.UpdateLang(tt.userLang)
+			u.SetMetadata(user.NewMetadata())
+			u.Metadata().SetLang(tt.userLang)
 			ctx := adapter.AttachUser(context.Background(), u)
 			req = req.WithContext(ctx)
 

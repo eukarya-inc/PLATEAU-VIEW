@@ -57,6 +57,8 @@ func New(ctx context.Context, db *mongo.Database, account *accountrepo.Container
 		Transaction:    client.Transaction(),
 		Workspace:      account.Workspace,
 		User:           account.User,
+		Role:           account.Role,
+		Permittable:    account.Permittable,
 	}
 
 	// init

@@ -60,7 +60,7 @@ func baseSeederWithLang(ctx context.Context, r *repo.Container, lang language.Ta
 		Workspace(wID).
 		Name(uName).
 		Email(uEmail).
-		Lang(lang).
+		Metadata(user.MetadataFrom("", "", "", lang, user.ThemeDefault)).
 		MustBuild()
 	if err := r.User.Save(ctx, u); err != nil {
 		return err

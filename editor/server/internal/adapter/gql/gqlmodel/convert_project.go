@@ -70,14 +70,24 @@ func ToProject(p *project.Project) *Project {
 }
 
 func ToProjectFromJSON(data map[string]any) *Project {
+	// Exports carry the domain visualizer ("cesium"), which the generated Visualizer decoder rejects, so it is copied as is.
+	visualizer, _ := data["visualizer"].(string)
+	rest := make(map[string]any, len(data))
+	for k, v := range data {
+		if k != "visualizer" {
+			rest[k] = v
+		}
+	}
+
 	var p Project
-	bytes, err := json.MarshalIndent(data, "", "  ")
+	bytes, err := json.MarshalIndent(rest, "", "  ")
 	if err != nil {
 		return nil
 	}
 	if err := json.Unmarshal(bytes, &p); err != nil {
 		return nil
 	}
+	p.Visualizer = Visualizer(visualizer)
 	return &p
 }
 
