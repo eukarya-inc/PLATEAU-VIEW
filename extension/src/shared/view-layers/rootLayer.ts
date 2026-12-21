@@ -16,7 +16,10 @@ import {
   Template,
 } from "../api/types";
 import { DEFAULT_PLATEAU_SPEC_VERSION } from "../constants";
-import { DatasetFragmentFragment, DatasetItem, DatasetType } from "../graphql/types/catalog";
+import {
+  DatasetFragmentFragment,
+  DatasetItemFragmentFragment as DatasetItem,
+} from "../graphql/types/catalog";
 import { REEARTH_DATA_FORMATS } from "../plateau/constants";
 import { findDatasetItemById, findSettingForItem } from "../plateau/datasetItemId";
 import { CameraPosition } from "../reearth/types";
@@ -28,6 +31,8 @@ import { generateID } from "../utils/id";
 
 import { makeComponentAtoms } from "./component";
 import { ViewLayerModelParams, createViewLayer } from "./createViewLayer";
+
+type DatasetType = DatasetFragmentFragment["type"];
 
 export type RootLayerForDatasetAtomParams = {
   areaCode: string;
