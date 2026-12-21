@@ -55,29 +55,62 @@ async function getRectangle(coords: Coordinates): Promise<Rectangle> {
   return tilingScheme.tileXYToRectangle(coords.x, coords.y, coords.level);
 }
 
+// Wraps single-band uint32 pixels in an uncompressed little-endian TIFF.
+// sharp treats raw input deeper than 8 bits as grey16 and clamps it, while a TIFF loads as b-w and keeps all 32 bits.
+function encodeUint32Tiff(values: Uint32Array, width: number, height: number): Buffer {
+  const byteCount = width * height * 4;
+  // [tag, type (3 = SHORT, 4 = LONG), value]
+  const entries: Array<[number, 3 | 4, number]> = [
+    [256, 4, width], // ImageWidth
+    [257, 4, height], // ImageLength
+    [258, 3, 32], // BitsPerSample
+    [259, 3, 1], // Compression: none
+    [262, 3, 1], // PhotometricInterpretation: BlackIsZero
+    [273, 4, 0], // StripOffsets, filled below
+    [277, 3, 1], // SamplesPerPixel
+    [278, 4, height], // RowsPerStrip
+    [279, 4, byteCount], // StripByteCounts
+    [339, 3, 1], // SampleFormat: unsigned integer
+  ];
+  const dataOffset = 8 + 2 + entries.length * 12 + 4;
+  const tiff = Buffer.alloc(dataOffset + byteCount);
+  tiff.write("II", 0);
+  tiff.writeUInt16LE(42, 2);
+  tiff.writeUInt32LE(8, 4);
+  tiff.writeUInt16LE(entries.length, 8);
+  entries.forEach(([tag, type, value], index) => {
+    const offset = 10 + index * 12;
+    tiff.writeUInt16LE(tag, offset);
+    tiff.writeUInt16LE(type, offset + 2);
+    tiff.writeUInt32LE(1, offset + 4);
+    const fieldValue = tag === 273 ? dataOffset : value;
+    if (type === 3) {
+      tiff.writeUInt16LE(fieldValue, offset + 8);
+    } else {
+      tiff.writeUInt32LE(fieldValue, offset + 8);
+    }
+  });
+  tiff.writeUInt32LE(0, dataOffset - 4);
+  for (let index = 0; index < values.length; ++index) {
+    tiff.writeUInt32LE(values[index], dataOffset + index * 4);
+  }
+  return tiff;
+}
+
 async function upscalePackedBytes(bytes: Uint8ClampedArray): Promise<Uint32Array> {
   const packedValues = new Uint32Array(256 * 256);
   for (let byteOffset = 0, index = 0; byteOffset < bytes.length; byteOffset += 3, ++index) {
     packedValues[index] = readValue(bytes, byteOffset);
   }
-  return new Uint32Array(
-    (
-      await sharp(packedValues, {
-        raw: {
-          width: 256,
-          height: 256,
-          channels: 1,
-        },
-      })
-        .extractChannel(0)
-        .resize({
-          width: 512,
-          height: 512,
-        })
-        .raw({ depth: "uint" })
-        .toBuffer()
-    ).buffer,
-  );
+  const resized = await sharp(encodeUint32Tiff(packedValues, 256, 256))
+    .extractChannel(0)
+    .resize({
+      width: 512,
+      height: 512,
+    })
+    .raw({ depth: "uint" })
+    .toBuffer();
+  return new Uint32Array(resized.buffer, resized.byteOffset, resized.byteLength / 4);
 }
 
 function readParentValue(

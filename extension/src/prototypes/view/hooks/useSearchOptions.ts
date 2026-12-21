@@ -5,7 +5,7 @@ import invariant from "tiny-invariant";
 
 import { useEstatAreasLazy } from "../../../shared/api/estat";
 import { useDatasets } from "../../../shared/graphql";
-import { Dataset, DatasetsQuery } from "../../../shared/graphql/types/catalog";
+import { DatasetFragmentFragment, DatasetsQuery } from "../../../shared/graphql/types/catalog";
 import { readProperty } from "../../../shared/plateau/attributeConvention";
 import { TileFeatureIndex } from "../../../shared/plateau/layers";
 import { flyToBBox, inEditor, lookAtTileFeature } from "../../../shared/reearth/utils";
@@ -256,7 +256,7 @@ export function useSearchOptions(options?: SearchOptionsParams): SearchOptions {
       switch (option.type) {
         case "dataset": {
           const datasetOption = option as DatasetSearchOption;
-          const dataset = datasetOption.dataset as Dataset;
+          const dataset = datasetOption.dataset as DatasetFragmentFragment;
           const type =
             datasetTypeLayers[dataset.type.code as PlateauDatasetType] ?? datasetTypeLayers.usecase;
           const municipalityCode = datasetOption.dataset.wardCode;
