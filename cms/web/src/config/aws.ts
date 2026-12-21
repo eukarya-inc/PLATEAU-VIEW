@@ -1,4 +1,4 @@
-import { Amplify } from "aws-amplify";
+import { Amplify, type ResourcesConfig } from "aws-amplify";
 
 export type CognitoParams = {
   cognitoRegion?: string;
@@ -11,27 +11,28 @@ export type CognitoParams = {
   cognitoOauthResponseType?: string;
 };
 
-export function configureCognito(cognito: CognitoParams) {
-  const cognitoRegion = cognito.cognitoRegion;
-  const cognitoUserPoolId = cognito.cognitoUserPoolId;
-  const cognitoUserPoolWebClientId = cognito.cognitoUserPoolWebClientId;
-  const cognitoOauthScope = cognito.cognitoOauthScope?.split(", ");
-  const cognitoOauthDomain = cognito.cognitoOauthDomain;
-  const cognitoOauthRedirectSignIn = cognito.cognitoOauthRedirectSignIn;
-  const cognitoOauthRedirectSignOut = cognito.cognitoOauthRedirectSignOut;
-  const cognitoOauthResponseType = cognito.cognitoOauthResponseType;
+// Amplify v6 takes redirect URLs as a list and picks the one matching the current origin.
+const toUrlList = (value?: string) =>
+  value
+    ?.split(",")
+    .map(url => url.trim())
+    .filter(Boolean) ?? [];
 
-  const config = {
+export function configureCognito(cognito: CognitoParams) {
+  const config: ResourcesConfig = {
     Auth: {
-      region: cognitoRegion,
-      userPoolId: cognitoUserPoolId,
-      userPoolWebClientId: cognitoUserPoolWebClientId,
-      oauth: {
-        scope: cognitoOauthScope,
-        domain: cognitoOauthDomain,
-        redirectSignIn: cognitoOauthRedirectSignIn,
-        redirectSignOut: cognitoOauthRedirectSignOut,
-        responseType: cognitoOauthResponseType,
+      Cognito: {
+        userPoolId: cognito.cognitoUserPoolId ?? "",
+        userPoolClientId: cognito.cognitoUserPoolWebClientId ?? "",
+        loginWith: {
+          oauth: {
+            domain: cognito.cognitoOauthDomain ?? "",
+            scopes: cognito.cognitoOauthScope?.split(", ") ?? [],
+            redirectSignIn: toUrlList(cognito.cognitoOauthRedirectSignIn),
+            redirectSignOut: toUrlList(cognito.cognitoOauthRedirectSignOut),
+            responseType: cognito.cognitoOauthResponseType === "token" ? "token" : "code",
+          },
+        },
       },
     },
   };

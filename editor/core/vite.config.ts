@@ -1,5 +1,4 @@
 /// <reference types="vite/client" />
-/// <reference types="vitest" />
 
 import { resolve } from "path";
 
@@ -39,7 +38,6 @@ export default defineConfig(() => ({
     setupFiles: ["src/test/setup.ts"],
     exclude: [...configDefaults.exclude, "e2e/*"],
     coverage: {
-      all: true,
       include: ["src/**/*.ts", "src/**/*.tsx"],
       exclude: ["src/**/*.d.ts", "src/**/*.cy.tsx", "src/**/*.stories.tsx", "src/test/**/*"],
       reporter: ["text", "json", "lcov"],
