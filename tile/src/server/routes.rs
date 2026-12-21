@@ -117,7 +117,7 @@ pub fn create_router(state: Arc<AppState>, cors_origins: Option<&str>) -> Router
         .route("/reload", post(handlers::reload))
         .layer(create_cors_layer(cors_origins))
         // Layer order (from outermost to innermost):
-        // 1. TraceLayer - creates tracing spans, TracingOnRequest sets parent context via set_parent()
+        // 1. TraceLayer - creates tracing spans, TracingOnRequest attaches the request's trace IDs
         // 2. HttpRequestLoggingLayer - logs httpRequest fields and injects trace headers to response
         .layer(HttpRequestLoggingLayer)
         .layer(

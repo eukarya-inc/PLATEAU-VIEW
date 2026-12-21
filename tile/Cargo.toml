@@ -55,10 +55,8 @@ anyhow = "1"
 # Logging
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
-tracing-stackdriver = { version = "0.10", features = ["opentelemetry"] }
-tracing-opentelemetry = "0.23"
-opentelemetry = "0.22"
-opentelemetry_sdk = { version = "0.22", features = ["rt-tokio"] }
+time = { version = "0.3", features = ["formatting"] }
+fastrand = "2"
 
 # Async utilities
 futures = "0.3"
