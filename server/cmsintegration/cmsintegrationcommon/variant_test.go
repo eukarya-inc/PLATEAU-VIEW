@@ -243,3 +243,18 @@ func TestConvertedCRS(t *testing.T) {
 	_, ok = ParseCRS("EPSG:6697")
 	assert.False(t, ok)
 }
+
+func TestConvertedAssetsGoToGroups(t *testing.T) {
+	withAssets := []FeatureItemDatum{{ID: "g", Key: "area_Zone", Data: []string{"a"}, Desc: "desc"}}
+	withoutAssets := []FeatureItemDatum{{ID: "g", Key: "area_Zone", Desc: "desc"}}
+
+	// the setting decides for an item with no assets in groups
+	assert.True(t, ConvertedAssetsGoToGroups(true, nil))
+	assert.False(t, ConvertedAssetsGoToGroups(false, nil))
+	assert.True(t, ConvertedAssetsGoToGroups(true, withoutAssets))
+	assert.False(t, ConvertedAssetsGoToGroups(false, withoutAssets))
+
+	// an item that keeps assets in groups gets them there even with the setting off
+	assert.True(t, ConvertedAssetsGoToGroups(false, withAssets))
+	assert.True(t, ConvertedAssetsGoToGroups(true, withAssets))
+}
