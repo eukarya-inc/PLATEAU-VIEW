@@ -1,12 +1,7 @@
 use std::{env, sync::Arc, time::Duration};
 
 use anyhow::{Context, Result};
-use opentelemetry::trace::TracerProvider;
-use opentelemetry_sdk::trace::{
-    Config as TraceConfig, Sampler, TracerProvider as SdkTracerProvider,
-};
-use tile::{ConfigManager, cache::CacheMode, server, terrain::TerrainSettings};
-use tracing_opentelemetry::OpenTelemetryLayer;
+use tile::{ConfigManager, cache::CacheMode, logging, server, terrain::TerrainSettings};
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
 /// Default Cache-Control header for HTTP responses.
@@ -17,35 +12,16 @@ fn init_tracing() {
     let env_filter = tracing_subscriber::EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| "tile=info,tower_http=info".into());
 
-    // Use tracing-stackdriver on Cloud Run (K_SERVICE is set by Cloud Run)
+    // Cloud Logging JSON on Cloud Run (K_SERVICE is set by Cloud Run)
     if env::var("K_SERVICE").is_ok() {
-        // Get GCP project ID for Cloud Trace integration
+        // The project ID turns on logging.googleapis.com/trace correlation
         let project_id = env::var("GOOGLE_CLOUD_PROJECT")
             .or_else(|_| env::var("GCP_PROJECT"))
             .ok();
 
-        let stackdriver_layer = if let Some(project_id) = project_id {
-            tracing_stackdriver::layer()
-                .with_cloud_trace(tracing_stackdriver::CloudTraceConfiguration { project_id })
-        } else {
-            tracing_stackdriver::layer()
-        };
-
-        // Create OpenTelemetry tracer for context propagation.
-        // We use AlwaysOn sampler to ensure spans are created with proper span IDs.
-        // No exporter is configured since we only need context propagation,
-        // not actual trace export. tracing-stackdriver reads the OpenTelemetry context
-        // to output logging.googleapis.com/trace fields.
-        let provider = SdkTracerProvider::builder()
-            .with_config(TraceConfig::default().with_sampler(Sampler::AlwaysOn))
-            .build();
-        let tracer = provider.tracer("tile-server");
-        let otel_layer = OpenTelemetryLayer::new(tracer);
-
         tracing_subscriber::registry()
             .with(env_filter)
-            .with(otel_layer)
-            .with(stackdriver_layer)
+            .with(logging::layer(project_id))
             .init();
     } else {
         // Local development: use pretty console output

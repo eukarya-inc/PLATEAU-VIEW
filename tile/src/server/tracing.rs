@@ -10,14 +10,11 @@ use std::{
 };
 
 use http::{HeaderValue, Request};
-use opentelemetry::{
-    Context,
-    trace::{SpanContext, SpanId, TraceContextExt, TraceFlags, TraceId, TraceState},
-};
 use tower::{Layer, Service};
 use tower_http::trace::{MakeSpan, OnRequest};
 use tracing::Span;
-use tracing_opentelemetry::OpenTelemetrySpanExt;
+
+use crate::logging::{TraceIds, set_trace_ids};
 
 /// Cloud trace context extracted from request headers.
 #[derive(Debug, Clone)]
@@ -42,65 +39,48 @@ impl<B> MakeSpan<B> for TracingMakeSpan {
 }
 
 /// Custom on_request handler that logs when a request starts.
-/// Sets the OpenTelemetry parent context on the span for proper trace correlation.
-/// tracing-stackdriver will automatically add logging.googleapis.com/trace fields.
+/// Attaches the request's trace IDs to the span so its logs carry `logging.googleapis.com/trace`.
 #[derive(Clone, Debug)]
 pub(crate) struct TracingOnRequest;
 
 impl<B> OnRequest<B> for TracingOnRequest {
     fn on_request(&mut self, request: &Request<B>, span: &Span) {
-        // Extract trace context from request headers and set as parent
-        // This enables tracing-stackdriver to output logging.googleapis.com/trace fields
-        if let Some(otel_context) = extract_otel_context(request.headers()) {
-            span.set_parent(otel_context);
-        }
+        set_trace_ids(span, request_trace_ids(request.headers()));
         tracing::info!("<-- {} {}", request.method(), request.uri());
     }
 }
 
-/// Convert trace ID string to OpenTelemetry TraceId.
-/// Handles variable-length trace IDs by left-padding with zeros to 32 hex chars.
-fn parse_otel_trace_id(s: &str) -> TraceId {
+/// Parse a trace ID from its first 32 hex digits, ignoring any other characters.
+/// Shorter IDs are left-padded with zeros; an ID with no hex digits is 0.
+fn parse_trace_id(s: &str) -> u128 {
     let hex: String = s
         .chars()
         .filter(|c| c.is_ascii_hexdigit())
         .take(32)
         .collect();
-    let padded = format!("{:0>32}", hex);
-    TraceId::from_hex(&padded).unwrap_or(TraceId::INVALID)
+    u128::from_str_radix(&hex, 16).unwrap_or(0)
 }
 
-/// Convert span ID string to OpenTelemetry SpanId.
-/// Handles variable-length span IDs by left-padding with zeros to 16 hex chars.
-fn parse_otel_span_id(s: &str) -> SpanId {
+/// Parse a span ID from its first 16 hex digits, ignoring any other characters.
+/// Shorter IDs are left-padded with zeros; an ID with no hex digits is 0.
+fn parse_span_id(s: &str) -> u64 {
     let hex: String = s
         .chars()
         .filter(|c| c.is_ascii_hexdigit())
         .take(16)
         .collect();
-    let padded = format!("{:0>16}", hex);
-    SpanId::from_hex(&padded).unwrap_or(SpanId::INVALID)
+    u64::from_str_radix(&hex, 16).unwrap_or(0)
 }
 
-/// Extract OpenTelemetry context from HTTP headers.
-/// Returns Some(Context) if trace headers are found, None otherwise.
-fn extract_otel_context(headers: &http::HeaderMap) -> Option<Context> {
-    extract_trace_context(headers).map(|ctx| {
-        let trace_id = parse_otel_trace_id(&ctx.trace_id);
-        let span_id = ctx
-            .span_id
-            .as_ref()
-            .map(|s| parse_otel_span_id(s))
-            .unwrap_or(SpanId::INVALID);
-        let flags = if ctx.sampled {
-            TraceFlags::SAMPLED
-        } else {
-            TraceFlags::default()
-        };
-
-        let span_context = SpanContext::new(trace_id, span_id, flags, true, TraceState::default());
-        Context::current().with_remote_span_context(span_context)
-    })
+/// Trace IDs for a request's logs: the incoming trace ID and sampled flag when a trace
+/// header is present, otherwise a random trace ID. The span ID is always new.
+fn request_trace_ids(headers: &http::HeaderMap) -> TraceIds {
+    let mut ids = TraceIds::random();
+    if let Some(ctx) = extract_trace_context(headers) {
+        ids.trace_id = parse_trace_id(&ctx.trace_id);
+        ids.sampled = ctx.sampled;
+    }
+    ids
 }
 
 /// Tower layer that logs httpRequest on response and injects trace headers.
@@ -132,28 +112,19 @@ fn inject_trace_headers<B>(
         return;
     };
 
-    let trace_id = parse_otel_trace_id(&ctx.trace_id);
-    let span_id = ctx
-        .span_id
-        .as_ref()
-        .map(|s| parse_otel_span_id(s))
-        .unwrap_or(SpanId::INVALID);
+    let trace_id = parse_trace_id(&ctx.trace_id);
+    let span_id = ctx.span_id.as_deref().map_or(0, parse_span_id);
 
     // W3C traceparent: 00-{trace_id}-{span_id}-{flags}
     let flags = if ctx.sampled { "01" } else { "00" };
-    let traceparent = format!("00-{trace_id}-{span_id}-{flags}");
+    let traceparent = format!("00-{trace_id:032x}-{span_id:016x}-{flags}");
     if let Ok(value) = HeaderValue::from_str(&traceparent) {
         response.headers_mut().insert("traceparent", value);
     }
 
     // Google Cloud X-Cloud-Trace-Context: TRACE_ID/SPAN_ID;o=TRACE_TRUE
     let trace_true = if ctx.sampled { "1" } else { "0" };
-    let gcp_trace = format!(
-        "{}/{};o={}",
-        trace_id,
-        u64::from_be_bytes(span_id.to_bytes()),
-        trace_true
-    );
+    let gcp_trace = format!("{trace_id:032x}/{span_id};o={trace_true}");
     if let Ok(value) = HeaderValue::from_str(&gcp_trace) {
         response
             .headers_mut()
@@ -307,4 +278,62 @@ fn extract_trace_context(headers: &http::HeaderMap) -> Option<CloudTraceContext>
     }
 
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use http::HeaderMap;
+
+    use super::*;
+
+    fn headers(name: &'static str, value: &str) -> HeaderMap {
+        let mut headers = HeaderMap::new();
+        headers.insert(name, HeaderValue::from_str(value).unwrap());
+        headers
+    }
+
+    #[test]
+    fn request_trace_ids_follow_the_incoming_header() {
+        let ids = request_trace_ids(&headers(
+            "traceparent",
+            "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+        ));
+        assert_eq!(ids.trace_id, 0x4bf92f3577b34da6a3ce929d0e0e4736);
+        assert!(ids.sampled);
+        assert_ne!(ids.span_id, 0);
+
+        let ids = request_trace_ids(&headers("x-cloud-trace-context", "abc/123;o=0"));
+        assert_eq!(ids.trace_id, 0xabc);
+        assert!(!ids.sampled);
+
+        let ids = request_trace_ids(&HeaderMap::new());
+        assert_ne!(ids.trace_id, 0);
+        assert!(!ids.sampled);
+    }
+
+    #[test]
+    fn injects_w3c_and_google_trace_headers() {
+        let ctx = extract_trace_context(&headers(
+            "traceparent",
+            "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+        ));
+        let mut response = http::Response::new(());
+        inject_trace_headers(&mut response, ctx.as_ref());
+        assert_eq!(
+            response.headers()["traceparent"],
+            "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+        );
+        assert_eq!(
+            response.headers()["x-cloud-trace-context"],
+            "4bf92f3577b34da6a3ce929d0e0e4736/67667974448284343;o=1"
+        );
+
+        let ctx = extract_trace_context(&headers("cf-ray", "8a1b2c3d4e5f6789-NRT"));
+        let mut response = http::Response::new(());
+        inject_trace_headers(&mut response, ctx.as_ref());
+        assert_eq!(
+            response.headers()["traceparent"],
+            "00-00000000000000008a1b2c3d4e5f6789-0000000000000000-00"
+        );
+    }
 }
