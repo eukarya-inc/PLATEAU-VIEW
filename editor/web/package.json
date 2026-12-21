@@ -68,7 +68,7 @@
     "@vitest/coverage-v8": "4.1.12",
     "@welldone-software/why-did-you-render": "8.0.3",
     "autoprefixer": "10.4.20",
-    "del-cli": "5.1.0",
+    "del-cli": "7.0.0",
     "dotenv": "16.4.5",
     "eslint": "9.9.1",
     "eslint-config-reearth": "0.3.6",
@@ -191,6 +191,9 @@
     "i18next@npm:^23.5.1 || ^24.2.0": "26.7.2",
     "lodash-es@npm:4.17.21": "4.18.1",
     "lodash@npm:~4.17.0": "4.18.1",
+    "rimraf@npm:^2.5.4": "6.1.5",
+    "rimraf@npm:^3.0.2": "6.1.5",
+    "typescript-eslint@npm:8.2.0": "8.76.0",
     "uuid@npm:^9.0.0": "11.1.1",
     "vite@npm:^6.0.0 || ^7.0.0 || ^8.0.0": "6.4.6",
     "yaml@npm:~2.5.0": "2.9.1"
