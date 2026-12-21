@@ -88,7 +88,7 @@ export type ConvertableComponent = Exclude<View2FieldComponent["type"], GeneralC
 export type InferView3Component<
   K extends ConvertableComponent,
   C extends typeof CORRESPONDING_COMPONENT = typeof CORRESPONDING_COMPONENT,
-> = C[K] extends Array<any>
+> = C[K] extends any[]
   ? {
       [K2 in Exclude<C[K][number], undefined>]: Omit<View3Component<K2>, "value">;
     }[Exclude<C[K][number], undefined>]
@@ -703,9 +703,9 @@ export const CORRESPONDING_COMPONENT = {
   buildingColor: TILESET_BUILDING_MODEL_COLOR,
   floodColor: TILESET_FLOOD_MODEL_COLOR,
   floodFilter: TILESET_FLOOD_MODEL_FILTER,
-} satisfies {
-  [K in ConvertableComponent]:
-    | View3ComponentGroup["components"][number]["type"]
-    | View3ComponentGroup["components"][number]["type"][]
-    | undefined;
-};
+} satisfies Record<
+  ConvertableComponent,
+  | View3ComponentGroup["components"][number]["type"]
+  | View3ComponentGroup["components"][number]["type"][]
+  | undefined
+>;
