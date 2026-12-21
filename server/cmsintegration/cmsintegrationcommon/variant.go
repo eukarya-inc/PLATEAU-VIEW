@@ -182,6 +182,19 @@ func MergeConvertedAssets(existing, converted []string, names map[string]string)
 	return res, nil
 }
 
+// ConvertedAssetsGoToGroups reports whether the converted assets of the item are put in its
+// groups (MergeConvertedItems) and not in its data field (MergeConvertedAssets).
+//
+// useGroups is the setting of the feature type. An item that already keeps assets in its groups
+// gets the converted assets there whatever the setting says: with the setting off by mistake,
+// they went to the data field, beside the groups of the same data, and the data catalog made
+// another dataset of them. So the setting decides only for an item with no assets in groups.
+func ConvertedAssetsGoToGroups(useGroups bool, existing []FeatureItemDatum) bool {
+	return useGroups || slices.ContainsFunc(existing, func(d FeatureItemDatum) bool {
+		return len(d.Data) > 0
+	})
+}
+
 // MatchConvertedKeys returns converted with its keys replaced by the keys of the existing
 // groups that hold the same data, so that MergeConvertedItems puts the converted assets in them
 // and does not make new groups beside them.

@@ -137,3 +137,15 @@ func TestReconverterStart(t *testing.T) {
 		assert.Equal(t, 1, calls["a"])
 	})
 }
+
+func TestDataAssetURLs(t *testing.T) {
+	asset := func(u string) map[string]any { return map[string]any{"url": u} }
+	item := &cms.Item{Fields: []*cms.Field{
+		{ID: "grp-data", Key: "data", Group: "g1", Value: []any{asset("a_mvt.zip")}},
+		{ID: "top-data", Key: "data", Value: []any{asset("b_mvt.zip")}},
+		// saved under the ID of the data field out of the groups: not delivered
+		{ID: "top-data", Key: "data", Group: "g1", Value: []any{asset("a_mvt.zip"), asset("a_mvt_jgd2024.zip")}},
+		{ID: "grp-key", Key: "key", Group: "g1", Value: "area_Zone"},
+	}}
+	assert.Equal(t, []string{"a_mvt.zip", "b_mvt.zip"}, dataAssetURLs(item))
+}
