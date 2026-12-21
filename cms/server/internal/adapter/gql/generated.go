@@ -1094,7 +1094,7 @@ func (e *executableSchema) Schema() *ast.Schema {
 	return parsedSchema
 }
 
-func (e *executableSchema) Complexity(typeName, field string, childComplexity int, rawArgs map[string]any) (int, bool) {
+func (e *executableSchema) Complexity(ctx context.Context, typeName, field string, childComplexity int, rawArgs map[string]any) (int, bool) {
 	ec := executionContext{nil, e, 0, 0, nil}
 	_ = ec
 	switch typeName + "." + field {
@@ -2441,7 +2441,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_addComment_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_addComment_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2453,7 +2453,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_addIntegrationToWorkspace_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_addIntegrationToWorkspace_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2465,7 +2465,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_addUsersToWorkspace_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_addUsersToWorkspace_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2477,7 +2477,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_approveRequest_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_approveRequest_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2489,7 +2489,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createAsset_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createAsset_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2501,7 +2501,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createAssetUpload_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createAssetUpload_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2513,7 +2513,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createField_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createField_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2525,7 +2525,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createFields_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createFields_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2537,7 +2537,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createGroup_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createGroup_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2549,7 +2549,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createIntegration_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createIntegration_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2561,7 +2561,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2573,7 +2573,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createModel_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createModel_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2585,7 +2585,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createProject_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createProject_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2597,7 +2597,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createRequest_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createRequest_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2609,7 +2609,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createThreadWithComment_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createThreadWithComment_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2621,7 +2621,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2633,7 +2633,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createWebhook_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createWebhook_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2645,7 +2645,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_createWorkspace_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createWorkspace_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2657,7 +2657,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_decompressAsset_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_decompressAsset_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2669,7 +2669,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteAsset_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteAsset_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2681,7 +2681,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteAssets_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteAssets_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2693,7 +2693,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteComment_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteComment_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2705,7 +2705,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteField_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteField_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2717,7 +2717,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteGroup_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteGroup_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2729,7 +2729,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteIntegration_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteIntegration_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2741,7 +2741,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteIntegrations_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteIntegrations_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2753,7 +2753,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2765,7 +2765,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteMe_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteMe_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2777,7 +2777,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteModel_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteModel_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2789,7 +2789,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteProject_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteProject_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2801,7 +2801,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteRequest_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteRequest_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2813,7 +2813,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2825,7 +2825,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteWebhook_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteWebhook_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2837,7 +2837,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteWorkspace_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteWorkspace_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2849,7 +2849,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_publishItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_publishItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2861,7 +2861,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_publishModel_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_publishModel_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2873,7 +2873,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_publishModels_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_publishModels_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2885,7 +2885,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_regenerateIntegrationToken_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_regenerateIntegrationToken_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2897,7 +2897,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_regeneratePublicApiToken_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_regeneratePublicApiToken_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2909,7 +2909,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_removeIntegrationFromWorkspace_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_removeIntegrationFromWorkspace_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2921,7 +2921,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_removeMultipleMembersFromWorkspace_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_removeMultipleMembersFromWorkspace_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2933,7 +2933,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_removeMyAuth_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_removeMyAuth_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2945,7 +2945,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_unpublishItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_unpublishItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2957,7 +2957,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateAsset_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateAsset_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2969,7 +2969,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateComment_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateComment_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2981,7 +2981,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateField_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateField_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -2993,7 +2993,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateFields_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateFields_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3005,7 +3005,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateGroup_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateGroup_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3017,7 +3017,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateGroupsOrder_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateGroupsOrder_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3029,7 +3029,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateIntegration_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateIntegration_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3041,7 +3041,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateIntegrationOfWorkspace_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateIntegrationOfWorkspace_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3053,7 +3053,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3065,7 +3065,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateMe_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateMe_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3077,7 +3077,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateModel_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateModel_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3089,7 +3089,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateModelsOrder_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateModelsOrder_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3101,7 +3101,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateProject_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateProject_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3113,7 +3113,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateRequest_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateRequest_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3125,7 +3125,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateUserOfWorkspace_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateUserOfWorkspace_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3137,7 +3137,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3149,7 +3149,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateViewsOrder_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateViewsOrder_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3161,7 +3161,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateWebhook_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateWebhook_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3173,7 +3173,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateWorkspace_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateWorkspace_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3185,7 +3185,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Mutation_updateWorkspaceSettings_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateWorkspaceSettings_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3449,7 +3449,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_assetFile_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_assetFile_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3461,7 +3461,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_assets_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_assets_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3473,7 +3473,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_checkGroupKeyAvailability_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_checkGroupKeyAvailability_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3485,7 +3485,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_checkModelKeyAvailability_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_checkModelKeyAvailability_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3497,7 +3497,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_checkProjectAlias_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_checkProjectAlias_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3509,7 +3509,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_groups_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_groups_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3521,7 +3521,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_isItemReferenced_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_isItemReferenced_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3540,7 +3540,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_models_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_models_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3552,7 +3552,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_modelsByGroup_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_modelsByGroup_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3564,7 +3564,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_node_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_node_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3576,7 +3576,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_nodes_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_nodes_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3588,7 +3588,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_projects_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_projects_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3600,7 +3600,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_requests_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_requests_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3612,7 +3612,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_searchItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_searchItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3624,7 +3624,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_userSearch_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_userSearch_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3636,7 +3636,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_versionsByItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_versionsByItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -3648,7 +3648,7 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 			break
 		}
 
-		args, err := ec.field_Query_view_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_view_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
@@ -19398,7 +19398,7 @@ func (ec *executionContext) _MultipleFieldCondition_value(ctx context.Context, f
 		}
 		return graphql.Null
 	}
-	res := resTmp.([]any)
+	res := resTmp.([]interface{})
 	fc.Result = res
 	return ec.marshalNAny2ᚕinterfaceᚄ(ctx, field.Selections, res)
 }
@@ -50045,6 +50045,7 @@ func (ec *executionContext) marshalNAny2interface(ctx context.Context, sel ast.S
 		}
 		return graphql.Null
 	}
+	_ = sel
 	res := graphql.MarshalAny(v)
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -50054,7 +50055,7 @@ func (ec *executionContext) marshalNAny2interface(ctx context.Context, sel ast.S
 	return res
 }
 
-func (ec *executionContext) unmarshalNAny2ᚕinterfaceᚄ(ctx context.Context, v any) ([]any, error) {
+func (ec *executionContext) unmarshalNAny2ᚕinterfaceᚄ(ctx context.Context, v any) ([]interface{}, error) {
 	var vSlice []any
 	vSlice = graphql.CoerceList(v)
 	var err error
@@ -50069,7 +50070,7 @@ func (ec *executionContext) unmarshalNAny2ᚕinterfaceᚄ(ctx context.Context, v
 	return res, nil
 }
 
-func (ec *executionContext) marshalNAny2ᚕinterfaceᚄ(ctx context.Context, sel ast.SelectionSet, v []any) graphql.Marshaler {
+func (ec *executionContext) marshalNAny2ᚕinterfaceᚄ(ctx context.Context, sel ast.SelectionSet, v []interface{}) graphql.Marshaler {
 	ret := make(graphql.Array, len(v))
 	for i := range v {
 		ret[i] = ec.marshalNAny2interface(ctx, sel, v[i])
@@ -50265,6 +50266,7 @@ func (ec *executionContext) unmarshalNBoolean2bool(ctx context.Context, v any) (
 }
 
 func (ec *executionContext) marshalNBoolean2bool(ctx context.Context, sel ast.SelectionSet, v bool) graphql.Marshaler {
+	_ = sel
 	res := graphql.MarshalBoolean(v)
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -50509,6 +50511,7 @@ func (ec *executionContext) unmarshalNCursor2githubᚗcomᚋreearthᚋreearthx�
 }
 
 func (ec *executionContext) marshalNCursor2githubᚗcomᚋreearthᚋreearthxᚋusecasexᚐCursor(ctx context.Context, sel ast.SelectionSet, v usecasex.Cursor) graphql.Marshaler {
+	_ = sel
 	res := graphql.MarshalString(string(v))
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -50524,6 +50527,7 @@ func (ec *executionContext) unmarshalNDateTime2timeᚐTime(ctx context.Context, 
 }
 
 func (ec *executionContext) marshalNDateTime2timeᚐTime(ctx context.Context, sel ast.SelectionSet, v time.Time) graphql.Marshaler {
+	_ = sel
 	res := graphql.MarshalTime(v)
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -50644,6 +50648,7 @@ func (ec *executionContext) unmarshalNFileSize2int64(ctx context.Context, v any)
 }
 
 func (ec *executionContext) marshalNFileSize2int64(ctx context.Context, sel ast.SelectionSet, v int64) graphql.Marshaler {
+	_ = sel
 	res := graphql.MarshalInt64(v)
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -50659,6 +50664,7 @@ func (ec *executionContext) unmarshalNFloat2float64(ctx context.Context, v any) 
 }
 
 func (ec *executionContext) marshalNFloat2float64(ctx context.Context, sel ast.SelectionSet, v float64) graphql.Marshaler {
+	_ = sel
 	res := graphql.MarshalFloatContext(v)
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -50905,6 +50911,7 @@ func (ec *executionContext) unmarshalNID2githubᚗcomᚋeukaryaᚑincᚋPLATEAU�
 }
 
 func (ec *executionContext) marshalNID2githubᚗcomᚋeukaryaᚑincᚋPLATEAUᚑVIEWᚑ3ᚗ0ᚋcmsᚋserverᚋinternalᚋadapterᚋgqlᚋgqlmodelᚐID(ctx context.Context, sel ast.SelectionSet, v gqlmodel.ID) graphql.Marshaler {
+	_ = sel
 	res := graphql.MarshalString(string(v))
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -50950,6 +50957,7 @@ func (ec *executionContext) unmarshalNInt2int(ctx context.Context, v any) (int, 
 }
 
 func (ec *executionContext) marshalNInt2int(ctx context.Context, sel ast.SelectionSet, v int) graphql.Marshaler {
+	_ = sel
 	res := graphql.MarshalInt(v)
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -51292,6 +51300,7 @@ func (ec *executionContext) unmarshalNLang2golangᚗorgᚋxᚋtextᚋlanguageᚐ
 }
 
 func (ec *executionContext) marshalNLang2golangᚗorgᚋxᚋtextᚋlanguageᚐTag(ctx context.Context, sel ast.SelectionSet, v language.Tag) graphql.Marshaler {
+	_ = sel
 	res := gqlmodel.MarshalLang(v)
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -52333,6 +52342,7 @@ func (ec *executionContext) unmarshalNString2string(ctx context.Context, v any) 
 }
 
 func (ec *executionContext) marshalNString2string(ctx context.Context, sel ast.SelectionSet, v string) graphql.Marshaler {
+	_ = sel
 	res := graphql.MarshalString(v)
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -52438,6 +52448,7 @@ func (ec *executionContext) unmarshalNURL2netᚋurlᚐURL(ctx context.Context, v
 }
 
 func (ec *executionContext) marshalNURL2netᚋurlᚐURL(ctx context.Context, sel ast.SelectionSet, v url.URL) graphql.Marshaler {
+	_ = sel
 	res := gqlmodel.MarshalURL(v)
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -52974,6 +52985,7 @@ func (ec *executionContext) unmarshalN__DirectiveLocation2string(ctx context.Con
 }
 
 func (ec *executionContext) marshalN__DirectiveLocation2string(ctx context.Context, sel ast.SelectionSet, v string) graphql.Marshaler {
+	_ = sel
 	res := graphql.MarshalString(v)
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -53162,6 +53174,7 @@ func (ec *executionContext) unmarshalN__TypeKind2string(ctx context.Context, v a
 }
 
 func (ec *executionContext) marshalN__TypeKind2string(ctx context.Context, sel ast.SelectionSet, v string) graphql.Marshaler {
+	_ = sel
 	res := graphql.MarshalString(v)
 	if res == graphql.Null {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -53198,6 +53211,8 @@ func (ec *executionContext) marshalOAny2interface(ctx context.Context, sel ast.S
 	if v == nil {
 		return graphql.Null
 	}
+	_ = sel
+	_ = ctx
 	res := graphql.MarshalAny(v)
 	return res
 }
@@ -53334,6 +53349,8 @@ func (ec *executionContext) unmarshalOBoolean2bool(ctx context.Context, v any) (
 }
 
 func (ec *executionContext) marshalOBoolean2bool(ctx context.Context, sel ast.SelectionSet, v bool) graphql.Marshaler {
+	_ = sel
+	_ = ctx
 	res := graphql.MarshalBoolean(v)
 	return res
 }
@@ -53350,6 +53367,8 @@ func (ec *executionContext) marshalOBoolean2ᚖbool(ctx context.Context, sel ast
 	if v == nil {
 		return graphql.Null
 	}
+	_ = sel
+	_ = ctx
 	res := graphql.MarshalBoolean(*v)
 	return res
 }
@@ -53498,6 +53517,8 @@ func (ec *executionContext) marshalOCursor2ᚖgithubᚗcomᚋreearthᚋreearthx�
 	if v == nil {
 		return graphql.Null
 	}
+	_ = sel
+	_ = ctx
 	res := graphql.MarshalString(string(*v))
 	return res
 }
@@ -53514,6 +53535,8 @@ func (ec *executionContext) marshalODateTime2ᚖtimeᚐTime(ctx context.Context,
 	if v == nil {
 		return graphql.Null
 	}
+	_ = sel
+	_ = ctx
 	res := graphql.MarshalTime(*v)
 	return res
 }
@@ -53656,6 +53679,7 @@ func (ec *executionContext) marshalOFloat2ᚖfloat64(ctx context.Context, sel as
 	if v == nil {
 		return graphql.Null
 	}
+	_ = sel
 	res := graphql.MarshalFloatContext(*v)
 	return graphql.WrapContextMarshaler(ctx, res)
 }
@@ -53730,6 +53754,8 @@ func (ec *executionContext) marshalOID2ᚖgithubᚗcomᚋeukaryaᚑincᚋPLATEAU
 	if v == nil {
 		return graphql.Null
 	}
+	_ = sel
+	_ = ctx
 	res := graphql.MarshalString(string(*v))
 	return res
 }
@@ -53746,6 +53772,8 @@ func (ec *executionContext) marshalOInt2ᚖint(ctx context.Context, sel ast.Sele
 	if v == nil {
 		return graphql.Null
 	}
+	_ = sel
+	_ = ctx
 	res := graphql.MarshalInt(*v)
 	return res
 }
@@ -53859,6 +53887,8 @@ func (ec *executionContext) marshalOLang2ᚖgolangᚗorgᚋxᚋtextᚋlanguage�
 	if v == nil {
 		return graphql.Null
 	}
+	_ = sel
+	_ = ctx
 	res := gqlmodel.MarshalLang(*v)
 	return res
 }
@@ -54558,6 +54588,8 @@ func (ec *executionContext) marshalOString2ᚖstring(ctx context.Context, sel as
 	if v == nil {
 		return graphql.Null
 	}
+	_ = sel
+	_ = ctx
 	res := graphql.MarshalString(*v)
 	return res
 }
@@ -54661,6 +54693,8 @@ func (ec *executionContext) marshalOURL2ᚖnetᚋurlᚐURL(ctx context.Context, 
 	if v == nil {
 		return graphql.Null
 	}
+	_ = sel
+	_ = ctx
 	res := gqlmodel.MarshalURL(*v)
 	return res
 }
@@ -54727,6 +54761,8 @@ func (ec *executionContext) marshalOUpload2ᚖgithubᚗcomᚋ99designsᚋgqlgen�
 	if v == nil {
 		return graphql.Null
 	}
+	_ = sel
+	_ = ctx
 	res := graphql.MarshalUpload(*v)
 	return res
 }

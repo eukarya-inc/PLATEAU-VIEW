@@ -41,7 +41,7 @@ func baseSeederWorkspace(ctx context.Context, r *repo.Container, _ *gateway.Cont
 		Name("e2e").
 		Email("e2e@e2e.com").
 		Workspace(wId).
-		Lang(language.English).
+		Metadata(user.MetadataFrom("", "", "", language.English, user.ThemeDefault)).
 		MustBuild()
 	if err := r.User.Save(ctx, u); err != nil {
 		return err

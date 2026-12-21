@@ -28,8 +28,7 @@ func baseSeederHTTPUser(ctx context.Context, r *repo.Container, _ *gateway.Conta
 				Sub:      "sub",
 			},
 		}).
-		Theme(user.ThemeDark).
-		Lang(language.Japanese).
+		Metadata(user.MetadataFrom("", "", "", language.Japanese, user.ThemeDark)).
 		Workspace(wId).
 		MustBuild()
 	if err := r.User.Save(ctx, u); err != nil {
