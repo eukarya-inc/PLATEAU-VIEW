@@ -59,7 +59,6 @@ export default defineConfig({
     testTimeout: 20_000,
     exclude: [...configDefaults.exclude, "e2e/**/*"],
     coverage: {
-      all: true,
       include: ["src/**/*.ts", "src/**/*.tsx"],
       exclude: [
         "src/**/*.d.ts",
