@@ -1,6 +1,6 @@
 module github.com/eukarya-inc/PLATEAU-VIEW/server
 
-go 1.26.0
+go 1.26.2
 
 require (
 	cloud.google.com/go/batch v1.14.0
@@ -30,7 +30,7 @@ require (
 	github.com/paulmach/go.geojson v1.5.0
 	github.com/paulmach/orb v0.11.1
 	github.com/reearth/reearth-cms-api/go v1.2.1-0.20261216114446-b35d848e729a
-	github.com/reearth/reearthx v0.0.0-20250514022647-16f9d767d93f
+	github.com/reearth/reearthx v0.0.0-20261221085952-14656936d407
 	github.com/samber/lo v1.53.0
 	github.com/sendgrid/sendgrid-go v3.16.0+incompatible
 	github.com/spf13/afero v1.15.0
@@ -41,7 +41,7 @@ require (
 	github.com/vektah/gqlparser/v2 v2.5.27
 	github.com/vincent-petithory/dataurl v1.0.0
 	golang.org/x/net v0.65.0
-	golang.org/x/oauth2 v0.36.0
+	golang.org/x/oauth2 v0.38.0
 	golang.org/x/sync v0.25.0
 	google.golang.org/api v0.264.0
 	google.golang.org/grpc v1.83.2
@@ -72,7 +72,7 @@ require (
 	github.com/Kagami/go-avif v0.1.0 // indirect
 	github.com/agnivade/levenshtein v1.2.1 // indirect
 	github.com/andybalholm/brotli v1.2.7 // indirect
-	github.com/auth0/go-jwt-middleware/v2 v2.2.1 // indirect
+	github.com/auth0/go-jwt-middleware/v2 v2.3.0 // indirect
 	github.com/benoitkugler/textlayout v0.3.1 // indirect
 	github.com/benoitkugler/textprocessing v0.0.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
@@ -84,13 +84,14 @@ require (
 	github.com/felixge/httpsnoop v1.0.4 // indirect
 	github.com/gabriel-vasile/mimetype v1.4.9 // indirect
 	github.com/go-fonts/latin-modern v0.3.3 // indirect
-	github.com/go-jose/go-jose/v4 v4.1.6 // indirect
+	github.com/go-jose/go-jose/v4 v4.1.9 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/go-text/typesetting v0.3.0 // indirect
 	github.com/go-viper/mapstructure/v2 v2.4.0 // indirect
 	github.com/goccy/go-yaml v1.17.1 // indirect
 	github.com/gogo/protobuf v1.3.2 // indirect
+	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
 	github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0 // indirect
 	github.com/google/jsonschema-go v0.4.2 // indirect
 	github.com/google/s2a-go v0.1.9 // indirect
@@ -100,6 +101,7 @@ require (
 	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
 	github.com/kolesa-team/go-webp v1.0.5 // indirect
+	github.com/labstack/echo/v5 v5.1.0 // indirect
 	github.com/maruel/panicparse/v2 v2.5.0 // indirect
 	github.com/nicksnyder/go-i18n/v2 v2.6.0 // indirect
 	github.com/opentracing/opentracing-go v1.2.0 // indirect
@@ -156,7 +158,6 @@ require (
 	cloud.google.com/go/run v1.15.0
 	github.com/go-playground/locales v0.14.1 // indirect
 	github.com/go-playground/universal-translator v0.18.1 // indirect
-	github.com/golang-jwt/jwt v3.2.2+incompatible // indirect
 	github.com/labstack/gommon v0.5.0
 	github.com/leodido/go-urn v1.4.0 // indirect
 	github.com/mattn/go-colorable v0.1.15 // indirect
@@ -172,7 +173,7 @@ require (
 	go.uber.org/multierr v1.11.0 // indirect
 	go.uber.org/zap v1.27.0 // indirect
 	golang.org/x/crypto v0.61.0 // indirect
-	golang.org/x/exp v0.0.0-20250506013437-ce4c2cf36ca6
+	golang.org/x/exp v0.0.0-20250531010427-b6e5de432a8b
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0
 	golang.org/x/time v0.15.0
