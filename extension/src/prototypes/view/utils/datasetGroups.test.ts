@@ -1,8 +1,14 @@
 import { expect, test } from "vitest";
 
-import { DatasetTypeCategory } from "../../../shared/graphql/types/catalog";
+import {
+  DatasetFragmentFragment,
+  DatasetTypeCategory,
+} from "../../../shared/graphql/types/catalog";
 
 import { getDatasetGroups } from "./datasetGroups";
+
+// Fixtures set only the fields getDatasetGroups reads.
+const asDatasets = (datasets: object[]) => datasets as DatasetFragmentFragment[];
 
 test("Dataset group", () => {
   const d1 = {
@@ -51,7 +57,7 @@ test("Dataset group", () => {
   };
   const datasets = [d1, d2, d3];
 
-  expect(getDatasetGroups({ datasets })).toStrictEqual({
+  expect(getDatasetGroups({ datasets: asDatasets(datasets) })).toStrictEqual({
     typicalTypeGroups: [
       {
         datasets: [{ folderPath: "道路モデル（東京都23区）", ...d2 }],
@@ -168,7 +174,7 @@ test("Dataset group with sample data", () => {
 
   const datasets = [d1, d2, d3, d4, d5, d6];
 
-  expect(getDatasetGroups({ datasets })).toStrictEqual({
+  expect(getDatasetGroups({ datasets: asDatasets(datasets) })).toStrictEqual({
     typicalTypeGroups: [],
     dataGroups: [
       {
@@ -308,7 +314,7 @@ test("Dataset group with city dataset", () => {
     d_city_tree_item_2,
   ];
 
-  expect(getDatasetGroups({ datasets })).toStrictEqual({
+  expect(getDatasetGroups({ datasets: asDatasets(datasets) })).toStrictEqual({
     typicalTypeGroups: [
       {
         datasets: [{ folderPath: "建築物モデル（千代田区）", ...d_bldg }],
