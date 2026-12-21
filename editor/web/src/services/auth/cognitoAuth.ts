@@ -1,25 +1,30 @@
-import { Auth, CognitoUser } from "@aws-amplify/auth";
 import { logOutFromTenant } from "@reearth/services/config";
+import {
+  fetchAuthSession,
+  getCurrentUser,
+  signInWithRedirect,
+  signOut,
+  type AuthUser
+} from "aws-amplify/auth";
 import { useState, useEffect } from "react";
 
 import type { AuthHook } from "./authHook";
 
+const errorMessage = (err: unknown) =>
+  err instanceof Error ? err.message : JSON.stringify(err);
+
 export const useCognitoAuth = (): AuthHook => {
-  const [user, setUser] = useState<CognitoUser | null>(null);
+  const [user, setUser] = useState<AuthUser | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const checkUser = async () => {
       try {
-        const cognitoUser = await Auth.currentAuthenticatedUser();
+        const cognitoUser = await getCurrentUser();
         setUser(cognitoUser);
       } catch (err) {
-        if (err instanceof Error) {
-          setError(err.message);
-        } else {
-          setError(JSON.stringify(err));
-        }
+        setError(errorMessage(err));
       }
       setIsLoading(false);
     };
@@ -28,26 +33,27 @@ export const useCognitoAuth = (): AuthHook => {
   }, []);
 
   const getAccessToken = async () => {
-    const session = await Auth.currentSession();
-    return session.getIdToken().getJwtToken();
+    // fetchAuthSession refreshes expired tokens with the refresh token.
+    const { tokens } = await fetchAuthSession();
+    const idToken = tokens?.idToken?.toString();
+    if (!idToken) {
+      throw new Error("No current user");
+    }
+    return idToken;
   };
 
   const login = () => {
     logOutFromTenant();
-    Auth.federatedSignIn();
+    signInWithRedirect().catch((err) => setError(errorMessage(err)));
   };
 
   const logout = async () => {
     logOutFromTenant();
     try {
-      await Auth.signOut();
+      await signOut();
       setUser(null);
     } catch (err) {
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError(JSON.stringify(err));
-      }
+      setError(errorMessage(err));
     }
   };
 
