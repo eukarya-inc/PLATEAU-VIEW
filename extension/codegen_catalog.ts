@@ -17,6 +17,9 @@ const config: CodegenConfig = {
       },
       config: {
         useTypeImports: true,
+        enumType: "native",
+        nonOptionalTypename: true,
+        defaultScalarType: "any",
         scalar: {
           DateTime: "Date",
         },
