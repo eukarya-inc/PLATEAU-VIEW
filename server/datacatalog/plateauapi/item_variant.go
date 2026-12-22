@@ -155,8 +155,9 @@ func PlateauDatasetItemsOfEveryCrs(items []*PlateauDatasetItem) []*PlateauDatase
 // does: a nil crs means DefaultCrs, items without a CRS are always kept, and an item of
 // another CRS is never used in place of a missing one.
 //
-// Only the generic datasets made from PLATEAU datasets (see PlateauDatasetToGenericDataset)
-// have items with a CRS.
+// The generic datasets made from PLATEAU datasets (see PlateauDatasetToGenericDataset) and
+// the use case data that has a JGD2024 version registered have items with a CRS. Use case
+// data without one has no CRS, so it is returned for every CRS.
 func FilterGenericDatasetItems(items []*GenericDatasetItem, crs *Crs) []*GenericDatasetItem {
 	targetCrs := DefaultCrs
 	if crs != nil {

@@ -409,13 +409,17 @@ func (c *GenericItem) Stage() stage {
 }
 
 type GenericItemDataset struct {
-	ID         string `json:"id,omitempty" cms:"id"`
-	Name       string `json:"name,omitempty" cms:"item_name,text"`
-	Data       string `json:"data,omitempty" cms:"data,-"`
-	Desc       string `json:"desc,omitempty" cms:"desc,textarea"`
-	DataURL    string `json:"url,omitempty" cms:"url,url"`
-	DataFormat string `json:"format,omitempty" cms:"format,select"`
-	LayerName  string `json:"layer,omitempty" cms:"layer,text"`
+	ID      string `json:"id,omitempty" cms:"id"`
+	Name    string `json:"name,omitempty" cms:"item_name,text"`
+	Data    string `json:"data,omitempty" cms:"data,-"`
+	Desc    string `json:"desc,omitempty" cms:"desc,textarea"`
+	DataURL string `json:"url,omitempty" cms:"url,url"`
+	// DataJGD2024 and DataURLJGD2024 are the JGD2024 version of Data and DataURL: the same
+	// data with JGD2024 heights. They are optional, and so are the fields in CMS.
+	DataJGD2024    string `json:"data_jgd2024,omitempty" cms:"data_jgd2024,-"`
+	DataURLJGD2024 string `json:"url_jgd2024,omitempty" cms:"url_jgd2024,url"`
+	DataFormat     string `json:"format,omitempty" cms:"format,select"`
+	LayerName      string `json:"layer,omitempty" cms:"layer,text"`
 }
 
 func GenericItemFrom(item *cms.Item) (i *GenericItem) {
@@ -427,6 +431,7 @@ func GenericItemFrom(item *cms.Item) (i *GenericItem) {
 
 	for ind, d := range i.Items {
 		i.Items[ind].Data = valueToAssetURL(item.FieldByKeyAndGroup("data", d.ID).GetValue())
+		i.Items[ind].DataJGD2024 = valueToAssetURL(item.FieldByKeyAndGroup("data_jgd2024", d.ID).GetValue())
 	}
 	return
 }

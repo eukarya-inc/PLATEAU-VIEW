@@ -88,6 +88,16 @@ func TestGenericItemFrom(t *testing.T) {
 				Group: "item1",
 				Value: "desc1",
 			},
+			{
+				Key:   "data_jgd2024",
+				Group: "item1",
+				Value: map[string]any{"url": "url1_jgd2024"},
+			},
+			{
+				Key:   "url_jgd2024",
+				Group: "item1",
+				Value: "https://example.com/jgd2024",
+			},
 		},
 	}
 
@@ -95,9 +105,11 @@ func TestGenericItemFrom(t *testing.T) {
 		ID: "id",
 		Items: []GenericItemDataset{
 			{
-				ID:   "item1",
-				Data: "url1",
-				Desc: "desc1",
+				ID:             "item1",
+				Data:           "url1",
+				Desc:           "desc1",
+				DataJGD2024:    "url1_jgd2024",
+				DataURLJGD2024: "https://example.com/jgd2024",
 			},
 		},
 	}

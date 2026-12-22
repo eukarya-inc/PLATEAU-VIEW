@@ -33,6 +33,22 @@ test("findDatasetItemById of sample data", () => {
   expect(findDatasetItemById(jgd2011, "di_13999_bldg__sample_lod2_jgd2024")).toBe(jgd2011[1]);
 });
 
+test("findDatasetItemById of use case data", () => {
+  // the ID of a use case item is the ID of its row in CMS, plus "_jgd2024" for the JGD2024
+  // version; an item without a JGD2024 version is in the lists of both CRSs
+  const jgd2011 = [
+    { id: "di_01kbfd1m926z8bqwmar6kj2g7g" },
+    { id: "di_01kbfd4nc32e11t4kdms0epdn5" },
+  ];
+  const jgd2024 = [
+    { id: "di_01kbfd1m926z8bqwmar6kj2g7g_jgd2024" },
+    { id: "di_01kbfd4nc32e11t4kdms0epdn5" },
+  ];
+  expect(findDatasetItemById(jgd2024, "di_01kbfd1m926z8bqwmar6kj2g7g")).toBe(jgd2024[0]);
+  expect(findDatasetItemById(jgd2011, "di_01kbfd1m926z8bqwmar6kj2g7g_jgd2024")).toBe(jgd2011[0]);
+  expect(findDatasetItemById(jgd2024, "di_01kbfd4nc32e11t4kdms0epdn5")).toBe(jgd2024[1]);
+});
+
 test("findDatasetItemById", () => {
   const jgd2011 = [{ id: "d_bldg_lod1" }, { id: "d_bldg_lod2" }];
   const jgd2024 = [{ id: "d_bldg_lod1_jgd2024" }, { id: "d_bldg_lod2_jgd2024" }];
