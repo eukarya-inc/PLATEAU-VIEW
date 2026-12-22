@@ -122,6 +122,35 @@ wait_for_run() {
   return 1
 }
 
+# repository_dispatch で起動されたランが現れるまでポーリングして待つ。
+# そのランの headSha は dispatch 時点のデフォルトブランチの HEAD であり、CI のコミットと
+# 一致するとは限らないので、SHA ではなく「since（ISO 8601, UTC）以降に作られた最初の
+# ラン」で特定する。
+wait_for_dispatched_run() {
+  local workflow="$1"
+  local since="$2"
+  local label="$3"
+
+  for i in $(seq 1 "$MAX_CHECKS"); do
+    local run_id
+    run_id=$(gh run list \
+      --workflow "$workflow" \
+      --event repository_dispatch \
+      -L 20 \
+      --json databaseId,createdAt \
+      --jq "[.[] | select(.createdAt >= \"$since\")] | sort_by(.createdAt) | .[0].databaseId // empty")
+    if [[ -n "$run_id" ]]; then
+      echo "$run_id"
+      return 0
+    fi
+    echo "  [$i/$MAX_CHECKS] Waiting for $label run to appear (dispatched after $since)..." >&2
+    sleep "$POLL_INTERVAL"
+  done
+
+  echo "Timeout: $label run did not appear after $since" >&2
+  return 1
+}
+
 # ===== Step 1: CI ワークフローの完了を待つ =====
 echo "Step 1: Waiting for CI workflow to complete..."
 echo ""
@@ -137,14 +166,38 @@ echo ""
 echo "Step 2: Checking for Deploy Dev workflow..."
 echo ""
 
-if DEV_RUN_ID=$(find_run_for_commit "$DEV_WORKFLOW_FILE" "$LATEST_COMMIT_SHA"); then
-  echo "Found Deploy Dev run: $DEV_RUN_ID"
-  gh run watch "$DEV_RUN_ID" --exit-status
-  echo ""
-  echo "Deploy Dev workflow succeeded."
-else
-  echo "No Deploy Dev workflow found for this commit (dev deploy may be included in CI). Skipping."
-fi
+# Dev デプロイは、CI のジョブ `deploy-<target>-dev` が repository_dispatch で起動する
+# 別のランである。CI が終わった直後はそのランがまだ一覧に出ていないことがあるので、
+# 「ランが見つからない」ことを「dev デプロイがない」と読んではいけない（読むと、dev の
+# 完了を待たずに本番デプロイを起動してしまう）。dev デプロイがあるかどうかは CI のジョブの
+# 結果で判断し、あるときはランが現れるまで待つ。
+DEV_JOB_NAME="deploy-${TARGET_TYPE}-dev"
+DEV_JOB_CONCLUSION=$(gh run view "$CI_RUN_ID" --json jobs \
+  --jq "[.jobs[] | select(.name == \"$DEV_JOB_NAME\")][0] | .conclusion // \"\"")
+DEV_JOB_STARTED_AT=$(gh run view "$CI_RUN_ID" --json jobs \
+  --jq "[.jobs[] | select(.name == \"$DEV_JOB_NAME\")][0] | .startedAt // \"\"")
+
+case "$DEV_JOB_CONCLUSION" in
+  success)
+    echo "CI job '$DEV_JOB_NAME' dispatched a dev deploy (started at $DEV_JOB_STARTED_AT)."
+    DEV_RUN_ID=$(wait_for_dispatched_run "$DEV_WORKFLOW_FILE" "$DEV_JOB_STARTED_AT" "Deploy Dev")
+    echo "Found Deploy Dev run: $DEV_RUN_ID"
+    gh run watch "$DEV_RUN_ID" --exit-status
+    echo ""
+    echo "Deploy Dev workflow succeeded."
+    ;;
+  skipped)
+    echo "CI job '$DEV_JOB_NAME' was skipped: no dev deploy for this commit. Skipping."
+    ;;
+  "")
+    echo "Error: CI run $CI_RUN_ID has no job '$DEV_JOB_NAME', so the dev deploy cannot be checked." >&2
+    exit 1
+    ;;
+  *)
+    echo "Error: CI job '$DEV_JOB_NAME' ended with '$DEV_JOB_CONCLUSION'." >&2
+    exit 1
+    ;;
+esac
 echo ""
 
 # ===== Step 3: 本番デプロイのトリガーと監視 =====
