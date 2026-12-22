@@ -338,8 +338,8 @@ github.com/ravilushqa/otelgqlgen v0.17.0 h1:bLwQfKqtj9P24QpjM2sc1ipBm5Fqv2u7DKN5
 github.com/ravilushqa/otelgqlgen v0.17.0/go.mod h1:orOIikuYsay1y3CmLgd5gsHcT9EsnXwNKmkAplzzYXQ=
 github.com/reearth/orb v0.0.0-20250123044717-f6f70ce16355 h1:hmQfd74d4+CdE7vz72n8OPAFocOwVo6yoczZ8eLYKi4=
 github.com/reearth/orb v0.0.0-20250123044717-f6f70ce16355/go.mod h1:YWoaA2PfCxtfLyH9+pz5tZh9kwKbPEbRoaIA/DSCt10=
-github.com/reearth/reearthx v0.0.0-20261221085952-14656936d407 h1:1V1LS8Vo2Ds001UkoNmAoEG+OED0mlbHxe8mlmqehN0=
-github.com/reearth/reearthx v0.0.0-20261221085952-14656936d407/go.mod h1:bqrPHgYL2lb0qzgm/LAfDD291tWsJJaJZbb3gFFPVvM=
+github.com/reearth/reearthx v0.0.0-20261222044623-79c8474d7ba2 h1:guEW8ut9rbb0idx4of0GpfimNldfatF9Qgw/JIUG6vw=
+github.com/reearth/reearthx v0.0.0-20261222044623-79c8474d7ba2/go.mod h1:bqrPHgYL2lb0qzgm/LAfDD291tWsJJaJZbb3gFFPVvM=
 github.com/rogpeppe/go-internal v1.14.1 h1:UQB4HGPB6osV0SQTLymcB4TgvyWu6ZyliaW0tI/otEQ=
 github.com/rogpeppe/go-internal v1.14.1/go.mod h1:MaRKkUm5W0goXpeCfT7UZI6fk/L7L7so1lCWt35ZSgc=
 github.com/rs/cors v1.11.1 h1:eU3gRzXLRK57F5rKMGMZURNdIG4EoAmX8k94r9wXWHA=

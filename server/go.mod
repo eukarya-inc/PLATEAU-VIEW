@@ -30,7 +30,7 @@ require (
 	github.com/paulmach/go.geojson v1.5.0
 	github.com/paulmach/orb v0.11.1
 	github.com/reearth/reearth-cms-api/go v1.2.1-0.20261216114446-b35d848e729a
-	github.com/reearth/reearthx v0.0.0-20261221085952-14656936d407
+	github.com/reearth/reearthx v0.0.0-20261222044623-79c8474d7ba2
 	github.com/samber/lo v1.53.0
 	github.com/sendgrid/sendgrid-go v3.16.0+incompatible
 	github.com/spf13/afero v1.15.0

@@ -264,8 +264,8 @@ github.com/reearth/mokuji/go v0.2.1 h1:vkjvWAqQaiJR24Afjlf80vTis9lKQEgEvm/i0VlEa
 github.com/reearth/mokuji/go v0.2.1/go.mod h1:zWZKq/rgodhEOfw7XsDA275ed6f7JYaBGVm0We6qP8E=
 github.com/reearth/reearth-cms-api/go v1.2.1-0.20261216114446-b35d848e729a h1:BxM/6PRabSvVK8lgw3O9VgmCxMhHmII5RJmx5ilSm8Y=
 github.com/reearth/reearth-cms-api/go v1.2.1-0.20261216114446-b35d848e729a/go.mod h1:hjOoVBAX7FbKOwK9CD8eE+HssVwiN6sFMTzh7m9iE+8=
-github.com/reearth/reearthx v0.0.0-20261221085952-14656936d407 h1:1V1LS8Vo2Ds001UkoNmAoEG+OED0mlbHxe8mlmqehN0=
-github.com/reearth/reearthx v0.0.0-20261221085952-14656936d407/go.mod h1:bqrPHgYL2lb0qzgm/LAfDD291tWsJJaJZbb3gFFPVvM=
+github.com/reearth/reearthx v0.0.0-20261222044623-79c8474d7ba2 h1:guEW8ut9rbb0idx4of0GpfimNldfatF9Qgw/JIUG6vw=
+github.com/reearth/reearthx v0.0.0-20261222044623-79c8474d7ba2/go.mod h1:bqrPHgYL2lb0qzgm/LAfDD291tWsJJaJZbb3gFFPVvM=
 github.com/richardlehane/mscfb v1.0.9 h1:8xdd9auUvXbFoCw3L9h1spnQHZgjNsSX+ek46J6A9tE=
 github.com/richardlehane/mscfb v1.0.9/go.mod h1:pe0+IUIc0AHh0+teNzBlJCtSyZdFOGgV4ZK9bsoV+Jo=
 github.com/richardlehane/msoleps v1.0.6 h1:9BvkpjvD+iUBalUY4esMwv6uBkfOip/Lzvd93jvR9gg=
