@@ -125,7 +125,7 @@ require (
 	github.com/imkira/go-interpol v1.1.0 // indirect
 	github.com/jpillora/opts v1.2.3 // indirect
 	github.com/klauspost/compress v1.20.2 // indirect
-	github.com/labstack/echo/v5 v5.1.0 // indirect
+	github.com/labstack/echo/v5 v5.4.7 // indirect
 	github.com/leodido/go-urn v1.2.4 // indirect
 	github.com/maruel/panicparse/v2 v2.5.0 // indirect
 	github.com/mattn/go-colorable v0.1.15 // indirect

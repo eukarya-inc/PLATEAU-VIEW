@@ -1,6 +1,6 @@
 module github.com/eukarya-inc/PLATEAU-VIEW/worker
 
-go 1.26.0
+go 1.26.2
 
 replace github.com/eukarya-inc/PLATEAU-VIEW/server => ../server
 
@@ -15,12 +15,12 @@ require (
 	github.com/klauspost/compress v1.20.2
 	github.com/orisano/gosax v1.1.2
 	github.com/reearth/reearth-cms-api/go v1.2.1-0.20261216114446-b35d848e729a
-	github.com/reearth/reearthx v0.0.0-20250514022647-16f9d767d93f
+	github.com/reearth/reearthx v0.0.0-20261222044623-79c8474d7ba2
 	github.com/ricochet2200/go-disk-usage/du v0.0.0-20210707232629-ac9918953285
 	github.com/samber/lo v1.53.0
 	github.com/spf13/afero v1.15.0
 	github.com/stretchr/testify v1.12.1
-	golang.org/x/exp v0.0.0-20250506013437-ce4c2cf36ca6
+	golang.org/x/exp v0.0.0-20250531010427-b6e5de432a8b
 	golang.org/x/sync v0.25.0
 	google.golang.org/api v0.264.0
 )
@@ -46,9 +46,13 @@ require (
 	github.com/eukarya-inc/japan-geoid-go v1.0.0 // indirect
 	github.com/eukarya-inc/jpareacode v1.0.1-0.20240314080116-ae89cfd85c6a // indirect
 	github.com/felixge/httpsnoop v1.0.4 // indirect
-	github.com/go-jose/go-jose/v4 v4.1.6 // indirect
+	github.com/gabriel-vasile/mimetype v1.4.9 // indirect
+	github.com/go-jose/go-jose/v4 v4.1.9 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
+	github.com/go-playground/locales v0.14.1 // indirect
+	github.com/go-playground/universal-translator v0.18.1 // indirect
+	github.com/go-playground/validator/v10 v10.26.0 // indirect
 	github.com/go-viper/mapstructure/v2 v2.4.0 // indirect
 	github.com/goccy/go-yaml v1.17.1 // indirect
 	github.com/google/jsonschema-go v0.4.2 // indirect
@@ -59,7 +63,9 @@ require (
 	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
 	github.com/labstack/echo/v4 v4.16.3 // indirect
+	github.com/labstack/echo/v5 v5.4.7 // indirect
 	github.com/labstack/gommon v0.5.0 // indirect
+	github.com/leodido/go-urn v1.4.0 // indirect
 	github.com/mark3labs/mcp-go v1.3.0 // indirect
 	github.com/maruel/panicparse/v2 v2.5.0 // indirect
 	github.com/mattn/go-colorable v0.1.15 // indirect
@@ -95,7 +101,7 @@ require (
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/crypto v0.61.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
-	golang.org/x/oauth2 v0.36.0 // indirect
+	golang.org/x/oauth2 v0.38.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.15.0 // indirect

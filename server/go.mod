@@ -101,7 +101,7 @@ require (
 	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
 	github.com/kolesa-team/go-webp v1.0.5 // indirect
-	github.com/labstack/echo/v5 v5.1.0 // indirect
+	github.com/labstack/echo/v5 v5.4.7 // indirect
 	github.com/maruel/panicparse/v2 v2.5.0 // indirect
 	github.com/nicksnyder/go-i18n/v2 v2.6.0 // indirect
 	github.com/opentracing/opentracing-go v1.2.0 // indirect
