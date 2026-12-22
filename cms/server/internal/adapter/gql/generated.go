@@ -19398,7 +19398,7 @@ func (ec *executionContext) _MultipleFieldCondition_value(ctx context.Context, f
 		}
 		return graphql.Null
 	}
-	res := resTmp.([]interface{})
+	res := resTmp.([]any)
 	fc.Result = res
 	return ec.marshalNAny2ᚕinterfaceᚄ(ctx, field.Selections, res)
 }
@@ -50055,7 +50055,7 @@ func (ec *executionContext) marshalNAny2interface(ctx context.Context, sel ast.S
 	return res
 }
 
-func (ec *executionContext) unmarshalNAny2ᚕinterfaceᚄ(ctx context.Context, v any) ([]interface{}, error) {
+func (ec *executionContext) unmarshalNAny2ᚕinterfaceᚄ(ctx context.Context, v any) ([]any, error) {
 	var vSlice []any
 	vSlice = graphql.CoerceList(v)
 	var err error
@@ -50070,7 +50070,7 @@ func (ec *executionContext) unmarshalNAny2ᚕinterfaceᚄ(ctx context.Context, v
 	return res, nil
 }
 
-func (ec *executionContext) marshalNAny2ᚕinterfaceᚄ(ctx context.Context, sel ast.SelectionSet, v []interface{}) graphql.Marshaler {
+func (ec *executionContext) marshalNAny2ᚕinterfaceᚄ(ctx context.Context, sel ast.SelectionSet, v []any) graphql.Marshaler {
 	ret := make(graphql.Array, len(v))
 	for i := range v {
 		ret[i] = ec.marshalNAny2interface(ctx, sel, v[i])

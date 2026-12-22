@@ -1528,7 +1528,7 @@ type MergedPropertyResolver interface {
 type MergedPropertyFieldResolver interface {
 	Schema(ctx context.Context, obj *gqlmodel.MergedPropertyField) (*gqlmodel.PropertySchema, error)
 	Field(ctx context.Context, obj *gqlmodel.MergedPropertyField) (*gqlmodel.PropertySchemaField, error)
-	ActualValue(ctx context.Context, obj *gqlmodel.MergedPropertyField) (interface{}, error)
+	ActualValue(ctx context.Context, obj *gqlmodel.MergedPropertyField) (any, error)
 }
 type MergedPropertyGroupResolver interface {
 	OriginalProperty(ctx context.Context, obj *gqlmodel.MergedPropertyGroup) (*gqlmodel.Property, error)
@@ -1675,7 +1675,7 @@ type PropertyFieldResolver interface {
 	Parent(ctx context.Context, obj *gqlmodel.PropertyField) (*gqlmodel.Property, error)
 	Schema(ctx context.Context, obj *gqlmodel.PropertyField) (*gqlmodel.PropertySchema, error)
 	Field(ctx context.Context, obj *gqlmodel.PropertyField) (*gqlmodel.PropertySchemaField, error)
-	ActualValue(ctx context.Context, obj *gqlmodel.PropertyField) (interface{}, error)
+	ActualValue(ctx context.Context, obj *gqlmodel.PropertyField) (any, error)
 }
 type PropertyFieldLinkResolver interface {
 	Dataset(ctx context.Context, obj *gqlmodel.PropertyFieldLink) (*gqlmodel.Dataset, error)

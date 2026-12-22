@@ -696,7 +696,7 @@ type ModelsPayload struct {
 type MultipleFieldCondition struct {
 	FieldID  *FieldSelector   `json:"fieldId"`
 	Operator MultipleOperator `json:"operator"`
-	Value    []interface{}    `json:"value"`
+	Value    []any            `json:"value"`
 }
 
 func (MultipleFieldCondition) IsCondition() {}
@@ -704,7 +704,7 @@ func (MultipleFieldCondition) IsCondition() {}
 type MultipleFieldConditionInput struct {
 	FieldID  *FieldSelectorInput `json:"fieldId"`
 	Operator MultipleOperator    `json:"operator"`
-	Value    []interface{}       `json:"value"`
+	Value    []any               `json:"value"`
 }
 
 type Mutation struct {
