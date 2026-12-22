@@ -9,12 +9,15 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"net/http/cookiejar"
 	"net/http/httptest"
 	"net/url"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/go-jose/go-jose/v4"
+	"github.com/go-jose/go-jose/v4/jwt"
 	"github.com/labstack/echo/v4"
 	"github.com/reearth/reearth/server/internal/app/config"
 	"github.com/reearth/reearth/server/internal/infrastructure/mongo"
@@ -26,8 +29,6 @@ import (
 	"github.com/reearth/reearthx/mongox/mongotest"
 	"github.com/samber/lo"
 	"github.com/stretchr/testify/assert"
-	"gopkg.in/square/go-jose.v2"
-	"gopkg.in/square/go-jose.v2/jwt"
 )
 
 func init() {
@@ -123,7 +124,7 @@ func TestEndpoint(t *testing.T) {
 		"access_token": r["access_token"],
 		"expires_in":   r["expires_in"],
 		"token_type":   "Bearer",
-		"state":        "hogestate",
+		"scope":        "openid email profile",
 	}, r)
 	accessToken := r["access_token"].(string)
 	idToken := r["id_token"].(string)
@@ -153,7 +154,7 @@ func TestEndpoint(t *testing.T) {
 	lo.Must0(json.Unmarshal(lo.Must(io.ReadAll(res5.Body)), &jwks))
 
 	// validate access_token
-	token := lo.Must(jwt.ParseSigned(accessToken))
+	token := lo.Must(jwt.ParseSigned(accessToken, []jose.SignatureAlgorithm{jose.RS256}))
 	header, _ := lo.Find(token.Headers, func(h jose.Header) bool {
 		return h.Algorithm == string(jose.RS256)
 	})
@@ -161,17 +162,18 @@ func TestEndpoint(t *testing.T) {
 	claims := map[string]any{}
 	lo.Must0(token.Claims(key.Key, &claims))
 	assert.Equal(t, map[string]any{
-		"iss": "https://example.com/",
-		"sub": "reearth|subsub",
-		"aud": []any{"https://example.com"},
-		"jti": claims["jti"],
-		"exp": claims["exp"],
-		"nbf": claims["nbf"],
-		"iat": claims["iat"],
+		"iss":       "https://example.com/",
+		"sub":       "reearth|subsub",
+		"aud":       []any{"https://example.com"},
+		"jti":       claims["jti"],
+		"exp":       claims["exp"],
+		"nbf":       claims["nbf"],
+		"iat":       claims["iat"],
+		"client_id": config.AuthServerDefaultClientID,
 	}, claims)
 
 	// validate id_token
-	token2 := lo.Must(jwt.ParseSigned(idToken))
+	token2 := lo.Must(jwt.ParseSigned(idToken, []jose.SignatureAlgorithm{jose.RS256}))
 	header2, _ := lo.Find(token2.Headers, func(h jose.Header) bool {
 		return h.Algorithm == string(jose.RS256)
 	})
@@ -179,17 +181,20 @@ func TestEndpoint(t *testing.T) {
 	claims2 := map[string]any{}
 	lo.Must0(token.Claims(key2.Key, &claims2))
 	assert.Equal(t, map[string]any{
-		"iss": "https://example.com/",
-		"sub": "reearth|subsub",
-		"aud": []any{"https://example.com"},
-		"jti": claims["jti"],
-		"exp": claims["exp"],
-		"nbf": claims["nbf"],
-		"iat": claims["iat"],
+		"iss":       "https://example.com/",
+		"sub":       "reearth|subsub",
+		"aud":       []any{"https://example.com"},
+		"jti":       claims["jti"],
+		"exp":       claims["exp"],
+		"nbf":       claims["nbf"],
+		"iat":       claims["iat"],
+		"client_id": config.AuthServerDefaultClientID,
 	}, claims2)
 }
 
+// The jar keeps the browser-binding cookie that /authorize sets for the login step.
 var httpClient = &http.Client{
+	Jar: lo.Must(cookiejar.New(nil)),
 	CheckRedirect: func(req *http.Request, via []*http.Request) error {
 		return http.ErrUseLastResponse
 	},

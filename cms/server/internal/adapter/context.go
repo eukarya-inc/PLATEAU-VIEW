@@ -84,12 +84,12 @@ func Lang(ctx context.Context, lang *language.Tag) string {
 		return "en" // default language
 	}
 
-	l := u.Lang()
-	if l.IsRoot() {
+	md := u.Metadata()
+	if md == nil || md.Lang().IsRoot() {
 		return "en" // default language
 	}
 
-	return l.String()
+	return md.Lang().String()
 }
 
 func GetAuthInfo(ctx context.Context) *appx.AuthInfo {

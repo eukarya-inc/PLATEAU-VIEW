@@ -186,7 +186,10 @@ func generateUserOperator(ctx context.Context, appCtx *ApplicationContext, u *us
 		return nil, err
 	}
 
-	lang := u.Lang().String()
+	lang := ""
+	if md := u.Metadata(); md != nil {
+		lang = md.Lang().String()
+	}
 	if lang == "" || lang == "und" {
 		lang = defaultLang
 	}

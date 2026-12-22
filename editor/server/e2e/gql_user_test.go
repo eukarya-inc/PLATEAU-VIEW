@@ -30,8 +30,7 @@ func baseSeederUser(ctx context.Context, r *repo.Container) error {
 		Name("e2e").
 		Email("e2e@e2e.com").
 		Auths([]user.Auth{*auth}).
-		Theme(user.ThemeDark).
-		Lang(language.Japanese).
+		Metadata(user.MetadataFrom("", "", "", language.Japanese, user.ThemeDark)).
 		Workspace(wId1).
 		MustBuild()
 	if err := r.User.Save(ctx, u); err != nil {

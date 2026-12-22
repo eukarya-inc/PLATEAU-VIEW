@@ -36,12 +36,13 @@ func ToMe(u *user.User) *Me {
 		return nil
 	}
 
+	md := lo.FromPtr(u.Metadata())
 	return &Me{
 		ID:       IDFrom(u.ID()),
 		Name:     u.Name(),
 		Email:    u.Email(),
-		Lang:     u.Lang(),
-		Theme:    Theme(u.Theme()),
+		Lang:     md.Lang(),
+		Theme:    Theme(md.Theme()),
 		MyTeamID: IDFrom(u.Workspace()),
 		Auths: util.Map(u.Auths(), func(a user.Auth) string {
 			return a.Provider

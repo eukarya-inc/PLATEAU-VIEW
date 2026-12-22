@@ -24,6 +24,8 @@ func New() *repo.Container {
 		Tag:            NewTag(),
 		Workspace:      accountmemory.NewWorkspace(),
 		User:           accountmemory.NewUser(),
+		Role:           accountmemory.NewRole(),
+		Permittable:    accountmemory.NewPermittable(),
 		SceneLock:      NewSceneLock(),
 		AuthRequest:    authserver.NewMemory(),
 		Policy:         NewPolicy(),

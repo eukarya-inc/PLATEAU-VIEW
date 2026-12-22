@@ -38,6 +38,8 @@ type Container struct {
 	Tag            Tag
 	Workspace      accountrepo.Workspace
 	User           accountrepo.User
+	Role           accountrepo.Role
+	Permittable    accountrepo.Permittable
 	Policy         Policy
 	Storytelling   Storytelling
 	Transaction    usecasex.Transaction
@@ -46,8 +48,10 @@ type Container struct {
 
 func (c *Container) AccountRepos() *accountrepo.Container {
 	return &accountrepo.Container{
-		Workspace: c.Workspace,
-		User:      c.User,
+		Workspace:   c.Workspace,
+		User:        c.User,
+		Role:        c.Role,
+		Permittable: c.Permittable,
 		// TODO: Policy: c.Policy,
 		Transaction: c.Transaction,
 	}
@@ -79,6 +83,8 @@ func (c *Container) Filtered(workspace WorkspaceFilter, scene SceneFilter) *Cont
 		Transaction:    c.Transaction,
 		User:           c.User,
 		Workspace:      c.Workspace,
+		Role:           c.Role,
+		Permittable:    c.Permittable,
 		Extensions:     c.Extensions,
 	}
 }

@@ -26,8 +26,7 @@ func baseSeederUser(ctx context.Context, r *repo.Container, _ *gateway.Container
 		Name("e2e").
 		Email("e2e@e2e.com").
 		Auths([]user.Auth{*auth}).
-		Theme(user.ThemeDark).
-		Lang(language.English).
+		Metadata(user.MetadataFrom("", "", "", language.English, user.ThemeDark)).
 		Workspace(wId).
 		MustBuild()
 	if err := r.User.Save(ctx, u); err != nil {
@@ -36,7 +35,7 @@ func baseSeederUser(ctx context.Context, r *repo.Container, _ *gateway.Container
 	u2 := user.New().ID(uId2).
 		Name("e2e2").
 		Workspace(wId2).
-		Lang(language.Japanese).
+		Metadata(user.MetadataFrom("", "", "", language.Japanese, user.ThemeDefault)).
 		Email("e2e2@e2e.com").
 		MustBuild()
 	if err := r.User.Save(ctx, u2); err != nil {
