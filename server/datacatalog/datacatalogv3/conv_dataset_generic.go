@@ -8,9 +8,6 @@ import (
 	"github.com/samber/lo"
 )
 
-// genericJGD2024IDSuffix is at the end of the ID of the JGD2024 item of a datum.
-const genericJGD2024IDSuffix = "_jgd2024"
-
 func (i *GenericItem) toDatasets(area *areaContext, dts []plateauapi.DatasetType, year int, cmsinfo CMSInfo) (_ []plateauapi.Dataset, warning []string) {
 	if area == nil {
 		area = &areaContext{}
@@ -61,7 +58,7 @@ func (i *GenericItem) toDatasets(area *areaContext, dts []plateauapi.DatasetType
 			}
 		}
 		jgd2011 := item(url, "", "")
-		jgd2024 := item(urlJGD2024, genericJGD2024IDSuffix, " (jgd2024)")
+		jgd2024 := item(urlJGD2024, plateauapi.JGD2024IDSuffix, " (jgd2024)")
 
 		// The two versions of a datum are the same choice in two CRSs, as the items of a PLATEAU
 		// dataset are: GenericDataset.items returns one of them, and the ID of the JGD2024 one

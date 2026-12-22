@@ -39,6 +39,10 @@ var DefaultCrs = CrsJgd2011
 // so that it can be paired with the default item of the same LOD and texture.
 const FullAttributeSetIDSuffix = "_full"
 
+// JGD2024IDSuffix is at the end of the ID of the JGD2024 item of use case data, whose JGD2011
+// item has the same ID without it. VIEW pairs the two items by it.
+const JGD2024IDSuffix = "_jgd2024"
+
 // FilterPlateauDatasetItems returns the items of the given CRS and attribute set.
 //
 // A nil crs means DefaultCrs. Items without a CRS (neither 3D Tiles nor MVT) are always

@@ -5,8 +5,11 @@ type DataCatalogItemConfig struct {
 }
 
 type DataCatalogItemConfigItem struct {
-	Name           string   `json:"name"`
-	URL            string   `json:"url"`
+	Name string `json:"name"`
+	URL  string `json:"url"`
+	// URLJGD2024 is the URL of the JGD2024 version of the data of URL: the same data with
+	// JGD2024 heights. It is optional.
+	URLJGD2024     string   `json:"url_jgd2024,omitempty"`
 	Type           string   `json:"type"`
 	Layers         []string `json:"layer,omitempty"`
 	OriginalURL    string   `json:"originalUrl,omitempty"`

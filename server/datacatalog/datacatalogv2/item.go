@@ -12,24 +12,26 @@ type ItemCommon interface {
 }
 
 type DataCatalogItem struct {
-	ID             string                                 `json:"id,omitempty"`
-	ItemID         string                                 `json:"itemId,omitempty"`
-	Name           string                                 `json:"name,omitempty"`
-	Pref           string                                 `json:"pref,omitempty"`
-	PrefCode       string                                 `json:"pref_code,omitempty"`
-	City           string                                 `json:"city,omitempty"`
-	CityEn         string                                 `json:"city_en,omitempty"`
-	CityCode       string                                 `json:"city_code,omitempty"`
-	Ward           string                                 `json:"ward,omitempty"`
-	WardEn         string                                 `json:"ward_en,omitempty"`
-	WardCode       string                                 `json:"ward_code,omitempty"`
-	Type           string                                 `json:"type,omitempty"`
-	Type2          string                                 `json:"type2,omitempty"`
-	TypeEn         string                                 `json:"type_en,omitempty"`
-	Type2En        string                                 `json:"type2_en,omitempty"`
-	Format         string                                 `json:"format,omitempty"`
-	Layers         []string                               `json:"layers,omitempty"`
-	URL            string                                 `json:"url,omitempty"`
+	ID       string   `json:"id,omitempty"`
+	ItemID   string   `json:"itemId,omitempty"`
+	Name     string   `json:"name,omitempty"`
+	Pref     string   `json:"pref,omitempty"`
+	PrefCode string   `json:"pref_code,omitempty"`
+	City     string   `json:"city,omitempty"`
+	CityEn   string   `json:"city_en,omitempty"`
+	CityCode string   `json:"city_code,omitempty"`
+	Ward     string   `json:"ward,omitempty"`
+	WardEn   string   `json:"ward_en,omitempty"`
+	WardCode string   `json:"ward_code,omitempty"`
+	Type     string   `json:"type,omitempty"`
+	Type2    string   `json:"type2,omitempty"`
+	TypeEn   string   `json:"type_en,omitempty"`
+	Type2En  string   `json:"type2_en,omitempty"`
+	Format   string   `json:"format,omitempty"`
+	Layers   []string `json:"layers,omitempty"`
+	URL      string   `json:"url,omitempty"`
+	// URLJGD2024 is the URL of the JGD2024 version of the data of URL (use case data only)
+	URLJGD2024     string                                 `json:"url_jgd2024,omitempty"`
 	Description    string                                 `json:"desc,omitempty"`
 	SearchIndex    string                                 `json:"search_index,omitempty"`
 	Year           int                                    `json:"year,omitempty"`
@@ -65,7 +67,7 @@ type DataCatalogItem struct {
 }
 
 func (i DataCatalogItem) MainConfigItem() *datacatalogutil.DataCatalogItemConfigItem {
-	if i.URL == "" {
+	if i.URL == "" && i.URLJGD2024 == "" {
 		return nil
 	}
 
@@ -76,6 +78,7 @@ func (i DataCatalogItem) MainConfigItem() *datacatalogutil.DataCatalogItemConfig
 	return &datacatalogutil.DataCatalogItemConfigItem{
 		Name:           name,
 		URL:            i.URL,
+		URLJGD2024:     i.URLJGD2024,
 		Type:           i.Format,
 		Layers:         i.Layers,
 		OriginalURL:    i.OriginalURL,

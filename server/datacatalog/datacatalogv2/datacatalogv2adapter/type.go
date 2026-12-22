@@ -315,17 +315,47 @@ func genericDatasetFrom(d datacatalogv2.DataCatalogItem) *plateauapi.GenericData
 		TypeID:            datasetTypeIDFrom(d),
 		TypeCode:          datasetTypeCodeFrom(d),
 		Groups:            groupsFrom(d),
-		Items: lo.Map(d.MainOrConfigItems(), func(c datacatalogutil.DataCatalogItemConfigItem, i int) *plateauapi.GenericDatasetItem {
+		Items:             genericDatasetItemsFrom(d, id),
+	}
+}
+
+// genericDatasetItemsFrom makes the items of a generic dataset.
+//
+// A datum that has a JGD2024 version becomes two items, the same choice in two CRSs:
+// GenericDataset.items returns one of them, and the ID of the JGD2024 one is the ID of the
+// other plus "_jgd2024", by which VIEW pairs them. A datum without one keeps its single item
+// with no CRS, which every CRS gets: use case data is shown in JGD2024 projects with its
+// JGD2011 heights rather than hidden. datacatalogv3 does the same for the rows of GenericItem.
+//
+// The two versions have the same format, so there is no JGD2024 version that is left out for
+// its format, unlike in datacatalogv3. When the item has data in config, the data of the item
+// itself is not used, and neither is its JGD2024 version.
+func genericDatasetItemsFrom(d datacatalogv2.DataCatalogItem, parent plateauapi.ID) []*plateauapi.GenericDatasetItem {
+	configItems := d.MainOrConfigItems()
+	res := make([]*plateauapi.GenericDatasetItem, 0, len(configItems))
+	for i, c := range configItems {
+		item := func(url, idSuffix string, crs *plateauapi.Crs) *plateauapi.GenericDatasetItem {
 			return &plateauapi.GenericDatasetItem{
-				ID:       plateauapi.NewID(fmt.Sprintf("%s:%d", d.ID, i), plateauapi.TypeDatasetItem),
+				ID:       plateauapi.NewID(fmt.Sprintf("%s:%d%s", d.ID, i, idSuffix), plateauapi.TypeDatasetItem),
 				Name:     c.Name,
-				URL:      c.URL,
+				URL:      url,
 				Format:   datasetFormatFrom(c.Type),
 				Layers:   c.Layers,
-				ParentID: id,
+				Crs:      crs,
+				ParentID: parent,
 			}
-		}),
+		}
+
+		if c.URLJGD2024 == "" {
+			res = append(res, item(c.URL, "", nil))
+			continue
+		}
+		if c.URL != "" {
+			res = append(res, item(c.URL, "", lo.ToPtr(plateauapi.CrsJgd2011)))
+		}
+		res = append(res, item(c.URLJGD2024, plateauapi.JGD2024IDSuffix, lo.ToPtr(plateauapi.CrsJgd2024)))
 	}
+	return res
 }
 
 func datasetFormatFrom(f string) plateauapi.DatasetFormat {
