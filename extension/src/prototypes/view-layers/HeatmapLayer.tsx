@@ -49,6 +49,9 @@ export interface HeatmapLayerModel extends ViewLayerModel {
   opacityAtom: PrimitiveAtom<number>;
   valueRangeAtom: PrimitiveAtom<number[]>;
   contourSpacingAtom: PrimitiveAtom<number>;
+  // Computed from the loaded meshes. Use these only to update the defaults.
+  autoColorRangeAtom: PrimitiveAtom<number[]>;
+  autoContourSpacingAtom: PrimitiveAtom<number>;
   datasetId: string;
   dataId: string;
 }
@@ -59,6 +62,24 @@ export type SharedHeatmapLayer = {
   datasetId: string;
   dataId: string;
 };
+
+// The automatic value keeps following the loaded meshes until the user sets a value.
+// The user's value is stored separately, so that loading another mesh never overwrites it.
+function createOverridableAtom<T>(
+  autoAtom: PrimitiveAtom<T>,
+  userAtom: PrimitiveAtom<T | null>,
+): PrimitiveAtom<T> {
+  return atom(
+    get => get(userAtom) ?? get(autoAtom),
+    (get, set, action: SetStateAction<T>) => {
+      const value =
+        typeof action === "function"
+          ? (action as (prev: T) => T)(get(userAtom) ?? get(autoAtom))
+          : action;
+      set(userAtom, value);
+    },
+  );
+}
 
 export function createHeatmapLayer(
   params: HeatmapLayerModelParams,
@@ -94,7 +115,7 @@ export function createHeatmapLayer(
       beforeSet: a => (a instanceof ColorMap ? a.name : typeof a === "string" ? a : undefined),
     },
   );
-  const colorRangeAtom = makeComponentAtomWrapper(
+  const autoColorRangeAtom = makeComponentAtomWrapper(
     atom([0, 100]),
     {
       ...params,
@@ -102,6 +123,19 @@ export function createHeatmapLayer(
     },
     true,
     { shouldInitialize: params.shouldInitializeAtom },
+  );
+  const colorRangeAtom = createOverridableAtom(
+    autoColorRangeAtom,
+    makeComponentAtomWrapper(
+      atom<number[] | null>(null),
+      {
+        ...params,
+        // Layers in the same dataset share datasetId, so distinguish them by dataId.
+        componentType: `userColorRange_${params.dataId}`,
+      },
+      true,
+      { shouldInitialize: params.shouldInitializeAtom },
+    ),
   );
   const valueRangeAtom = makeComponentAtomWrapper(
     atom([0, 100]),
@@ -128,7 +162,7 @@ export function createHeatmapLayer(
     false,
     { shouldInitialize: params.shouldInitializeAtom },
   );
-  const contourSpacingAtom = makeComponentAtomWrapper(
+  const autoContourSpacingAtom = makeComponentAtomWrapper(
     atom(10),
     {
       ...params,
@@ -136,6 +170,18 @@ export function createHeatmapLayer(
     },
     false,
     { shouldInitialize: params.shouldInitializeAtom },
+  );
+  const contourSpacingAtom = createOverridableAtom(
+    autoContourSpacingAtom,
+    makeComponentAtomWrapper(
+      atom<number | null>(null),
+      {
+        ...params,
+        componentType: `userContourSpacing_${params.dataId}`,
+      },
+      false,
+      { shouldInitialize: params.shouldInitializeAtom },
+    ),
   );
 
   return {
@@ -150,6 +196,8 @@ export function createHeatmapLayer(
     opacityAtom,
     valueRangeAtom,
     contourSpacingAtom,
+    autoColorRangeAtom,
+    autoContourSpacingAtom,
     colorSchemeAtom,
     datasetId: params.datasetId,
     dataId: params.dataId,
@@ -294,17 +342,17 @@ function extendRange(a: number[], b: number[]): [number, number] {
 export const HeatmapLayer: FC<LayerProps<typeof HEATMAP_LAYER>> = ({ getUrl, codes, ...props }) => {
   const colorScheme = useAtomValue(props.colorSchemeAtom);
   invariant(colorScheme?.type === "quantitative");
-  const setColorRange = useSetAtom(colorScheme.colorRangeAtom);
+  const setAutoColorRange = useSetAtom(props.autoColorRangeAtom);
   const setValueRange = useSetAtom(colorScheme.valueRangeAtom);
-  const setContourSpacing = useSetAtom(props.contourSpacingAtom);
+  const setAutoContourSpacing = useSetAtom(props.autoContourSpacingAtom);
 
   const handleLoad = useCallback(
     (data: ParseCSVResult) => {
       setValueRange(prevValue => extendRange(prevValue, [0, data.maxValue]));
-      setContourSpacing(prevValue => Math.max(prevValue, data.outlierThreshold / 20));
-      setColorRange(prevValue => extendRange(prevValue, [0, data.outlierThreshold]));
+      setAutoContourSpacing(prevValue => Math.max(prevValue, data.outlierThreshold / 20));
+      setAutoColorRange(prevValue => extendRange(prevValue, [0, data.outlierThreshold]));
     },
-    [setValueRange, setContourSpacing, setColorRange],
+    [setValueRange, setAutoContourSpacing, setAutoColorRange],
   );
 
   const propsArray = useMemo(
