@@ -19,6 +19,20 @@ test("toCrsAgnosticItemId", () => {
   expect(toCrsAgnosticItemId("d_jgd2024_bldg_lod2")).toBe("d_jgd2024_bldg_lod2");
 });
 
+test("findDatasetItemById of sample data", () => {
+  // the IDs of sample data have "__sample" after the dataset ID
+  const jgd2011 = [{ id: "di_13999_bldg__sample_lod1" }, { id: "di_13999_bldg__sample_lod2" }];
+  const jgd2024 = [
+    { id: "di_13999_bldg__sample_lod1_jgd2024" },
+    { id: "di_13999_bldg__sample_lod2_jgd2024" },
+  ];
+  expect(toCrsAgnosticItemId("di_13999_bldg__sample_lod2_jgd2024")).toBe(
+    "di_13999_bldg__sample_lod2",
+  );
+  expect(findDatasetItemById(jgd2024, "di_13999_bldg__sample_lod2")).toBe(jgd2024[1]);
+  expect(findDatasetItemById(jgd2011, "di_13999_bldg__sample_lod2_jgd2024")).toBe(jgd2011[1]);
+});
+
 test("findDatasetItemById", () => {
   const jgd2011 = [{ id: "d_bldg_lod1" }, { id: "d_bldg_lod2" }];
   const jgd2024 = [{ id: "d_bldg_lod1_jgd2024" }, { id: "d_bldg_lod2_jgd2024" }];
@@ -75,4 +89,11 @@ test("hasItemsToShow", () => {
   expect(hasItemsToShow({ __typename: "PlateauDataset", items: [] })).toBe(false);
   expect(hasItemsToShow({ __typename: "PlateauDataset", items: [{}] })).toBe(true);
   expect(hasItemsToShow({ __typename: "GenericDataset", items: [] })).toBe(true);
+  expect(hasItemsToShow({ __typename: "GenericDataset", items: [], allItems: [] })).toBe(true);
+  // sample data that has items only in another CRS
+  expect(hasItemsToShow({ __typename: "GenericDataset", items: [], allItems: [{}] })).toBe(false);
+  expect(hasItemsToShow({ __typename: "GenericDataset", items: [{}], allItems: [{}, {}] })).toBe(
+    true,
+  );
+  expect(hasItemsToShow({ __typename: "RelatedDataset", items: [] })).toBe(true);
 });

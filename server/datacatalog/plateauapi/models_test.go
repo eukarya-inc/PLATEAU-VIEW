@@ -3,6 +3,7 @@ package plateauapi
 import (
 	"testing"
 
+	"github.com/samber/lo"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -417,4 +418,34 @@ func TestPlateauDatasetToGenericDataset(t *testing.T) {
 	actual := PlateauDatasetToGenericDataset(d, "dt_sample", "sample", "sample")
 
 	assert.Equal(t, expected, actual)
+}
+
+func TestPlateauDatasetToGenericDataset_Crs(t *testing.T) {
+	j2011, j2024 := lo.ToPtr(CrsJgd2011), lo.ToPtr(CrsJgd2024)
+	def, full := lo.ToPtr(AttributeSetDefault), lo.ToPtr(AttributeSetFull)
+	d := &PlateauDataset{
+		ID: "d_13999_bldg",
+		Items: []*PlateauDatasetItem{
+			// an item without a CRS, which is the first in both CRSs
+			{ID: "di_13999_bldg_csv", Format: DatasetFormatCSV, Name: "CSV", URL: "e", ParentID: "d_13999_bldg"},
+			{ID: "di_13999_bldg_lod1", Format: DatasetFormatCesium3dtiles, Name: "LOD1", URL: "a", Crs: j2011, AttributeSet: def, ParentID: "d_13999_bldg"},
+			{ID: "di_13999_bldg_lod1_full", Format: DatasetFormatCesium3dtiles, Name: "LOD1（全ての属性）", URL: "b", Crs: j2011, AttributeSet: full, ParentID: "d_13999_bldg"},
+			{ID: "di_13999_bldg_lod1_jgd2024", Format: DatasetFormatCesium3dtiles, Name: "LOD1", URL: "c", Crs: j2024, AttributeSet: def, ParentID: "d_13999_bldg"},
+			{ID: "di_13999_bldg_lod1_jgd2024_full", Format: DatasetFormatCesium3dtiles, Name: "LOD1（全ての属性）", URL: "d", Crs: j2024, AttributeSet: full, ParentID: "d_13999_bldg"},
+		},
+	}
+
+	// "_sample" is the suffix that the sample data is converted with (convertSample of
+	// datacatalogv3), so the IDs have two underscores before it
+	actual := PlateauDatasetToGenericDataset(d, "dt_sample", "sample", "_sample")
+
+	// one item per LOD of each CRS, with the CRS, and the ID of the JGD2024 item is still
+	// the ID of the JGD2011 one plus "_jgd2024"
+	assert.Equal(t, []*GenericDatasetItem{
+		{ID: "di_13999_bldg__sample_csv", Format: DatasetFormatCSV, Name: "CSV", URL: "e", ParentID: "d_13999_bldg__sample"},
+		{ID: "di_13999_bldg__sample_lod1", Format: DatasetFormatCesium3dtiles, Name: "LOD1", URL: "a", Crs: j2011, ParentID: "d_13999_bldg__sample"},
+		{ID: "di_13999_bldg__sample_lod1_jgd2024", Format: DatasetFormatCesium3dtiles, Name: "LOD1", URL: "c", Crs: j2024, ParentID: "d_13999_bldg__sample"},
+	}, actual.Items)
+	assert.Equal(t, []*GenericDatasetItem{actual.Items[0], actual.Items[1]}, FilterGenericDatasetItems(actual.Items, nil))
+	assert.Equal(t, []*GenericDatasetItem{actual.Items[0], actual.Items[2]}, FilterGenericDatasetItems(actual.Items, j2024))
 }

@@ -122,6 +122,17 @@ func (r *genericDatasetResolver) Type(ctx context.Context, obj *GenericDataset) 
 	return to[*GenericDatasetType](r.Repo.Node(ctx, obj.TypeID))
 }
 
+// Items is the resolver for the items field.
+func (r *genericDatasetResolver) Items(ctx context.Context, obj *GenericDataset, crs *Crs) ([]*GenericDatasetItem, error) {
+	return FilterGenericDatasetItems(obj.Items, crs), nil
+}
+
+// AllItems is the resolver for the allItems field.
+func (r *genericDatasetResolver) AllItems(ctx context.Context, obj *GenericDataset) ([]*GenericDatasetItem, error) {
+	// AllItems of the model is not filled in; every item is kept in Items
+	return obj.Items, nil
+}
+
 // Parent is the resolver for the parent field.
 func (r *genericDatasetItemResolver) Parent(ctx context.Context, obj *GenericDatasetItem) (*GenericDataset, error) {
 	return to[*GenericDataset](r.Repo.Node(ctx, obj.ParentID))

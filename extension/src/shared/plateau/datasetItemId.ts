@@ -58,9 +58,21 @@ export const findSettingForItem = <T extends { datasetId?: string; dataId?: stri
   );
 };
 
-// A PLATEAU dataset that has no item in the CRS the project shows has nothing to display, since
-// the catalog never puts an item of another CRS in its place. Such datasets are left out of the
-// lists when a CRS is chosen. Other datasets are kept even with no items: a generic dataset with
-// no items is the description of its folder.
-export const hasItemsToShow = (dataset: { __typename?: string; items: readonly unknown[] }) =>
-  dataset.__typename !== "PlateauDataset" || dataset.items.length > 0;
+// A dataset that has items, but none in the CRS the project shows, has nothing to display,
+// since the catalog never puts an item of another CRS in its place. Such datasets are left out
+// of the lists when a CRS is chosen: a PLATEAU dataset with no items, and a generic dataset
+// (sample data made from a PLATEAU dataset) whose items are all of another CRS. Other datasets
+// are kept even with no items: a generic dataset with no items at all is the description of
+// its folder.
+//
+// The lists apply this only when the project has a CRS setting. Without one they show every
+// dataset as before, also those with no item in the server's default CRS.
+export const hasItemsToShow = (dataset: {
+  __typename?: string;
+  items: readonly unknown[];
+  allItems?: readonly unknown[];
+}) => {
+  if (dataset.items.length > 0) return true;
+  if (dataset.__typename === "PlateauDataset") return false;
+  return !dataset.allItems?.length;
+};

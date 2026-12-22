@@ -24,6 +24,10 @@ import "strings"
 // The REST dataset list, MCP and the conversion to a generic dataset still have one item
 // per LOD and texture: see DefaultPlateauDatasetItems.
 //
+// A generic dataset made from a PLATEAU dataset (sample data) keeps the CRS variants, with
+// the same rule: GenericDataset.items returns the items of one CRS. See
+// PlateauDatasetItemsOfEveryCrs and FilterGenericDatasetItems.
+//
 // A new axis is a variant only if it should be hidden from the default listing in the same
 // way. If users should be able to pick it in VIEW, it is a choice and is listed as items.
 
@@ -126,9 +130,62 @@ func (i *PlateauDatasetItem) attributeSetOrDefault() AttributeSet {
 	return *i.AttributeSet
 }
 
+// PlateauDatasetItemsOfEveryCrs returns DefaultPlateauDatasetItems for every CRS: one item
+// for each LOD and texture of each CRS. The items keep their order, so the items of a CRS
+// are in the order that PlateauDataset.items gives for it, and an item without a CRS is at
+// the same place in every CRS. VIEW shows the first item at first.
+func PlateauDatasetItemsOfEveryCrs(items []*PlateauDatasetItem) []*PlateauDatasetItem {
+	kept := map[*PlateauDatasetItem]struct{}{}
+	for _, c := range AllCrs {
+		for _, item := range pairFullItems(FilterPlateauDatasetItems(items, &c, nil), false) {
+			kept[item] = struct{}{}
+		}
+	}
+
+	res := make([]*PlateauDatasetItem, 0, len(kept))
+	for _, item := range items {
+		if _, ok := kept[item]; ok {
+			res = append(res, item)
+		}
+	}
+	return res
+}
+
+// FilterGenericDatasetItems returns the items of the given CRS, as FilterPlateauDatasetItems
+// does: a nil crs means DefaultCrs, items without a CRS are always kept, and an item of
+// another CRS is never used in place of a missing one.
+//
+// Only the generic datasets made from PLATEAU datasets (see PlateauDatasetToGenericDataset)
+// have items with a CRS.
+func FilterGenericDatasetItems(items []*GenericDatasetItem, crs *Crs) []*GenericDatasetItem {
+	targetCrs := DefaultCrs
+	if crs != nil {
+		targetCrs = *crs
+	}
+
+	res := make([]*GenericDatasetItem, 0, len(items))
+	for _, item := range items {
+		if item == nil || item.Crs != nil && *item.Crs != targetCrs {
+			continue
+		}
+		res = append(res, item)
+	}
+	return res
+}
+
 // DefaultDatasetItems returns the items of the dataset for a list that shows its data
-// once (see DefaultPlateauDatasetItems). Only PLATEAU datasets have variants.
+// once (see DefaultPlateauDatasetItems): the items of the default CRS. Related datasets
+// have no variants.
 func DefaultDatasetItems(d Dataset) []DatasetItem {
+	if g, ok := d.(*GenericDataset); ok && g != nil {
+		items := FilterGenericDatasetItems(g.Items, nil)
+		res := make([]DatasetItem, 0, len(items))
+		for _, item := range items {
+			res = append(res, item)
+		}
+		return res
+	}
+
 	p, ok := d.(*PlateauDataset)
 	if !ok || p == nil {
 		return d.GetItems()

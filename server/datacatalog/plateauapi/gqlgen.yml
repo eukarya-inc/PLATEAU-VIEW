@@ -158,6 +158,10 @@ models:
         resolver: true
       type:
         resolver: true
+      items:
+        resolver: true
+      allItems:
+        resolver: true
   GenericDatasetItem:
     fields:
       parent:

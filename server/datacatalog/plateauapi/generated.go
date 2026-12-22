@@ -103,6 +103,7 @@ type ComplexityRoot struct {
 
 	GenericDataset struct {
 		Admin             func(childComplexity int) int
+		AllItems          func(childComplexity int) int
 		Ar                func(childComplexity int) int
 		City              func(childComplexity int) int
 		CityCode          func(childComplexity int) int
@@ -110,7 +111,7 @@ type ComplexityRoot struct {
 		Description       func(childComplexity int) int
 		Groups            func(childComplexity int) int
 		ID                func(childComplexity int) int
-		Items             func(childComplexity int) int
+		Items             func(childComplexity int, crs *Crs) int
 		Name              func(childComplexity int) int
 		OpenDataURL       func(childComplexity int) int
 		Prefecture        func(childComplexity int) int
@@ -127,6 +128,7 @@ type ComplexityRoot struct {
 	}
 
 	GenericDatasetItem struct {
+		Crs      func(childComplexity int) int
 		FileSize func(childComplexity int) int
 		Format   func(childComplexity int) int
 		ID       func(childComplexity int) int
@@ -360,6 +362,8 @@ type GenericDatasetResolver interface {
 	City(ctx context.Context, obj *GenericDataset) (*City, error)
 	Ward(ctx context.Context, obj *GenericDataset) (*Ward, error)
 	Type(ctx context.Context, obj *GenericDataset) (*GenericDatasetType, error)
+	Items(ctx context.Context, obj *GenericDataset, crs *Crs) ([]*GenericDatasetItem, error)
+	AllItems(ctx context.Context, obj *GenericDataset) ([]*GenericDatasetItem, error)
 }
 type GenericDatasetItemResolver interface {
 	Parent(ctx context.Context, obj *GenericDatasetItem) (*GenericDataset, error)
@@ -709,6 +713,13 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.complexity.GenericDataset.Admin(childComplexity), true
 
+	case "GenericDataset.allItems":
+		if e.complexity.GenericDataset.AllItems == nil {
+			break
+		}
+
+		return e.complexity.GenericDataset.AllItems(childComplexity), true
+
 	case "GenericDataset.ar":
 		if e.complexity.GenericDataset.Ar == nil {
 			break
@@ -763,7 +774,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 			break
 		}
 
-		return e.complexity.GenericDataset.Items(childComplexity), true
+		args, err := ec.field_GenericDataset_items_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.complexity.GenericDataset.Items(childComplexity, args["crs"].(*Crs)), true
 
 	case "GenericDataset.name":
 		if e.complexity.GenericDataset.Name == nil {
@@ -855,6 +871,13 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.complexity.GenericDataset.Year(childComplexity), true
+
+	case "GenericDatasetItem.crs":
+		if e.complexity.GenericDatasetItem.Crs == nil {
+			break
+		}
+
+		return e.complexity.GenericDatasetItem.Crs(childComplexity), true
 
 	case "GenericDatasetItem.fileSize":
 		if e.complexity.GenericDatasetItem.FileSize == nil {
@@ -2252,6 +2275,34 @@ func (ec *executionContext) field_GenericDatasetType_datasets_argsInput(
 	}
 
 	var zeroVal *DatasetsInput
+	return zeroVal, nil
+}
+
+func (ec *executionContext) field_GenericDataset_items_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := ec.field_GenericDataset_items_argsCrs(ctx, rawArgs)
+	if err != nil {
+		return nil, err
+	}
+	args["crs"] = arg0
+	return args, nil
+}
+func (ec *executionContext) field_GenericDataset_items_argsCrs(
+	ctx context.Context,
+	rawArgs map[string]any,
+) (*Crs, error) {
+	if _, ok := rawArgs["crs"]; !ok {
+		var zeroVal *Crs
+		return zeroVal, nil
+	}
+
+	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("crs"))
+	if tmp, ok := rawArgs["crs"]; ok {
+		return ec.unmarshalOCrs2ᚖgithubᚗcomᚋeukaryaᚑincᚋPLATEAUᚑVIEWᚋserverᚋdatacatalogᚋplateauapiᚐCrs(ctx, tmp)
+	}
+
+	var zeroVal *Crs
 	return zeroVal, nil
 }
 
@@ -5385,7 +5436,7 @@ func (ec *executionContext) _GenericDataset_items(ctx context.Context, field gra
 	}()
 	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
 		ctx = rctx // use context from middleware stack in children
-		return obj.Items, nil
+		return ec.resolvers.GenericDataset().Items(rctx, obj, fc.Args["crs"].(*Crs))
 	})
 	if err != nil {
 		ec.Error(ctx, err)
@@ -5402,12 +5453,12 @@ func (ec *executionContext) _GenericDataset_items(ctx context.Context, field gra
 	return ec.marshalNGenericDatasetItem2ᚕᚖgithubᚗcomᚋeukaryaᚑincᚋPLATEAUᚑVIEWᚋserverᚋdatacatalogᚋplateauapiᚐGenericDatasetItemᚄ(ctx, field.Selections, res)
 }
 
-func (ec *executionContext) fieldContext_GenericDataset_items(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+func (ec *executionContext) fieldContext_GenericDataset_items(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "GenericDataset",
 		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
+		IsMethod:   true,
+		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 			switch field.Name {
 			case "id":
@@ -5422,6 +5473,83 @@ func (ec *executionContext) fieldContext_GenericDataset_items(_ context.Context,
 				return ec.fieldContext_GenericDatasetItem_fileSize(ctx, field)
 			case "layers":
 				return ec.fieldContext_GenericDatasetItem_layers(ctx, field)
+			case "crs":
+				return ec.fieldContext_GenericDatasetItem_crs(ctx, field)
+			case "parentId":
+				return ec.fieldContext_GenericDatasetItem_parentId(ctx, field)
+			case "parent":
+				return ec.fieldContext_GenericDatasetItem_parent(ctx, field)
+			}
+			return nil, fmt.Errorf("no field named %q was found under type GenericDatasetItem", field.Name)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_GenericDataset_items_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _GenericDataset_allItems(ctx context.Context, field graphql.CollectedField, obj *GenericDataset) (ret graphql.Marshaler) {
+	fc, err := ec.fieldContext_GenericDataset_allItems(ctx, field)
+	if err != nil {
+		return graphql.Null
+	}
+	ctx = graphql.WithFieldContext(ctx, fc)
+	defer func() {
+		if r := recover(); r != nil {
+			ec.Error(ctx, ec.Recover(ctx, r))
+			ret = graphql.Null
+		}
+	}()
+	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
+		ctx = rctx // use context from middleware stack in children
+		return ec.resolvers.GenericDataset().AllItems(rctx, obj)
+	})
+	if err != nil {
+		ec.Error(ctx, err)
+		return graphql.Null
+	}
+	if resTmp == nil {
+		if !graphql.HasFieldError(ctx, fc) {
+			ec.Errorf(ctx, "must not be null")
+		}
+		return graphql.Null
+	}
+	res := resTmp.([]*GenericDatasetItem)
+	fc.Result = res
+	return ec.marshalNGenericDatasetItem2ᚕᚖgithubᚗcomᚋeukaryaᚑincᚋPLATEAUᚑVIEWᚋserverᚋdatacatalogᚋplateauapiᚐGenericDatasetItemᚄ(ctx, field.Selections, res)
+}
+
+func (ec *executionContext) fieldContext_GenericDataset_allItems(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "GenericDataset",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			switch field.Name {
+			case "id":
+				return ec.fieldContext_GenericDatasetItem_id(ctx, field)
+			case "format":
+				return ec.fieldContext_GenericDatasetItem_format(ctx, field)
+			case "name":
+				return ec.fieldContext_GenericDatasetItem_name(ctx, field)
+			case "url":
+				return ec.fieldContext_GenericDatasetItem_url(ctx, field)
+			case "fileSize":
+				return ec.fieldContext_GenericDatasetItem_fileSize(ctx, field)
+			case "layers":
+				return ec.fieldContext_GenericDatasetItem_layers(ctx, field)
+			case "crs":
+				return ec.fieldContext_GenericDatasetItem_crs(ctx, field)
 			case "parentId":
 				return ec.fieldContext_GenericDatasetItem_parentId(ctx, field)
 			case "parent":
@@ -5776,6 +5904,47 @@ func (ec *executionContext) fieldContext_GenericDatasetItem_layers(_ context.Con
 	return fc, nil
 }
 
+func (ec *executionContext) _GenericDatasetItem_crs(ctx context.Context, field graphql.CollectedField, obj *GenericDatasetItem) (ret graphql.Marshaler) {
+	fc, err := ec.fieldContext_GenericDatasetItem_crs(ctx, field)
+	if err != nil {
+		return graphql.Null
+	}
+	ctx = graphql.WithFieldContext(ctx, fc)
+	defer func() {
+		if r := recover(); r != nil {
+			ec.Error(ctx, ec.Recover(ctx, r))
+			ret = graphql.Null
+		}
+	}()
+	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
+		ctx = rctx // use context from middleware stack in children
+		return obj.Crs, nil
+	})
+	if err != nil {
+		ec.Error(ctx, err)
+		return graphql.Null
+	}
+	if resTmp == nil {
+		return graphql.Null
+	}
+	res := resTmp.(*Crs)
+	fc.Result = res
+	return ec.marshalOCrs2ᚖgithubᚗcomᚋeukaryaᚑincᚋPLATEAUᚑVIEWᚋserverᚋdatacatalogᚋplateauapiᚐCrs(ctx, field.Selections, res)
+}
+
+func (ec *executionContext) fieldContext_GenericDatasetItem_crs(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "GenericDatasetItem",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type Crs does not have child fields")
+		},
+	}
+	return fc, nil
+}
+
 func (ec *executionContext) _GenericDatasetItem_parentId(ctx context.Context, field graphql.CollectedField, obj *GenericDatasetItem) (ret graphql.Marshaler) {
 	fc, err := ec.fieldContext_GenericDatasetItem_parentId(ctx, field)
 	if err != nil {
@@ -5896,6 +6065,8 @@ func (ec *executionContext) fieldContext_GenericDatasetItem_parent(_ context.Con
 				return ec.fieldContext_GenericDataset_type(ctx, field)
 			case "items":
 				return ec.fieldContext_GenericDataset_items(ctx, field)
+			case "allItems":
+				return ec.fieldContext_GenericDataset_allItems(ctx, field)
 			case "ar":
 				return ec.fieldContext_GenericDataset_ar(ctx, field)
 			case "admin":
@@ -6206,6 +6377,8 @@ func (ec *executionContext) fieldContext_GenericDatasetType_datasets(ctx context
 				return ec.fieldContext_GenericDataset_type(ctx, field)
 			case "items":
 				return ec.fieldContext_GenericDataset_items(ctx, field)
+			case "allItems":
+				return ec.fieldContext_GenericDataset_allItems(ctx, field)
 			case "ar":
 				return ec.fieldContext_GenericDataset_ar(ctx, field)
 			case "admin":
@@ -16967,10 +17140,77 @@ func (ec *executionContext) _GenericDataset(ctx context.Context, sel ast.Selecti
 
 			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
 		case "items":
-			out.Values[i] = ec._GenericDataset_items(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				atomic.AddUint32(&out.Invalids, 1)
+			field := field
+
+			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
+				defer func() {
+					if r := recover(); r != nil {
+						ec.Error(ctx, ec.Recover(ctx, r))
+					}
+				}()
+				res = ec._GenericDataset_items(ctx, field, obj)
+				if res == graphql.Null {
+					atomic.AddUint32(&fs.Invalids, 1)
+				}
+				return res
 			}
+
+			if field.Deferrable != nil {
+				dfs, ok := deferred[field.Deferrable.Label]
+				di := 0
+				if ok {
+					dfs.AddField(field)
+					di = len(dfs.Values) - 1
+				} else {
+					dfs = graphql.NewFieldSet([]graphql.CollectedField{field})
+					deferred[field.Deferrable.Label] = dfs
+				}
+				dfs.Concurrently(di, func(ctx context.Context) graphql.Marshaler {
+					return innerFunc(ctx, dfs)
+				})
+
+				// don't run the out.Concurrently() call below
+				out.Values[i] = graphql.Null
+				continue
+			}
+
+			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
+		case "allItems":
+			field := field
+
+			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
+				defer func() {
+					if r := recover(); r != nil {
+						ec.Error(ctx, ec.Recover(ctx, r))
+					}
+				}()
+				res = ec._GenericDataset_allItems(ctx, field, obj)
+				if res == graphql.Null {
+					atomic.AddUint32(&fs.Invalids, 1)
+				}
+				return res
+			}
+
+			if field.Deferrable != nil {
+				dfs, ok := deferred[field.Deferrable.Label]
+				di := 0
+				if ok {
+					dfs.AddField(field)
+					di = len(dfs.Values) - 1
+				} else {
+					dfs = graphql.NewFieldSet([]graphql.CollectedField{field})
+					deferred[field.Deferrable.Label] = dfs
+				}
+				dfs.Concurrently(di, func(ctx context.Context) graphql.Marshaler {
+					return innerFunc(ctx, dfs)
+				})
+
+				// don't run the out.Concurrently() call below
+				out.Values[i] = graphql.Null
+				continue
+			}
+
+			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
 		case "ar":
 			out.Values[i] = ec._GenericDataset_ar(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
@@ -17036,6 +17276,8 @@ func (ec *executionContext) _GenericDatasetItem(ctx context.Context, sel ast.Sel
 			out.Values[i] = ec._GenericDatasetItem_fileSize(ctx, field, obj)
 		case "layers":
 			out.Values[i] = ec._GenericDatasetItem_layers(ctx, field, obj)
+		case "crs":
+			out.Values[i] = ec._GenericDatasetItem_crs(ctx, field, obj)
 		case "parentId":
 			out.Values[i] = ec._GenericDatasetItem_parentId(ctx, field, obj)
 			if out.Values[i] == graphql.Null {

@@ -372,7 +372,14 @@ type GenericDataset struct {
 	// データセットの種類。
 	Type *GenericDatasetType `json:"type"`
 	// データセットのアイテム。
+	// 3D Tiles と MVT には、測地系（crs）の異なる版が存在することがあります（PLATEAU のデータセットから作られるサンプルデータなど）。その場合は、1つの測地系の版だけを返します。
+	// 引数を指定しない場合は、既定の測地系（現在は JGD2011）の版を返します。
+	// 指定した測地系の版が存在しない場合、別の測地系の版で代用することはありません。
+	// 測地系を持たないアイテムは、測地系の指定にかかわらず返されます。
+	// 全ての測地系の版を取得するには allItems を使用してください。
 	Items []*GenericDatasetItem `json:"items"`
+	// データセットの全てのアイテム。items と異なり、全ての測地系の版を含みます。
+	AllItems []*GenericDatasetItem `json:"allItems"`
 	// PLATEAU ARで閲覧可能なデータセットかどうか。
 	Ar bool `json:"ar"`
 	// 管理者用
@@ -482,6 +489,8 @@ type GenericDatasetItem struct {
 	// データセットのアイテムのレイヤー名。MVTやWMSなどのフォーマットの場合のみ存在。
 	// レイヤー名が複数存在する場合は、同時に複数のレイヤーを表示可能であることを意味します。
 	Layers []string `json:"layers,omitempty"`
+	// データセットのアイテムの高さの測地系。PLATEAU のデータセットから作られたアイテム（サンプルデータなど）が 3D Tiles または MVT の場合に存在することがあります。それ以外のアイテムでは null になります。
+	Crs *Crs `json:"crs,omitempty"`
 	// データセットのアイテムが属するデータセットのID。
 	ParentID ID `json:"parentId"`
 	// データセットのアイテムが属するデータセット。

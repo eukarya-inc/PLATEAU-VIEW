@@ -318,7 +318,8 @@ func PlateauDatasetToGenericDataset(p *PlateauDataset, typeID ID, typeCode strin
 		newID = ID(string(p.ID) + "_" + idSuffix)
 	}
 
-	plateauItems := DefaultPlateauDatasetItems(p.Items)
+	// every CRS is kept, and GenericDataset.items returns the items of one of them
+	plateauItems := PlateauDatasetItemsOfEveryCrs(p.Items)
 	items := make([]*GenericDatasetItem, 0, len(plateauItems))
 	for _, item := range plateauItems {
 		itemID := item.ID.String()
@@ -334,6 +335,7 @@ func PlateauDatasetToGenericDataset(p *PlateauDataset, typeID ID, typeCode strin
 			Name:     item.Name,
 			URL:      item.URL,
 			Layers:   item.Layers,
+			Crs:      item.Crs,
 			ParentID: newID,
 		})
 	}
