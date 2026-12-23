@@ -20,7 +20,7 @@
       "@reearth-cms/e2e/*": ["e2e/*"],
       "@reearth-cms/*": ["src/*"]
     },
-    "types": ["@testing-library/jest-dom"]
+    "types": ["node", "@testing-library/jest-dom"]
   },
   "include": ["src", "e2e"],
   "ts-node": {
