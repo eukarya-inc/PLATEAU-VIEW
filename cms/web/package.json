@@ -24,7 +24,7 @@
     "format": "prettier --write .",
     "type": "tsc",
     "gql": "graphql-codegen --config codegen.yml",
-    "i18n": "i18next",
+    "i18n": "i18next-cli extract",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
@@ -69,7 +69,7 @@
     "eslint-plugin-playwright": "1.6.2",
     "eslint-plugin-storybook": "0.8.0",
     "globals": "15.9.0",
-    "i18next-parser": "9.0.2",
+    "i18next-cli": "1.99.0",
     "jsdom": "25.0.0",
     "less": "4.2.0",
     "msw": "2.15.0",
@@ -110,7 +110,7 @@
     "formik": "2.4.6",
     "graphiql": "3.7.1",
     "graphql": "16.9.0",
-    "html-react-parser": "5.1.15",
+    "html-react-parser": "6.1.13",
     "i18next": "26.7.2",
     "i18next-browser-languagedetector": "8.0.0",
     "jotai": "2.9.3",
@@ -146,15 +146,10 @@
     "**/@ardatan/relay-compiler/immutable": "^3.8.4",
     "**/@ant-design/pro-layout/path-to-regexp": "^3.3.0",
     "**/universal-cookie/cookie": "^0.7.2",
-    "i18next-parser/i18next": "26.7.2",
-    "i18next-parser/esbuild": "^0.25.0",
-    "i18next-parser/js-yaml": "^4.1.1",
     "@graphql-tools/utils": "^12.1.0",
     "**/@storybook/addon-actions/uuid": "^11.1.1",
     "**/@typescript-eslint/typescript-estree/minimatch": "^11.0.8",
     "**/graphql-config/minimatch": "^11.0.8",
-    "**/@joshwooding/vite-plugin-react-docgen-typescript/glob": "^14.0.6",
-    "i18next-parser/**/css-what": "^8.1.0",
-    "i18next-parser/**/rimraf/glob": "^14.0.6"
+    "**/@joshwooding/vite-plugin-react-docgen-typescript/glob": "^14.0.6"
   }
 }

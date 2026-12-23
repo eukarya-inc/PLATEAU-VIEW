@@ -4,7 +4,7 @@
 !src/
 
 !index.html
-!i18next-parser.config.js
+!i18next.config.ts
 !tsconfig.json
 !package.json
 !vite.config.ts
